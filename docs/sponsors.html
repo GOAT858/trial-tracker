@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sponsors — Results Owed</title>
 <meta name="description" content="Which trial sponsors owe the most clinical trial results, with a report card for each.">
+<meta property="og:title" content="Sponsors — Results Owed">
+<meta property="og:description" content="Which trial sponsors owe the most clinical trial results, with a report card for each.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,12 +136,14 @@ RO.boot(async summary => {
       <p class="kicker">Sponsor report card · ${esc(s.reg)}</p>
       <h2 style="margin-right:70px">${esc(s.sponsor)}</h2>
       <p class="small">${esc(s.type)}${s.country ? " · " + esc(s.country) : ""} · ${s.spellings} spelling${s.spellings > 1 ? "s" : ""} in the registry · early-phase share ${pct(s.pct_early_phase)}</p>
-      <div class="tiles" style="margin:16px 0">
-        <div class="card tile"><div class="label">Completed trials due</div><div class="value">${fmt(s.due)}</div></div>
+      <div class="tiles" style="margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div class="card tile"><div class="label">Completed trials due, any year</div><div class="value">${fmt(s.due)}</div></div>
         <div class="card tile"><div class="label">Results in the registry</div><div class="value">${pct(s.pct_registry)}</div><div class="note">${fmt(s.registry)} trials</div></div>
         <div class="card tile alert"><div class="label">Nothing found</div><div class="value">${fmt(s.none)}</div><div class="note">${pct(s.pct_none)} · oldest ended ${esc(s.oldest_none || "–")}</div></div>
         <div class="card tile"><div class="label">Volunteers in those trials</div><div class="value">${fmt(s.volunteers_none)}</div><div class="note">interventional trials</div></div>
       </div>
+      ${s.recent && s.recent.due ? `<p><b>Since the 2017 pledge</b> (trials completed 2018 on): ${fmt(s.recent.due)} due, ${pct(s.recent.pct_registry)} with results
+        in a registry, <b>${fmt(s.recent.none)} (${pct(s.recent.pct_none)}) with nothing found</b>.</p>` : `<p class="small">No trials completed 2018 on are due yet.</p>`}
       <div id="cardSeg"></div>
       ${yr.length > 2 ? `<h3>By year of completion</h3><div id="cardLegend"></div><div class="chart" id="cardChart"></div>` : ""}
       <h3>Trials with nothing found (${fmt(owed.length)})</h3>
@@ -151,7 +158,7 @@ RO.boot(async summary => {
     const body = $("owedBody");
     owed.slice(0, 200).forEach(r => {
       const tr = document.createElement("tr"); tr.className = "clickable";
-      tr.innerHTML = `<td><a href="${esc(r[I.url])}" target="_blank" rel="noopener">${esc(r[I.trial_id])}</a></td><td class="trialtitle">${esc(r[I.title])}</td><td class="num">${esc(r[I.completion])}</td><td class="num hide-sm">${r[I.participants] >= 0 ? fmt(r[I.participants]) : "–"}</td>`;
+      tr.innerHTML = `<td><a href="${esc(r[I.url])}" target="_blank" rel="noopener">${esc(r[I.trial_id])}</a></td><td class="trialtitle">${esc(r[I.title])}</td><td class="num">${esc(r[I.completion])}</td><td class="num hide-sm">${r[I.participants] > 0 ? fmt(r[I.participants]) : "–"}</td>`;
       tr.addEventListener("click", e => { if (e.target.tagName !== "A") RO.trialPanel(r, I); });
       body.appendChild(tr);
     });

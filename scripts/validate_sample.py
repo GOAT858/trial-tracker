@@ -56,6 +56,18 @@ def fetch(url, params):
     raise RuntimeError(url[:200])
 
 
+def fetch_abstracts(pmids):
+    """PMID -> abstract text (first part), so a reviewer can judge the match."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(fetch(EUTILS + "efetch.fcgi", {"db": "pubmed", "id": ",".join(pmids), "retmode": "xml"}))
+    time.sleep(0.35)
+    out = {}
+    for art in root.findall(".//PubmedArticle"):
+        pmid = art.findtext(".//PMID") or ""
+        out[pmid] = " ".join("".join(a.itertext()) for a in art.findall(".//Abstract/AbstractText"))
+    return out
+
+
 def words(title):
     w = [x for x in re.findall(r"[a-z][a-z0-9\-]{3,}", title.lower()) if x not in STOP]
     seen = []
@@ -98,17 +110,20 @@ def search():
             if pmids:
                 s = json.loads(fetch(EUTILS + "esummary.fcgi", {"db": "pubmed", "id": ",".join(pmids), "retmode": "json"}))["result"]
                 time.sleep(0.35)
+                abstracts = fetch_abstracts(pmids)
                 for p in pmids:
                     c = s.get(p, {})
-                    cands.append((p, c.get("title", ""), c.get("pubdate", "")[:4], round(jaccard(r.title, c.get("title", "")), 3)))
+                    cands.append((p, c.get("title", ""), c.get("pubdate", "")[:4],
+                                  round(jaccard(r.title, c.get("title", "")), 3), abstracts.get(p, "")[:900]))
             if not cands:
-                rows.append([r.trial_id, r.title, r.sponsor, r.completion, " ".join(used), "", "", "", 0])
-            for p, ti, yr, sim in cands:
-                rows.append([r.trial_id, r.title, r.sponsor, r.completion, " ".join(used), p, ti, yr, sim])
+                rows.append([r.trial_id, r.title, r.sponsor, r.completion, " ".join(used), "", "", "", 0, ""])
+            for p, ti, yr, sim, ab in cands:
+                rows.append([r.trial_id, r.title, r.sponsor, r.completion, " ".join(used), p, ti, yr, sim, ab])
             print(f"  [{reg}] {i}/{len(sample)}", end="\r", flush=True)
         with (VAL / f"{reg.lower()}_candidates.csv").open("w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["trial_id", "trial_title", "sponsor", "completion", "query_words", "pmid", "paper_title", "paper_year", "similarity"])
+            w.writerow(["trial_id", "trial_title", "sponsor", "completion", "query_words", "pmid", "paper_title", "paper_year",
+                        "similarity", "abstract"])
             w.writerows(rows)
         print(f"\n[{reg}] sample {len(sample)} → {sum(1 for x in rows if x[5])} candidate papers")
 
@@ -142,8 +157,10 @@ def report():
         "<p>The method can only link papers through a trial's registration number. To estimate how often that misses a real "
         "publication, we drew a fixed random sample of completed \"nothing found\" trials from each registry and searched PubMed "
         "for each by its title keywords instead (from the trial's completion year onward; ANZCTR trials limited to Australian or New "
-        "Zealand author affiliations). Every candidate with any title overlap was read by a reviewer and judged a match only if it "
-        "plainly reported the same trial (same intervention, population and design).</p>"
+        "Zealand author affiliations). Each candidate's title and abstract were read and judged a match only if the paper plainly "
+        "reports the same trial (same intervention, comparison, population and design). The reviewing was done by the AI assistant "
+        "that helped build this site, not by an independent human panel; every decision and its reason is published so anyone can "
+        "check or redo it.</p>"
         f"<ul>{''.join(parts)}</ul>"
         "<p>So some \"nothing found\" trials do have a paper; the true share of trials with no public results at all is lower than "
         "the headline \"nothing found\" figure by roughly this proportion. Every one of those trials still has no results in its "

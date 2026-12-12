@@ -1,327 +1,327 @@
-"""Build the tracker's data files from an ANZCTR snapshot.
+"""Build the tracker's data files from registry snapshots + literature links.
 
-Reads data/raw/anzctr_<date>.zip (from download_anzctr.py), applies the
-overdue rule, and writes JSON + CSV into docs/data/ for the static site (docs/ is served by GitHub Pages).
+For each registry adapter in scripts/registries/ whose snapshot is present:
 
-The rule (WHO joint statement on public disclosure of results, 18 May 2017):
-  * A trial is DUE if its status is Completed (or Stopped early) and its
-    primary completion was more than 12 months before the snapshot date.
-  * Primary completion = ACTUAL LAST VISIT DATE ("last visit of the last
-    subject"), falling back to ACTUAL END DATE.
+  * A trial is DUE if it is Completed (or Stopped early) and its primary
+    completion was more than 12 months before that registry's snapshot date
+    (WHO joint statement on public disclosure of results, 18 May 2017).
   * Each due trial is put in exactly one tier:
-      registry    - a results entry exists in the registry's STUDY RESULTS
-                    sheet (any type except Protocol / Statistical analysis plan)
-      paper_only  - no registry results, but a publication exists: either a
-                    paper ANZCTR auto-matched by the trial ID (EXTERNAL
-                    PUBLICATIONS) or a citation-like entry in the legacy
-                    free-text PUBLICATION field
-      none        - none of the above
+      registry    results posted in the registry itself
+      paper_only  no registry results, but a publication exists: one the
+                  registry links, a citation in a free-text publication field,
+                  or an article our own literature search found that carries
+                  the trial ID (PubMed / Europe PMC) and plausibly reports it
+      none        none of the above
 
-Every judgement call is made in the trial's favour: any linked paper counts,
-even one that may be a protocol paper, and any non-placeholder legacy
-publication text counts. So "none" is a lower bound on non-disclosure.
+Every judgement call is made in the trial's favour, so "none" is a floor.
+
+Writes JSON + CSV into docs/data/ (docs/ is served by GitHub Pages).
 
 Usage: python scripts/build.py
 """
 
 import csv
+import importlib
 import json
 import re
-import zipfile
-from collections import Counter
-from datetime import datetime, timedelta
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import TIERS, is_results_candidate, norm, pct, tier_counts  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "data"
-
-DUE_STATUSES = ["Completed", "Stopped early"]
-NON_RESULT_TYPES = {"Protocol", "Statistical analysis plan"}
-TRIAL_URL = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN={}"
+LIT = ROOT / "data" / "literature"
+REGISTRY_MODULES = ["anzctr", "isrctn"]
 MIN_SPONSOR_TRIALS = 10
-# Health Research Council of New Zealand joined the WHO statement on this date.
-HRC_JOINED = pd.Timestamp("2020-07-27")
-
-# A legacy PUBLICATION entry only counts if it looks like a citation.
-CITATION_LIKE = re.compile(
-    r"doi|https?://|www\.|pmid|pubmed|\b(?:19|20)\d\d\b|journal|vol\.|\d+\s*\(\d+\)",
-    re.I,
-)
-# Presentations count too, unless the sentence is saying there were none.
-PRESENTED = re.compile(r"poster|presented|presentation|conference|seminar|symposium", re.I)
-NEGATED = re.compile(r"\b(?:no|not|nil|none|yet)\b", re.I)
-
-# Sponsor names: same organisation, different spellings. Only merges where the
-# two strings unambiguously name one legal entity. Keys are post-norm().
-ALIASES = {
-    "unsw sydney": "university of new south wales",
-    "unsw": "university of new south wales",
-    "the university of new south wales": "university of new south wales",
-    "university of new south wales sydney": "university of new south wales",
-    "zenith technology corp": "zenith technology",
-    "zenith technology corporation": "zenith technology",
-    "anu": "australian national university",
-    "the australian national university": "australian national university",
-    "university of sydney nsw": "university of sydney",
-    "sydney university": "university of sydney",
-    "uts": "university of technology sydney",
-    "qut": "queensland university of technology",
-    "aut university": "auckland university of technology",
-    "university of western sydney": "western sydney university",  # renamed 2015
-}
-SUFFIXES = re.compile(
-    r"\b(pty|ltd|limited|inc|incorporated|corporation|corp|co|llc|plc|gmbh|ag|sa|bv)\b"
-)
+MIN_FUNDER_TRIALS = 10
+# Trials bigger than this are usually population campaigns or record-linkage
+# studies; they are counted separately so they don't swamp the volunteer total.
+MAX_PARTICIPANTS = 5000
 
 
-def norm(name) -> str:
-    s = str(name or "").lower().replace("&", " and ")
-    s = re.sub(r"\(.*?\)", " ", s)  # drop parentheticals like "(UNSW)"
-    s = re.sub(r"[^a-z0-9 ]", " ", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    s = re.sub(r"^the ", "", s)
-    s = SUFFIXES.sub(" ", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    return ALIASES.get(s, s)
+def load_registries():
+    out = []
+    for name in REGISTRY_MODULES:
+        mod = importlib.import_module(f"registries.{name}")
+        try:
+            df, quality, meta = mod.load()
+        except FileNotFoundError as e:
+            print(f"[{name}] skipped: no snapshot ({e})")
+            continue
+        out.append((df, quality, meta))
+        print(f"[{meta['name']}] {len(df)} trials, snapshot {meta['snapshot_date']}")
+    return out
 
 
-def load_snapshot():
-    manifest = json.loads((RAW / "manifest.json").read_text())
-    with zipfile.ZipFile(RAW / manifest["file"]) as z:
-        xlsx = next(n for n in z.namelist() if n.endswith(".xlsx"))
-        with z.open(xlsx) as f:
-            sheets = pd.read_excel(
-                f,
-                sheet_name=["TRIAL", "STUDY RESULTS", "EXTERNAL PUBLICATIONS",
-                            "FUNDING SOURCE"],
-                engine="openpyxl",
-            )
-    return manifest, sheets
+def load_links(registry):
+    """Literature links: trial id digits -> list of article dicts."""
+    p = LIT / registry.lower() / "links.csv"
+    links = defaultdict(list)
+    if not p.exists():
+        return links
+    for r in csv.DictReader(p.open()):
+        links[r["id_digits"]].append(r)
+    return links
 
 
-def pct(a, b):
-    return round(100 * a / b, 1) if b else None
+def sponsor_keys(due):
+    """Merge spelling variants; keep same-named organisations in different
+    countries apart; never name individuals."""
+    is_indiv = due["sponsor_type"] == "Individual"
+    due["name_key"] = due["sponsor_raw"].map(norm)
+    country = due["sponsor_country"].fillna("")
+    usual = (due.assign(c=country)[country != ""].groupby(["registry", "name_key"])["c"]
+             .agg(lambda s: s.value_counts().index[0]))
+    fill = pd.Series([usual.get((r, n), "") for r, n in zip(due["registry"], due["name_key"])],
+                     index=due.index)
+    country = country.where(country != "", fill)
+    due["sponsor_key"] = due["registry"] + "|" + due["name_key"] + "|" + country
+    display = (due[~is_indiv].groupby("sponsor_key")["sponsor_raw"]
+               .agg(lambda s: s.value_counts().index[0]))
+    shared = due[~is_indiv].groupby(["registry", "name_key"])["sponsor_key"].nunique()
+    for key in display.index:
+        reg, name_key, ctry = key.split("|", 2)
+        if shared.get((reg, name_key), 1) > 1 and ctry:
+            display[key] = f"{display[key]} ({ctry})"
+    due["sponsor"] = due["sponsor_key"].map(display)
+    due.loc[is_indiv, "sponsor"] = "Individual investigator"
+    due.loc[is_indiv, "sponsor_key"] = ""
+    return due
 
 
-def tier_counts(df):
-    c = Counter(df["tier"])
-    n = len(df)
-    return {
-        "due": n,
-        "registry": c["registry"],
-        "paper_only": c["paper_only"],
-        "none": c["none"],
-        "pct_registry": pct(c["registry"], n),
-        "pct_paper_only": pct(c["paper_only"], n),
-        "pct_none": pct(c["none"], n),
+def participants_block(df):
+    """Volunteers in interventional trials, by tier (floor: big trials apart)."""
+    iv = df[df["study_type"].str.lower().str.startswith("interventional")]
+    p = iv["participants"]
+    ok = p.notna() & (p > 0) & (p <= MAX_PARTICIPANTS)
+    out = {"max_per_trial": MAX_PARTICIPANTS,
+           "interventional_trials": len(iv),
+           "trials_counted": int(ok.sum()),
+           "trials_over_cap": int((p > MAX_PARTICIPANTS).sum()),
+           "trials_unknown": int((p.isna() | (p <= 0)).sum())}
+    for t in TIERS:
+        sel = ok & (iv["tier"] == t)
+        out[t] = int(p[sel].sum())
+        out[t + "_trials"] = int(sel.sum())
+    out["total"] = sum(out[t] for t in TIERS)
+    out["final_share"] = pct(int((ok & (iv["participants_source"] == "final")).sum()), int(ok.sum()))
+    return out
+
+
+def group_stats(df, col, min_n=1):
+    rows = []
+    for k, g in df.groupby(col, dropna=False):
+        if len(g) >= min_n:
+            rows.append({"group": "Not stated" if pd.isna(k) or k == "" else str(k), **tier_counts(g)})
+    return sorted(rows, key=lambda r: -r["due"])
+
+
+def summarise(comp, due, snapshot):
+    """Aggregate block for one registry (or the combined set)."""
+    out = {
+        "headline": tier_counts(comp),
+        "headline_24m": tier_counts(comp[comp["pc"] <= snapshot - pd.DateOffset(months=24)])
+        if snapshot is not None else None,
+        "stopped_early": tier_counts(due[due["due_status"] == "Stopped early"]),
+        "participants": participants_block(comp),
+        "participants_stopped_early": participants_block(due[due["due_status"] == "Stopped early"]),
+        "evidence": {
+            "registry_results": int(comp["registry_results"].sum()),
+            "linked_paper": int(comp["linked_paper"].sum()),
+            "legacy_citation": int(comp["legacy_citation"].sum()),
+            "lit_results": int(comp["lit_results"].sum()),
+            "lit_other_only": int((comp["lit_other"] & ~comp["lit_results"]).sum()),
+            # trials our own search moved out of "nothing found"
+            "rescued_by_search": int((comp["lit_results"] & ~comp["registry_results"]
+                                      & ~comp["linked_paper"] & ~comp["legacy_citation"]).sum()),
+        },
+        "by_year": [{"year": int(y), **tier_counts(g)}
+                    for y, g in comp.groupby("year") if len(g) >= 20],
+        "by_sponsor_type": group_stats(comp, "sponsor_type"),
+        "by_phase": group_stats(comp, "phase"),
+        "by_study_type": group_stats(comp, "study_type"),
     }
+    cond = comp[["conditions", "tier"]].explode("conditions").dropna()
+    out["by_condition"] = group_stats(cond, "conditions", min_n=20)
+    return out
+
+
+def funder_tables(comp, due):
+    sig = json.loads((ROOT / "data" / "pledge_signatories.json").read_text())
+    fl = comp[["registry", "trial_id", "funders", "tier", "pc"]].explode("funders").dropna(subset=["funders"])
+    fl = fl[fl["funders"].astype(str).str.strip() != ""]
+    names = fl["funders"].astype(str)
+    signatories = []
+    for s in sig["signatories"]:
+        m = names.str.contains(s["pattern"], case=False, regex=True)
+        if s["exclude"]:
+            m &= ~names.str.contains(s["exclude"], case=False, regex=True)
+        hit = fl[m].drop_duplicates("trial_id")
+        if hit.empty:
+            continue
+        hit = comp[comp["trial_id"].isin(set(hit["trial_id"]))]
+        joined = pd.Timestamp(s["joined"])
+        deadline = joined + pd.DateOffset(months=12)  # policy due 12 months after signing
+        after = hit[hit["pc"] >= deadline]
+        signatories.append({
+            "funder": s["name"], "joined": s["joined"],
+            "policy_deadline": str(deadline.date()),
+            "registries": sorted(hit["registry"].unique().tolist()),
+            "matched_names": int(names[m].nunique()),
+            "all": tier_counts(hit),
+            "after": tier_counts(after),
+        })
+    signatories.sort(key=lambda r: -r["all"]["due"])
+
+    fl["fkey"] = fl["funders"].map(norm)
+    other = []
+    for key, g in fl.groupby("fkey"):
+        g = g.drop_duplicates("trial_id")
+        if len(g) < MIN_FUNDER_TRIALS or not key:
+            continue
+        hit = comp[comp["trial_id"].isin(set(g["trial_id"]))]
+        other.append({
+            "funder": g["funders"].value_counts().index[0],
+            "registries": sorted(hit["registry"].unique().tolist()),
+            "spellings": int(g["funders"].nunique()),
+            **tier_counts(hit),
+        })
+    other.sort(key=lambda r: (-r["none"], -r["due"]))
+    return {"pledge_text": sig["pledge"], "source": sig["source"],
+            "signatories": signatories, "all_funders": other}
 
 
 def main():
-    manifest, sh = load_snapshot()
-    snapshot = pd.Timestamp(manifest["downloaded_utc"][:10])
-    cutoff = snapshot - pd.DateOffset(months=12)
-    t = sh["TRIAL"].copy()
-    total_records = len(t)
+    regs = load_registries()
+    if not regs:
+        sys.exit("No registry snapshots found. Run the download scripts first.")
 
-    # --- evidence sources -------------------------------------------------
-    sr = sh["STUDY RESULTS"]
-    sr_results = sr[~sr["TYPE"].isin(NON_RESULT_TYPES)]
-    has_registry = set(sr_results["TRIAL ID"])
+    frames, registry_info = [], {}
+    papers = {}
+    for df, quality, meta in regs:
+        snapshot = pd.Timestamp(meta["snapshot_date"])
+        cutoff = snapshot - pd.DateOffset(months=12)
+        links = load_links(meta["name"])
+        completed = df["due_status"] == "Completed"
+        quality.update({
+            "records": len(df),
+            "completed_total": int(completed.sum()),
+            "completed_no_date": int((completed & df["pc"].isna()).sum()),
+            "completed_not_yet_due": int((completed & (df["pc"] > cutoff)).sum()),
+            "completed_date_in_future": int((completed & (df["pc"] > snapshot)).sum()),
+            "literature_links": sum(len(v) for v in links.values()),
+            "literature_trials": len(links),
+        })
+        due = df[df["due_status"].notna() & df["pc"].notna() & (df["pc"] <= cutoff)].copy()
+        due["snapshot"] = snapshot
+        lit_res, lit_oth = [], []
+        for tid, digits, pc in zip(due["trial_id"], due["id_digits"], due["pc"]):
+            arts = links.get(digits, [])
+            res = [a for a in arts if is_results_candidate(a["title"], a["pubtypes"], a["year"], pc.year)]
+            lit_res.append(bool(res))
+            lit_oth.append(len(arts) > len(res))
+            if arts:
+                papers[tid] = [[a.get("pmid") or "", a.get("doi") or "", a["title"][:220],
+                                str(a["year"])[:4], int(a in res), a["where"]] for a in arts[:6]]
+        due["lit_results"] = lit_res
+        due["lit_other"] = lit_oth
+        frames.append(due)
+        registry_info[meta["name"]] = {**meta, "quality": quality, "cutoff_date": str(cutoff.date())}
 
-    ext = sh["EXTERNAL PUBLICATIONS"]
-    has_ext = set(ext["TRIAL ID"])
-    ext_protocol_titled = ext[ext["TITLE"].astype(str).str.contains(
-        r"protocol|rationale and design", case=False, regex=True)]
-
-    pub = t["PUBLICATION"].fillna("").astype(str).str.strip()
-    legacy_citation = (pub.str.len() >= 20) & (
-        pub.str.contains(CITATION_LIKE)
-        | (pub.str.contains(PRESENTED) & ~pub.str.contains(NEGATED)))
-    has_legacy = set(t.loc[legacy_citation, "TRIAL ID"])
-
-    # --- primary completion and due status ----------------------------------
-    t["pc"] = t["ACTUAL LAST VISIT DATE"].fillna(t["ACTUAL END DATE"])
-    t["pc_source"] = t["ACTUAL LAST VISIT DATE"].notna().map(
-        {True: "last visit", False: "end date"})
-    t.loc[t["pc"].isna(), "pc_source"] = None
-
-    in_status = t["RECRUITMENT STATUS"].isin(DUE_STATUSES)
-    completed = t["RECRUITMENT STATUS"] == "Completed"
-    quality = {
-        "completed_total": int(completed.sum()),
-        "completed_no_date": int((completed & t["pc"].isna()).sum()),
-        "completed_future_date": int((completed & (t["pc"] > snapshot)).sum()),
-        "completed_not_yet_due": int(
-            (completed & (t["pc"] > cutoff) & (t["pc"] <= snapshot)).sum()),
-        "legacy_placeholder_entries": int(((pub != "") & ~legacy_citation).sum()),
-        "external_pubs_total": len(ext),
-        "external_pubs_protocol_titled": len(ext_protocol_titled),
-    }
-
-    due = t[in_status & t["pc"].notna() & (t["pc"] <= cutoff)].copy()
-    due["has_registry"] = due["TRIAL ID"].isin(has_registry)
-    due["has_ext"] = due["TRIAL ID"].isin(has_ext)
-    due["has_legacy"] = due["TRIAL ID"].isin(has_legacy)
+    due = pd.concat(frames, ignore_index=True)
     due["tier"] = "none"
-    due.loc[due["has_ext"] | due["has_legacy"], "tier"] = "paper_only"
-    due.loc[due["has_registry"], "tier"] = "registry"
-    due["months_since"] = ((snapshot - due["pc"]).dt.days / 30.44).round().astype(int)
+    due.loc[due["linked_paper"] | due["legacy_citation"] | due["lit_results"], "tier"] = "paper_only"
+    due.loc[due["registry_results"], "tier"] = "registry"
+    due["months_since"] = ((due["snapshot"] - due["pc"]).dt.days / 30.44).round().astype(int)
     due["year"] = due["pc"].dt.year
+    due = sponsor_keys(due)
+    comp = due[due["due_status"] == "Completed"]
 
-    is_indiv = due["PRIMARY SPONSOR TYPE"] == "Individual"
-    # Key on name + country: "Ministry of Health" in NZ and in Malaysia are
-    # different organisations. A blank country falls in with the name's most
-    # common country, so a missing field doesn't split one institution.
-    due["name_key"] = due["PRIMARY SPONSOR NAME"].map(norm)
-    country = due["PRIMARY SPONSOR COUNTRY"].fillna("")
-    usual = (due.assign(c=country)[country != ""].groupby("name_key")["c"]
-             .agg(lambda s: s.value_counts().index[0]))
-    country = country.where(country != "", due["name_key"].map(usual)).fillna("")
-    due["sponsor_key"] = due["name_key"] + "|" + country
-    # Most common original spelling becomes the display name; names shared by
-    # organisations in several countries get the country appended.
-    display = (due[~is_indiv].groupby("sponsor_key")["PRIMARY SPONSOR NAME"]
-               .agg(lambda s: s.astype(str).str.strip().value_counts().index[0]))
-    shared = due[~is_indiv].groupby("name_key")["sponsor_key"].nunique()
-    for key in display.index:
-        name_key, ctry = key.split("|", 1)
-        if shared.get(name_key, 1) > 1 and ctry:
-            display[key] = f"{display[key]} ({ctry})"
-    due["sponsor"] = due["sponsor_key"].map(display)
-    # Individuals are private people; never name them in the tracker.
-    due.loc[is_indiv, "sponsor"] = "Individual investigator"
-    due.loc[is_indiv, "sponsor_key"] = ""
-
-    comp = due[due["RECRUITMENT STATUS"] == "Completed"]
-
-    # --- funders: did signing the pledge change anything? ------------------
-    fs = sh["FUNDING SOURCE"]
-    fname = fs["FUNDING SOURCE NAME"].astype(str)
-    funders = {
-        "hrc_nz": ("Health Research Council of New Zealand (signed 27 Jul 2020)",
-                   fname.str.contains(r"health resea?r?ch council|\bHRC\b", case=False)
-                   & ~fname.str.contains(r"medical research council", case=False)),
-        "nhmrc": ("NHMRC, Australia (not a signatory)",
-                  fname.str.contains(r"nhmrc|national health and medical research council",
-                                     case=False)),
-    }
-    funder_stats = {}
-    for key, (label, mask) in funders.items():
-        ids = set(fs.loc[mask, "TRIAL ID"])
-        f = comp[comp["TRIAL ID"].isin(ids)]
-        # "After" = trials whose completion was after signing, so the 12-month
-        # registry deadline fell entirely inside the pledge period.
-        funder_stats[key] = {
-            "label": label,
-            "all": tier_counts(f),
-            "before": tier_counts(f[f["pc"] < HRC_JOINED]),
-            "after": tier_counts(f[f["pc"] >= HRC_JOINED]),
-        }
-
-    # --- aggregates ----------------------------------------------------------
-    by_year = []
-    for y, g in comp.groupby("year"):
-        if len(g) >= 20:
-            by_year.append({"year": int(y), **tier_counts(g)})
-
-    def group_stats(col):
-        rows = []
-        for k, g in comp.groupby(col, dropna=False):
-            rows.append({"group": "Not stated" if pd.isna(k) else str(k), **tier_counts(g)})
-        return sorted(rows, key=lambda r: -r["due"])
+    summary = {"built": datetime.now().isoformat(timespec="seconds"),
+               "registries": {}, "min_sponsor_trials": MIN_SPONSOR_TRIALS,
+               "min_funder_trials": MIN_FUNDER_TRIALS}
+    for name, info in registry_info.items():
+        c, d = comp[comp["registry"] == name], due[due["registry"] == name]
+        summary["registries"][name] = {**info, **summarise(c, d, pd.Timestamp(info["snapshot_date"]))}
+    summary["combined"] = summarise(comp, due, None)
+    summary["combined"]["registries"] = list(registry_info)
+    summary["funders"] = funder_tables(comp, due)
 
     sponsors = []
     for key, g in comp[comp["sponsor_key"] != ""].groupby("sponsor_key"):
         if len(g) < MIN_SPONSOR_TRIALS:
             continue
-        early = g["PHASE"].astype(str).str.contains(r"Phase 0|Phase 1\b", regex=True)
+        early = g["phase"].astype(str).str.contains(r"Phase 0|Phase 1\b|Phase I\b", regex=True)
+        iv = g[g["study_type"].str.lower().str.startswith("interventional")]
+        p = iv["participants"]
+        vol = int(p[(iv["tier"] == "none") & p.notna() & (p > 0) & (p <= MAX_PARTICIPANTS)].sum())
         sponsors.append({
-            "sponsor": display[key],
-            "type": g["PRIMARY SPONSOR TYPE"].mode().iat[0],
-            "country": str(g["PRIMARY SPONSOR COUNTRY"].mode().iat[0])
-                       if g["PRIMARY SPONSOR COUNTRY"].notna().any() else "",
-            "spellings": int(g["PRIMARY SPONSOR NAME"].astype(str).str.strip().nunique()),
+            "registry": g["registry"].iat[0],
+            "sponsor": g["sponsor"].iat[0],
+            "type": g["sponsor_type"].mode().iat[0],
+            "country": g["sponsor_country"].mode().iat[0] if (g["sponsor_country"] != "").any() else "",
+            "spellings": int(g["sponsor_raw"].nunique()),
             "pct_early_phase": pct(int(early.sum()), len(g)),
+            "volunteers_none": vol,
+            "oldest_none": str(g.loc[g["tier"] == "none", "pc"].min().date()) if (g["tier"] == "none").any() else "",
             **tier_counts(g),
         })
     sponsors.sort(key=lambda r: (-r["none"], -r["due"]))
-
-    summary = {
-        "snapshot": manifest,
-        "snapshot_date": str(snapshot.date()),
-        "cutoff_date": str(cutoff.date()),
-        "total_records": total_records,
-        "headline": tier_counts(comp),
-        # WHO's indicative deadline for a journal paper is 24 months, so the
-        # fairest "nothing anywhere" figure uses trials at least that old.
-        "headline_24m": tier_counts(comp[comp["pc"] <= snapshot - pd.DateOffset(months=24)]),
-        "stopped_early": tier_counts(due[due["RECRUITMENT STATUS"] == "Stopped early"]),
-        "evidence_sources": {
-            "registry_results": int(comp["has_registry"].sum()),
-            "external_publication": int(comp["has_ext"].sum()),
-            "legacy_citation": int(comp["has_legacy"].sum()),
-        },
-        "quality": quality,
-        "by_year": by_year,
-        "by_sponsor_type": group_stats("PRIMARY SPONSOR TYPE"),
-        "by_phase": group_stats("PHASE"),
-        "by_study_type": group_stats("STUDY TYPE"),
-        "funders": funder_stats,
-        "min_sponsor_trials": MIN_SPONSOR_TRIALS,
-        "sponsors_ranked": len(sponsors),
-        "built": datetime.now().isoformat(timespec="seconds"),
-    }
+    summary["sponsors_ranked"] = len(sponsors)
 
     # --- write ---------------------------------------------------------------
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     (OUT / "sponsors.json").write_text(json.dumps(sponsors, separators=(",", ":")))
+    (OUT / "papers.json").write_text(json.dumps(papers, separators=(",", ":")))
 
-    clean = pd.DataFrame({
-        "actrn": "ACTRN" + due["ACTRN"].astype("int64").astype(str),
-        "title": due["STUDY TITLE"].astype(str).str.strip(),
-        "sponsor": due["sponsor"],
-        "sponsor_type": due["PRIMARY SPONSOR TYPE"].fillna(""),
-        "status": due["RECRUITMENT STATUS"],
-        "phase": due["PHASE"].fillna(""),
-        "study_type": due["STUDY TYPE"].fillna(""),
-        "completion": due["pc"].dt.strftime("%Y-%m-%d"),
-        "completion_source": due["pc_source"],
+    due = due.sort_values("months_since", ascending=False)
+    trials = pd.DataFrame({
+        "registry": due["registry"], "trial_id": due["trial_id"], "title": due["title"],
+        "sponsor": due["sponsor"], "sponsor_type": due["sponsor_type"],
+        "status": due["due_status"], "phase": due["phase"], "study_type": due["study_type"],
+        "completion": due["pc"].dt.strftime("%Y-%m-%d"), "completion_source": due["pc_source"],
         "months_since": due["months_since"],
+        "participants": due["participants"].fillna(-1).astype(int),
+        "conditions": due["conditions"].map(lambda v: "; ".join(v)),
         "tier": due["tier"],
-        "registry_results": due["has_registry"],
-        "external_publication": due["has_ext"],
-        "legacy_citation": due["has_legacy"],
+        "registry_results": due["registry_results"], "linked_paper": due["linked_paper"],
+        "legacy_citation": due["legacy_citation"], "literature_match": due["lit_results"],
+        "url": due["url"],
     })
-    clean["url"] = clean["actrn"].str[5:].map(TRIAL_URL.format)
-    clean = clean.sort_values(["months_since"], ascending=False)
-    clean.to_csv(OUT / "trials.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+    trials.to_csv(OUT / "trials.csv", index=False)
     pd.DataFrame(sponsors).to_csv(OUT / "sponsors.csv", index=False)
+    pd.DataFrame([{**{k: v for k, v in s.items() if k not in ("all", "after")},
+                   **{f"all_{k}": v for k, v in s["all"].items()},
+                   **{f"after_{k}": v for k, v in s["after"].items()}}
+                  for s in summary["funders"]["signatories"]]).to_csv(OUT / "pledge_signatories.csv", index=False)
 
-    compact = clean.drop(columns=["url", "registry_results", "external_publication",
-                                  "legacy_citation"])
-    compact["ev"] = (clean["registry_results"].astype(int) * 4
-                     + clean["external_publication"].astype(int) * 2
-                     + clean["legacy_citation"].astype(int))
+    compact = trials[["registry", "trial_id", "title", "sponsor", "status", "phase", "study_type",
+                      "completion", "months_since", "participants", "conditions", "tier"]].copy()
+    compact["ev"] = (trials["registry_results"].astype(int) * 4 + trials["linked_paper"].astype(int) * 2
+                     + trials["legacy_citation"].astype(int) + trials["literature_match"].astype(int) * 8)
+    compact["url"] = trials["url"]
     (OUT / "trials.json").write_text(json.dumps(
         {"columns": list(compact.columns), "rows": compact.values.tolist()},
         separators=(",", ":"), default=str))
 
-    h = summary["headline"]
-    print(f"Snapshot {summary['snapshot_date']}: {total_records} records")
-    print(f"Completed, due (primary completion before {summary['cutoff_date']}): {h['due']}")
-    print(f"  registry results {h['registry']} ({h['pct_registry']}%)")
-    print(f"  paper only       {h['paper_only']} ({h['pct_paper_only']}%)")
-    print(f"  nothing found    {h['none']} ({h['pct_none']}%)")
-    h2 = summary["headline_24m"]
-    print(f"  24m+ subset: {h2['due']} due, nothing found {h2['none']} ({h2['pct_none']}%), registry {h2['pct_registry']}%")
-    print("Quality:", json.dumps(quality))
-    print("Funders:", json.dumps(funder_stats, indent=1))
-    print(f"Sponsors ranked (>= {MIN_SPONSOR_TRIALS} due trials): {len(sponsors)}")
+    for name, r in summary["registries"].items():
+        h, e, p = r["headline"], r["evidence"], r["participants"]
+        print(f"\n[{name}] due {h['due']}: registry {h['pct_registry']}% · paper only "
+              f"{h['pct_paper_only']}% · nothing {h['none']} ({h['pct_none']}%)")
+        print(f"  search rescued {e['rescued_by_search']} trials; volunteers in 'nothing found' "
+              f"interventional trials: {p['none']:,} across {p['none_trials']} trials")
+    print(f"\nSponsors ranked: {len(sponsors)} · signatory funders matched: "
+          f"{len(summary['funders']['signatories'])}")
+    for s in summary["funders"]["signatories"]:
+        print(f"  {s['funder'][:45]:45} {s['all']['due']:5} due · after deadline {s['after']['due']:4} "
+              f"→ registry {s['after']['pct_registry']}% · none {s['after']['pct_none']}%")
 
 
 if __name__ == "__main__":

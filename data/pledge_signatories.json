@@ -1,0 +1,32 @@
+{
+  "source": "https://www.who.int/news/item/18-05-2017-joint-statement-on-registration",
+  "retrieved": "2026-12-12",
+  "pledge": "Within 12 months of becoming a signatory of this statement, we each pledge to develop and implement a policy with mandated timeframes for prospective registration and public disclosure of the results of clinical trials that we fund, co-fund, sponsor or support. We each agree to monitor registration and endorse the development of systems to monitor results reporting on an ongoing basis. We agree to share challenges and progress in the monitoring of these policies. We agree that transparency is important and therefore the outputs from the monitoring process will be publicly available.",
+  "note": "Signatories without a 'joined' date on the WHO page signed on 18 May 2017. 'pattern' is the regular expression this project uses to recognise the funder in registry funding-source text; 'exclude' removes known false matches.",
+  "signatories": [
+    {"name": "Health Research Council of New Zealand", "joined": "2020-07-27", "pattern": "health resea?r?ch council|\\bHRC\\b", "exclude": "medical research council"},
+    {"name": "UK Medical Research Council", "joined": "2017-05-18", "pattern": "medical research council|\\bMRC\\b", "exclude": "national health|nhmrc|south africa|indian council|health and medical|korea|hong kong"},
+    {"name": "UK National Institute for Health Research (NIHR)", "joined": "2017-08-08", "pattern": "\\bNIHR\\b|national institute (for|of) health (and care )?research|health technology assessment programme|\\bHTA programme|efficacy and mechanism evaluation|research for patient benefit|programme grants for applied research|health services and delivery research|public health research programme", "exclude": "singapore|korea"},
+    {"name": "Wellcome Trust", "joined": "2017-05-18", "pattern": "wellcome", "exclude": ""},
+    {"name": "Bill and Melinda Gates Foundation", "joined": "2017-05-18", "pattern": "gates foundation|melinda gates|\\bBMGF\\b", "exclude": ""},
+    {"name": "Indian Council of Medical Research", "joined": "2017-05-18", "pattern": "indian council of medical research|\\bICMR\\b", "exclude": ""},
+    {"name": "Inserm", "joined": "2017-05-18", "pattern": "\\binserm\\b", "exclude": ""},
+    {"name": "Research Council of Norway", "joined": "2017-05-18", "pattern": "research council of norway|norwegian research council|norges forskningsr", "exclude": ""},
+    {"name": "UK Department for International Development (DFID)", "joined": "2017-05-31", "pattern": "department for international development|\\bDFID\\b", "exclude": ""},
+    {"name": "ZonMw", "joined": "2017-07-10", "pattern": "zonmw", "exclude": ""},
+    {"name": "EDCTP", "joined": "2017-07-05", "pattern": "\\bEDCTP\\b|developing countries clinical trials partnership", "exclude": ""},
+    {"name": "European Commission (Horizon 2020)", "joined": "2017-10-27", "pattern": "horizon 2020|\\bH2020\\b", "exclude": ""},
+    {"name": "Canadian Institutes of Health Research (CIHR)", "joined": "2020-10-28", "pattern": "canadian institutes? of health research|\\bCIHR\\b", "exclude": ""},
+    {"name": "Belgian Health Care Knowledge Centre (KCE)", "joined": "2025-07-15", "pattern": "belgian health care knowledge|\\bKCE\\b", "exclude": ""},
+    {"name": "Médecins Sans Frontières", "joined": "2017-05-18", "pattern": "m[ée]decins sans fronti[eè]res|doctors without borders|\\bMSF\\b", "exclude": ""},
+    {"name": "Medicines for Malaria Venture (MMV)", "joined": "2017-05-24", "pattern": "medicines for malaria venture|\\bMMV\\b", "exclude": ""},
+    {"name": "Drugs for Neglected Diseases initiative (DNDi)", "joined": "2017-05-18", "pattern": "drugs for neglected diseases|\\bDNDi\\b", "exclude": ""},
+    {"name": "PATH", "joined": "2017-05-18", "pattern": "(?-i:\\bPATH\\b)|program for appropriate technology in health", "exclude": ""},
+    {"name": "CEPI", "joined": "2017-05-18", "pattern": "\\bCEPI\\b|coalition for epidemic preparedness", "exclude": ""},
+    {"name": "Institut Pasteur", "joined": "2017-05-18", "pattern": "institut pasteur|pasteur institute", "exclude": ""},
+    {"name": "Epicentre", "joined": "2017-05-18", "pattern": "^epicentre\\b", "exclude": ""},
+    {"name": "FIND", "joined": "2017-05-26", "pattern": "foundation for innovative new diagnostics|(?-i:\\bFIND\\b)", "exclude": ""},
+    {"name": "TB Alliance", "joined": "2017-06-13", "pattern": "tb alliance|global alliance for tb drug", "exclude": ""},
+    {"name": "Aeras", "joined": "2017-06-13", "pattern": "\\baeras\\b", "exclude": ""}
+  ]
+}

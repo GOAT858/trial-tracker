@@ -18,10 +18,14 @@
     <p class="kicker">Sponsors</p>
     <h1>Who owes the most results</h1>
     <p class="lede">The sponsor is the organisation responsible for a trial, and for reporting it. Every organisation with at least
-      <span id="minN">10</span> completed trials past the 12-month deadline is listed. Click a row for its report card.</p>
+      <span id="minN">10</span> completed trials past the 12-month deadline is listed. Figures count trials completed from 2018 on, after the 2017 pledge,
+      so they reflect current practice rather than decades-old records; switch to "any year" for the full history. Click a row for its report card.</p>
     <div id="regbar"></div>
     <div class="controls">
       <input type="search" id="q" placeholder="Search sponsors" aria-label="Search sponsors">
+      <select id="period" aria-label="Completion period">
+        <option value="recent">Completed 2018 on (after the pledge)</option><option value="all">Completed in any year</option>
+      </select>
       <select id="type" aria-label="Sponsor type"><option value="">All sponsor types</option></select>
       <select id="min" aria-label="Minimum trials">
         <option value="10">10+ trials due</option><option value="25">25+ trials due</option>
@@ -72,7 +76,8 @@ RO.boot(async summary => {
 
   function rows() {
     const r = RO.registry(), q = $("q").value.trim().toLowerCase(), type = $("type").value, min = +$("min").value;
-    return all.filter(s => (r === "all" || s.reg === r) && s.due >= min && (!type || s.type === type)
+    const recent = $("period").value === "recent";
+    return all.map(s => recent ? { ...s, ...s.recent, whole: s } : { ...s, whole: s }).filter(s => (r === "all" || s.reg === r) && s.due >= min && (!type || s.type === type)
         && (!q || s.sponsor.toLowerCase().includes(q)) && !($("noEarly").checked && s.pct_early_phase > 50))
       .sort((a, b) => {
         const k = sort.key, va = a[k], vb = b[k];
@@ -100,7 +105,7 @@ RO.boot(async summary => {
         return `<td class="${c.num ? "num" : ""} ${c.cls || ""}">${c.key.startsWith("pct") ? pct(v) : c.num ? fmt(v) : esc(v)}</td>`;
       }).join("");
       tr.querySelector(".barcell").appendChild(RO.segBar(s, { thin: true, labels: false, title: s.sponsor }));
-      const open = () => report(s);
+      const open = () => report(s.whole);
       tr.addEventListener("click", open);
       tr.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
       tb.appendChild(tr);
@@ -159,7 +164,8 @@ RO.boot(async summary => {
   $("card").addEventListener("close", () => { const u = new URL(location.href); u.searchParams.delete("sponsor"); history.replaceState(null, "", u); });
   $("card").addEventListener("click", e => { if (e.target === $("card")) $("card").close(); });
 
-  ["q", "type", "min", "noEarly"].forEach(id => $(id).addEventListener("input", () => { showAll = false; draw(); }));
+  if (RO.params().get("period") === "all") $("period").value = "all";
+  ["q", "period", "type", "min", "noEarly"].forEach(id => $(id).addEventListener("input", () => { showAll = false; draw(); }));
   $("more").addEventListener("click", () => { showAll = true; draw(); });
   document.addEventListener("ro:registry", draw);
   draw();

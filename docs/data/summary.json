@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:25:22",
+ "built": "2026-12-12T13:40:03",
  "registries": {
   "ANZCTR": {
    "name": "ANZCTR",
@@ -26,7 +26,8 @@
     "completed_not_yet_due": 277,
     "completed_date_in_future": 0,
     "literature_links": 10973,
-    "literature_trials": 7119
+    "literature_trials": 7119,
+    "names_nct": 102
    },
    "cutoff_date": "2025-12-12",
    "headline": {
@@ -55,6 +56,30 @@
     "pct_paper_only": 30.5,
     "none": 718,
     "pct_none": 55.2
+   },
+   "since_pledge": {
+    "due": 6089,
+    "registry": 1789,
+    "pct_registry": 29.4,
+    "paper_only": 1950,
+    "pct_paper_only": 32.0,
+    "none": 2350,
+    "pct_none": 38.6
+   },
+   "participants_since_pledge": {
+    "max_per_trial": 5000,
+    "interventional_trials": 5334,
+    "trials_counted": 5273,
+    "trials_over_cap": 61,
+    "trials_unknown": 0,
+    "registry": 318391,
+    "registry_trials": 1527,
+    "paper_only": 398474,
+    "paper_only_trials": 1729,
+    "none": 228991,
+    "none_trials": 2017,
+    "total": 945856,
+    "final_share": 100.0
    },
    "participants": {
     "max_per_trial": 5000,
@@ -90,6 +115,9 @@
     "registry_results": 2459,
     "linked_paper": 4489,
     "legacy_citation": 1881,
+    "ctgov_results": 0,
+    "ctgov_only": 0,
+    "names_nct": 86,
     "lit_results": 3411,
     "lit_other_only": 587,
     "rescued_by_search": 521
@@ -814,7 +842,8 @@
     "completed_not_yet_due": 1411,
     "completed_date_in_future": 0,
     "literature_links": 0,
-    "literature_trials": 0
+    "literature_trials": 0,
+    "names_nct": 0
    },
    "cutoff_date": "2025-12-12",
    "headline": {
@@ -843,6 +872,30 @@
     "pct_paper_only": 0.0,
     "none": 711,
     "pct_none": 85.9
+   },
+   "since_pledge": {
+    "due": 9524,
+    "registry": 5980,
+    "pct_registry": 62.8,
+    "paper_only": 0,
+    "pct_paper_only": 0.0,
+    "none": 3544,
+    "pct_none": 37.2
+   },
+   "participants_since_pledge": {
+    "max_per_trial": 5000,
+    "interventional_trials": 7630,
+    "trials_counted": 7396,
+    "trials_over_cap": 233,
+    "trials_unknown": 1,
+    "registry": 1623208,
+    "registry_trials": 4746,
+    "paper_only": 0,
+    "paper_only_trials": 0,
+    "none": 628072,
+    "none_trials": 2650,
+    "total": 2251280,
+    "final_share": 71.9
    },
    "participants": {
     "max_per_trial": 5000,
@@ -878,6 +931,9 @@
     "registry_results": 15808,
     "linked_paper": 0,
     "legacy_citation": 14924,
+    "ctgov_results": 0,
+    "ctgov_only": 0,
+    "names_nct": 0,
     "lit_results": 0,
     "lit_other_only": 0,
     "rescued_by_search": 0
@@ -1279,13 +1335,13 @@
    "by_phase": [
     {
      "group": "Not stated",
-     "due": 9950,
-     "registry": 6583,
-     "pct_registry": 66.2,
+     "due": 15064,
+     "registry": 10026,
+     "pct_registry": 66.6,
      "paper_only": 0,
      "pct_paper_only": 0.0,
-     "none": 3367,
-     "pct_none": 33.8
+     "none": 5038,
+     "pct_none": 33.4
     },
     {
      "group": "Not Applicable",
@@ -1296,16 +1352,6 @@
      "pct_paper_only": 0.0,
      "none": 2199,
      "pct_none": 35.2
-    },
-    {
-     "group": "Not Specified",
-     "due": 5114,
-     "registry": 3443,
-     "pct_registry": 67.3,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 1671,
-     "pct_none": 32.7
     },
     {
      "group": "Phase II",
@@ -1666,6 +1712,30 @@
    "none": 1429,
    "pct_none": 67.2
   },
+  "since_pledge": {
+   "due": 15613,
+   "registry": 7769,
+   "pct_registry": 49.8,
+   "paper_only": 1950,
+   "pct_paper_only": 12.5,
+   "none": 5894,
+   "pct_none": 37.8
+  },
+  "participants_since_pledge": {
+   "max_per_trial": 5000,
+   "interventional_trials": 12964,
+   "trials_counted": 12669,
+   "trials_over_cap": 294,
+   "trials_unknown": 1,
+   "registry": 1941599,
+   "registry_trials": 6273,
+   "paper_only": 398474,
+   "paper_only_trials": 1729,
+   "none": 857063,
+   "none_trials": 4667,
+   "total": 3197136,
+   "final_share": 83.6
+  },
   "participants": {
    "max_per_trial": 5000,
    "interventional_trials": 30791,
@@ -1700,6 +1770,9 @@
    "registry_results": 18267,
    "linked_paper": 4489,
    "legacy_citation": 16805,
+   "ctgov_results": 0,
+   "ctgov_only": 0,
+   "names_nct": 86,
    "lit_results": 3411,
    "lit_other_only": 587,
    "rescued_by_search": 521
@@ -2120,6 +2193,16 @@
   ],
   "by_phase": [
    {
+    "group": "Not stated",
+    "due": 15699,
+    "registry": 10072,
+    "pct_registry": 64.2,
+    "paper_only": 342,
+    "pct_paper_only": 2.2,
+    "none": 5285,
+    "pct_none": 33.7
+   },
+   {
     "group": "Not Applicable",
     "due": 13925,
     "registry": 5920,
@@ -2128,26 +2211,6 @@
     "pct_paper_only": 22.9,
     "none": 4821,
     "pct_none": 34.6
-   },
-   {
-    "group": "Not stated",
-    "due": 10585,
-    "registry": 6629,
-    "pct_registry": 62.6,
-    "paper_only": 342,
-    "pct_paper_only": 3.2,
-    "none": 3614,
-    "pct_none": 34.1
-   },
-   {
-    "group": "Not Specified",
-    "due": 5114,
-    "registry": 3443,
-    "pct_registry": 67.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 1671,
-    "pct_none": 32.7
    },
    {
     "group": "Phase 1",
@@ -9224,5 +9287,7 @@
    }
   ]
  },
- "sponsors_ranked": 392
+ "sponsors_ranked": 388,
+ "recent_from": "2018-01-01",
+ "ctgov_checked": null
 }

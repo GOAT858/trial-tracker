@@ -1,97 +1,130 @@
 # Results Owed
 
-A public tracker of completed clinical trials in the **Australian New Zealand Clinical Trials Registry
-(ANZCTR)** that have disclosed no results. It measures them against the 12-month deadline that the
-world's largest medical research funders signed up to in 2017.
+**A public, trial-by-trial tracker of completed clinical trials that never disclosed their results, for two
+major registries that had none: the Australian New Zealand Clinical Trials Registry (ANZCTR) and the
+international ISRCTN registry.**
 
 **Live site:** _add the GitHub Pages URL here_
 
 ## After the headlines
 
-On **18 May 2017** the WHO announced that "about 50% of clinical trials go unreported". Funders including
-the Gates Foundation, Wellcome, the UK MRC and the Indian Council of Medical Research signed a
-[joint statement](https://www.who.int/news/item/18-05-2017-joint-statement-on-registration). They pledged
-results disclosure within 12 months of primary completion, and public systems to monitor it. The
-**Health Research Council of New Zealand**, whose trials are registered on ANZCTR, joined on
-**27 July 2020**.
+On **18 May 2017** the WHO announced that about half of all clinical trials go unreported. The world's
+biggest health research funders, including the Gates Foundation, Wellcome, the UK Medical Research Council
+and NIHR, the Indian Council of Medical Research and Médecins Sans Frontières, signed a
+[joint statement](https://www.who.int/news/item/18-05-2017-joint-statement-on-registration). They pledged:
 
-Then the story left the news. The US got the FDAAA TrialsTracker and the EU got the EU Trials Tracker.
-ANZCTR, the registry for Australia and New Zealand, has no public tracker that we could find. This
-project is that tracker.
+- results disclosed within **12 months** of a trial's primary completion;
+- monitoring of it; and, in the statement's last line, *"the outputs from the monitoring process will be
+  publicly available."*
 
-## What it found (snapshot 12 Dec 2026, 29,155 registered trials)
+New Zealand's Health Research Council joined in 2020. Then the story left the news. The US got the FDAAA
+TrialsTracker and the EU got the EU Trials Tracker. For ANZCTR and ISRCTN we found no live public monitor
+that names trials. This project is that monitor, rebuilt from public data by scripts anyone can run.
 
-| Completed trials whose primary completion was more than 12 months ago | 11,142 | |
-|---|---:|---:|
-| Results posted in the registry | 2,459 | 22.1% |
-| No registry results, but a linked paper or citation exists | 4,181 | 37.5% |
-| **No results found anywhere** | **4,502** | **40.4%** |
+## What it found
 
-- **77.9% have no results in the registry**, which is the WHO statement's 12-month standard.
-- **The pledge check:** of 95 HRC-funded trials completed *after* the Council signed, 32 (33.7%) posted
-  results in the registry. The pledge covers all of them.
-- Disclosure in the registry rose after ANZCTR added a structured results section (Oct 2018), peaked
-  at about 36% for trials completed in 2021, and has slid back since.
-- Commercial sponsors: 13.8% registry results, 63.3% nothing found. The single largest sponsor with
-  nothing found is a phase-1 contract research organisation (152 of 153 trials). Early-phase trials have
-  weaker reporting norms, so the site shows each sponsor's early-phase share alongside its figures.
+<!-- FIGURES -->
+
+## The site
+
+| Page | What it does |
+|---|---|
+| **Overview** | Headline figures, the pledge, each signatory measured against it, the people affected, the trend since 2017, disease areas, sponsor types and phases |
+| **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card |
+| **Funders** | Every signatory of the 2017 statement named in the registries' funding fields, each measured only on trials ending after its own policy deadline, plus every other named funder |
+| **Look up a trial** | Search all 35,000+ due trials by registration number, title, condition or sponsor. Each trial shows exactly what was checked and what was found |
+| **Take action** | For participants (a message to send), sponsors (how to post results on each registry), funders and journalists |
+| **Method** | The rule, the registries, the literature search, validation, limitations, who else does this, downloads, how to reproduce it |
+
+Every view is linkable (`?r=ANZCTR`, `?trial=ACTRN…`, `?sponsor=…`). All data is downloadable as CSV and JSON
+from `docs/data/`.
 
 ## The rule
 
-Taken from the WHO statement itself, so the threshold is the one funders signed rather than ours:
+The threshold is the one the funders signed, not ours.
 
-1. **Due:** status Completed (Stopped early is reported separately), and primary completion more than
-   12 months before the snapshot. Primary completion = `ACTUAL LAST VISIT DATE` ("last visit of the
-   last subject"), falling back to `ACTUAL END DATE`.
-2. **Registry results:** any entry in the STUDY RESULTS sheet except Protocol or Statistical analysis plan.
-3. **Paper only:** no registry results, but an EXTERNAL PUBLICATIONS match (ANZCTR's own Embase /
-   Dimensions match on the trial ID), or a citation-like entry in the legacy free-text PUBLICATION field.
-   Placeholders such as "nil", "none to date" and "not applicable" (1,141 of them) don't count.
+1. **Due:** the registry marks the trial completed (stopped-early trials are reported separately), and its
+   primary completion date is more than 12 months before the snapshot.
+2. **Results in a registry:** the registry record carries results (summary results, results article,
+   plain-language summary and similar, but not a protocol or analysis plan). Or the trial is also
+   registered on ClinicalTrials.gov, names that NCT number, and results are posted there.
+3. **Paper only:** no registry results, but a publication exists. That means a paper the registry linked,
+   a citation in the registry's free-text publication field, or an article our search found carrying the
+   trial's registration number, published no earlier than the trial's end and not a review or protocol.
 4. **Nothing found:** none of the above.
 
 Every judgement call is made in the trial's favour, so "nothing found" is a floor.
 
+## How the literature search works
+
+`scripts/link_literature.py` looks for each trial's registration number in four places:
+
+1. PubMed's secondary-ID field: every record tagged with an ANZCTR or ISRCTN number.
+2. Europe PMC abstracts: every article mentioning the ID prefix, with IDs read from the abstract.
+3. PubMed Central full text (NCBI): an exact-ID search for every due trial still without evidence.
+   Registration numbers usually sit in a paper's methods section, where abstract searches can't see them.
+   Trials are searched again after 90 days.
+4. PubMed publication types for full-text hits, so that reviews (including Cochrane reviews, whose titles
+   look like trials') aren't counted as results.
+
+`scripts/link_ctgov.py` checks the ClinicalTrials.gov v2 API for every NCT number a registry record names.
+
 ## What it can't do
 
-- **"Nothing found" does not mean "hidden".** A paper that never prints its ACTRN can't be matched.
-  The claim is that results were not disclosed in the registry or anywhere linked to it. **Next step:**
-  link registry entries to PubMed by title and investigator, to separate "never published" from
-  "published but not linked".
-- **It's generous on purpose.** Any matched paper counts, though 1,777 of 12,548 auto-matched papers
-  have "protocol" or "rationale and design" in the title.
-- **Completion dates are self-reported.** 1,819 of 13,238 Completed trials have no completion date and
-  are excluded from every figure, which is itself a data-quality finding.
-- **It can't see *when* results were posted**, only whether they exist now.
-- **Sponsor names are merged by rule** (case, punctuation, "The", company suffixes, plus a short alias
-  list in `scripts/build.py`). Same-named organisations in different countries are kept apart.
-  Individual investigators are never named or ranked.
-- **One registry.** Reporting duties differ by jurisdiction, so this measures disclosure practice, not
-  law-breaking.
-- **Spot-checked, not audited:** five trials (three "nothing found", two "registry results") were checked
-  by hand against their live registry pages, and all five matched.
+- **"Nothing found" does not mean "hidden".** A paper that never prints the trial's registration number
+  is invisible to this method. The claim is precisely: no results in a registry, and no article
+  linked to the trial through its ID. The validation section of the Method page estimates how often a
+  paper exists anyway.
+- **It is generous on purpose.** Any registry-linked paper counts, even though some are protocols. A
+  full-text match counts even if the article only cites the trial.
+- **Dates are self-reported**, and completed trials with no date are left out (and counted).
+- **ISRCTN computes its status.** A trial shows as completed once its planned end date passes, unless the
+  trialist updates it.
+- **Other registrations** are seen only when the record names an NCT number. Results on the EU register or
+  a national registry are not checked.
+- **It measures practice against the WHO standard, not law-breaking.** Duties differ by country and
+  trial type.
+- **Sponsor names are merged by rule.** Individual investigators are never named.
+
+## Reproduce it
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/download_anzctr.py            # whole ANZCTR registry (Excel export, ~95 MB)
+.venv/bin/python scripts/download_isrctn.py            # whole ISRCTN registry (public API, ~250 requests)
+.venv/bin/python scripts/link_literature.py anzctr     # PubMed, Europe PMC, PMC full text (cached)
+.venv/bin/python scripts/link_literature.py isrctn
+.venv/bin/python scripts/link_ctgov.py                 # ClinicalTrials.gov results for dual-registered trials
+.venv/bin/python scripts/build.py                      # writes docs/data/*
+.venv/bin/python scripts/validate_sample.py search 60  # optional: draw the validation sample
+python3 -m http.server -d docs                         # then open http://localhost:8000
+```
+
+Raw registry snapshots are not committed because of their size. `data/raw/manifest.json` and
+`data/raw/isrctn/manifest.json` record each snapshot's date, size and SHA-256. The literature caches in
+`data/literature/` are committed, so rebuilds are incremental.
+
+Downloads are polite:
+- ANZCTR has no API. The script requests its "Download ALL trials to Excel" export once, in a single
+  session.
+- ISRCTN asks automated users to use its API rather than scrape pages. The script does that,
+  sequentially, at one request a second.
+- NCBI requests stay under its three-a-second limit.
+
+`.github/workflows/refresh.yml` reruns everything weekly and commits the result, so the tracker stays
+a live monitor and its history is kept in git.
 
 ## Who else is working on this
 
 | What exists | Coverage | Why it leaves the gap |
 |---|---|---|
-| FDAAA TrialsTracker | US FDA-regulated trials | US only |
+| FDAAA TrialsTracker | US FDA-regulated trials | US only. Reported about 78% compliance in April 2025 |
 | EU Trials Tracker | EU Clinical Trials Register | EU only |
-| *J Clin Epidemiol* 2025 study | ANZCTR + ISRCTN | One-off snapshot (about 10% of ANZCTR records had results), not a live tool |
+| ANZCTR's own reporting tools and auto-linking | ANZCTR | Help sponsors report. Not a public per-trial list of what's overdue |
+| UK Health Research Authority | UK-approved research | Requires a final report. No public per-trial tracker found |
+| Published studies (e.g. MJA 2023, J Clin Epidemiol 2025) | ANZCTR and ISRCTN samples | One-off snapshots, not live tools |
 | Commercial disclosure vendors | Many registries | Private and paid, sold to the sponsors being measured |
 | WHO ICTRP | Aggregates registries | A search portal, not a compliance tracker |
-
-## Rebuild it
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/download_anzctr.py   # whole registry, ~95 MB zip, about 2 minutes
-.venv/bin/python scripts/build.py             # writes docs/data/*
-python3 -m http.server -d docs                # then open http://localhost:8000
-```
-
-The raw zip is not committed (it's 95 MB). `data/raw/manifest.json` records the snapshot's date, size
-and sha256. ANZCTR has no API: the download script fills in the search form and requests its
-"Download ALL trials to Excel" export, in a single sequential session.
 
 ## Declarations
 
@@ -100,5 +133,6 @@ and sha256. ANZCTR has no API: the download script fills in the search form and 
   Everything in this repository was written and downloaded after kickoff (12 Dec 2026, 1 PM Eastern).
 - **AI tools:** built with Claude Code (Anthropic's Claude), which did research, code and copy, with
   human direction and review.
-- **Data:** ANZCTR, used for non-commercial research. This project is not affiliated with ANZCTR, the
-  WHO or any funder.
+- **Data:** ANZCTR and ISRCTN records, used for non-commercial research; literature metadata from NLM
+  (PubMed, PMC) and Europe PMC; results status from ClinicalTrials.gov. This project is independent and
+  not affiliated with any registry, the WHO, any funder or any sponsor.

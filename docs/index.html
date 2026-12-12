@@ -37,14 +37,14 @@
         <div class="note">The WHO statement's 12-month deadline has passed for every one</div>
       </div>
       <div class="card tile">
-        <div class="label">Have no results posted in the registry</div>
+        <div class="label">Have no results posted in a registry</div>
         <div class="value"><span id="noRegPct">–</span></div>
         <div class="note"><span id="noRegN">–</span> trials, the registry being where funders pledged results would go</div>
       </div>
       <div class="card tile alert">
         <div class="label">Have no results we could find anywhere</div>
         <div class="value"><span data-k="headline.none">–</span></div>
-        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry, and no paper carrying the trial's ID in PubMed, Europe PMC or PubMed Central full text</div>
+        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry or on ClinicalTrials.gov, and no paper carrying the trial's ID in PubMed, Europe PMC or PubMed Central full text</div>
       </div>
       <div class="card tile alert">
         <div class="label">People who volunteered for those trials</div>
@@ -57,7 +57,7 @@
       <div id="heroSeg"></div>
     </div>
     <div class="callout">
-      <b>What "nothing found" means.</b> Nothing in the registry, and no article we could link to the trial through its
+      <b>What "nothing found" means.</b> Nothing in the registry (or on ClinicalTrials.gov, if the trial is registered there too), and no article we could link to the trial through its
       registration number, after searching the registry's own links, PubMed, Europe PMC and the full text of PubMed Central. It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is invisible to this
       method. Every judgement call is made in the trial's favour, so these figures are floors.
       <a href="method.html">How it works</a> · <a href="method.html#validation">How often we're wrong</a>.
@@ -113,6 +113,15 @@
     <p class="sub">Completed trials by year of completion, share in each tier. Years with fewer than 20 trials are left out. The most
       recent years have had the least time for a journal paper, so their "nothing found" share will fall a little; the registry deadline
       has passed for all of them.</p>
+    <div class="tiles" style="margin-bottom:16px">
+      <div class="card tile"><div class="label">Trials completed 2018 on, now past the deadline</div>
+        <div class="value" data-k="since_pledge.due">–</div><div class="note">every one finished after the funders' pledge</div></div>
+      <div class="card tile"><div class="label">Of those, posted results in a registry</div>
+        <div class="value"><span data-k="since_pledge.pct_registry">–</span>%</div><div class="note"><span data-k="since_pledge.registry">–</span> trials</div></div>
+      <div class="card tile alert"><div class="label">Of those, nothing found anywhere</div>
+        <div class="value" data-k="since_pledge.none">–</div><div class="note"><span data-k="since_pledge.pct_none">–</span>% of them, with
+        <span data-k="participants_since_pledge.none">–</span> volunteers in the interventional ones</div></div>
+    </div>
     <div class="card">
       <div id="trendLegend"></div>
       <div class="chart" id="trendChart"></div>

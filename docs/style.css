@@ -136,8 +136,8 @@ blockquote.pledge footer { font-family: var(--sans); font-size: 13px; color: var
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr 52px; } .hbar .track { grid-column: 1 / -1; grid-row: 2; } }
 
 /* charts */
-.chart { position: relative; }
-.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart svg { display: block; width: 100%; min-width: 620px; height: auto; overflow: visible; }
 .chart text { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
 .chart .annot { stroke: var(--ink-2); stroke-width: 1; }

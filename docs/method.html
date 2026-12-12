@@ -31,7 +31,8 @@
         date is more than 12 months before the registry snapshot. Twelve months is the WHO joint statement's deadline for results in a registry.</li>
       <li><b>Results in the registry</b> <i class="sw bg-registry"></i>: the registry record carries a results entry (summary results, a
         results article, a plain-language summary, a conference abstract and similar), not counting protocols, analysis plans or participant
-        information.</li>
+        information. Many trials are registered twice; if the record names a ClinicalTrials.gov number (NCT…) and that ClinicalTrials.gov
+        record has results posted, that counts too.</li>
       <li><b>Paper found, no registry results</b> <i class="sw bg-paper"></i>: no registry results, but a publication exists: one the
         registry itself linked, a citation in the registry's free-text publication field, or an article our literature search found carrying the
         trial's registration number that plausibly reports it.</li>
@@ -60,7 +61,7 @@
       <li><b>Europe PMC abstracts.</b> Every article whose text mentions the registry's ID prefix is harvested and IDs are read from its abstract.</li>
       <li><b>PubMed Central full text.</b> For every due trial still without evidence, its exact registration number is searched
         in the full text of all PubMed Central articles (NCBI), where registration numbers usually sit in the methods section.
-        IDs are tested in groups of 50 and any group with a hit is split until each hit is pinned to one trial.</li>
+        Trials are searched again after 90 days, because papers keep appearing.</li>
     </ol>
     <p>An article found this way counts as a trial's results only if it is not a review, meta-analysis or protocol/design paper, and was
       published no earlier than the year the trial ended. Publication types come from PubMed, and anything in the Cochrane Database of
@@ -90,6 +91,9 @@
       <li><b>ISRCTN status is computed.</b> ISRCTN marks a trial "Completed" once its planned overall end date passes, unless the trialist
         updates it. Some ISRCTN trials counted here may really still be running, which would overstate ISRCTN's figures; equally, ISRCTN's end
         date is the overall end, usually later than primary completion, which understates them.</li>
+      <li><b>Other registrations.</b> ClinicalTrials.gov results are checked only when the record names an NCT number. A trial registered
+        elsewhere too (the EU Clinical Trials Register, a national registry) without saying so may have results we don't see, and papers that
+        cite only that other number are missed. Industry trials are the most affected.</li>
       <li><b>We can't see when results were posted</b>, only whether they exist now, so "results in the registry" may include late reporting.</li>
       <li><b>Generous by design.</b> Any registry-linked paper counts, though some are protocols; any citation in a free-text field counts; any
         output attached to an ISRCTN record that isn't a protocol or plan counts.</li>
@@ -178,7 +182,9 @@ RO.boot(async summary => {
   $("regNotes").innerHTML = regs.map(r => `<h3>${esc(r.name)}</h3><ul>
       <li>Registry results: ${esc(r.registry_results_label)}.</li>
       <li>Registry-linked paper: ${esc(r.linked_paper_label)}.</li>
-      <li>Free-text citation: ${esc(r.legacy_label)}.</li></ul>`).join("");
+      <li>Free-text citation: ${esc(r.legacy_label)}.</li>
+      ${r.evidence.names_nct ? `<li>ClinicalTrials.gov: ${fmt(r.evidence.names_nct)} completed trials name an NCT number; ${fmt(r.evidence.ctgov_results)} of those
+        have results posted there, ${fmt(r.evidence.ctgov_only)} of them with no results on ${esc(r.name)} itself${summary.ctgov_checked ? ` (checked ${esc(summary.ctgov_checked)})` : ""}.</li>` : ""}</ul>`).join("");
   $("noDate").textContent = fmt(regs.reduce((a, r) => a + r.quality.completed_no_date, 0));
   $("litTable").innerHTML = `<thead><tr><th>Registry</th><th class="num">Trial–article links found</th><th class="num">Trials with any article</th><th class="num">Completed trials counted as having a paper via search</th><th class="num">…of which the registry showed nothing</th></tr></thead><tbody>` +
     regs.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.quality.literature_links)}</td><td class="num">${fmt(r.quality.literature_trials)}</td><td class="num">${fmt(r.evidence.lit_results)}</td><td class="num">${fmt(r.evidence.rescued_by_search)}</td></tr>`).join("") + "</tbody>";

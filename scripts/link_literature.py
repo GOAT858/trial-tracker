@@ -73,8 +73,11 @@ def fetch(url, params=None, tries=5, timeout=120):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(3 * (i + 1))
-        except Exception:
+            # 429 = rate limited: a short pause is enough.
+            print(f"    retry {i + 1}: HTTP {e.code}", file=sys.stderr, flush=True)
+            time.sleep(1.5 if e.code == 429 else 3 * (i + 1))
+        except Exception as e:
+            print(f"    retry {i + 1}: {type(e).__name__} {e}"[:160], file=sys.stderr, flush=True)
             time.sleep(3 * (i + 1))
     raise RuntimeError(f"failed: {url[:200]}")
 
@@ -208,7 +211,7 @@ class Linker:
 
     # ---------------------------------------------------------- PMC full text
     def pmc(self):
-        """Exact-ID search of PubMed Central full text (NCBI), by group testing.
+        """Exact-ID search of PubMed Central full text (NCBI), one ID at a time.
 
         Same idea as search(), on NCBI's PMC index, which covers the full text
         of every PMC article and answers in a fraction of a second. Sequential,
@@ -231,18 +234,19 @@ class Linker:
 
         def esearch(ids):
             term = " OR ".join(f'"{sid(d)}"' for d in ids)
-            time.sleep(0.36)
+            time.sleep(0.4)
             return json.loads(fetch(EUTILS + "esearch.fcgi", {
                 "db": "pmc", "term": term, "retmode": "json", "retmax": 50}))["esearchresult"]
 
         def resolve(ids):
-            r = esearch(ids)
-            if int(r["count"]) == 0:
-                return []
-            if len(ids) == 1:
-                return [(ids[0], r["idlist"])]
-            mid = len(ids) // 2
-            return resolve(ids[:mid]) + resolve(ids[mid:])
+            # One query per ID: at the ~10% hit rate seen here, group testing
+            # costs more requests than it saves.
+            out = []
+            for d in ids:
+                r = esearch([d])
+                if int(r["count"]):
+                    out.append((d, r["idlist"]))
+            return out
 
         def summarise(pmcids):
             time.sleep(0.36)

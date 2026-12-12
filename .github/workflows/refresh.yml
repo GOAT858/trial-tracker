@@ -33,10 +33,13 @@ jobs:
         run: |
           python scripts/link_literature.py anzctr
           python scripts/link_literature.py isrctn
+      - name: ClinicalTrials.gov results for dual-registered trials
+        run: python scripts/link_ctgov.py
       - name: Build
         run: |
           python scripts/build.py
           python scripts/validate_sample.py report || true
+          CHROME=google-chrome sh scripts/make_og.sh || true   # GitHub runners ship Chrome
       - name: Commit
         run: |
           git config user.name "results-owed-bot"

@@ -29,6 +29,7 @@ TRIAL_COLUMNS = [
     "registry_results",  # bool: results posted in the registry itself
     "linked_paper",      # bool: paper linked by the registry
     "legacy_citation",   # bool: citation in a free-text publication field
+    "nct",               # list of ClinicalTrials.gov IDs the record gives
 ]
 
 SUFFIXES = re.compile(
@@ -60,8 +61,20 @@ ALIASES = {
 }
 
 
+# ISRCTN's 2004-07 imports from UK registers name the register batch rather
+# than the sponsor ("Record Provided by the NHSTCT Register - 2006 Update -
+# Department of Health"). Keep only the organisation.
+IMPORT_PREFIX = re.compile(
+    r"^(?:sponsor (?:not defined|to be confirmed)\s*-\s*)?(?:record (?:provided|supplied) by (?:the )?)?"
+    r"(?:nhstct register\s*-\s*\d{4} update\s*-\s*|nhs r&d .*?register\s*-\s*)?", re.I)
+IMPORT_HINT = re.compile(r"record (?:provided|supplied) by|nhstct register|programme register", re.I)
+
+
 def norm(name) -> str:
-    s = str(name or "").lower().replace("&", " and ")
+    s = str(name or "")
+    if IMPORT_HINT.search(s):
+        s = IMPORT_PREFIX.sub("", s)
+    s = s.lower().replace("&", " and ")
     s = re.sub(r"\(.*?\)", " ", s)
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()

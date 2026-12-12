@@ -32,7 +32,8 @@ SPONSOR_TYPES = {
     "Individual": "Individual",
     "Other": "Other",
 }
-SHEETS = ["TRIAL", "STUDY RESULTS", "EXTERNAL PUBLICATIONS", "FUNDING SOURCE", "CONDITION  CODE"]
+SHEETS = ["TRIAL", "STUDY RESULTS", "EXTERNAL PUBLICATIONS", "FUNDING SOURCE", "CONDITION  CODE",
+          "ADDITIONAL TRIAL IDENTIFIERS"]
 
 
 def manifest():
@@ -60,6 +61,10 @@ def load():
         lambda s: sorted({str(x).strip() for x in s.dropna()}))
     funders = sh["FUNDING SOURCE"].groupby("TRIAL ID")["FUNDING SOURCE NAME"].agg(
         lambda s: sorted({str(x).strip() for x in s.dropna()}))
+
+    other_ids = sh["ADDITIONAL TRIAL IDENTIFIERS"]
+    nct = other_ids.groupby("TRIAL ID")["ADDITIONAL TRIAL IDENTIFIERS"].agg(
+        lambda s: sorted({m.upper() for x in s.dropna() for m in re.findall(r"NCT\d{8}", str(x), re.I)}))
 
     pc = t["ACTUAL LAST VISIT DATE"].fillna(t["ACTUAL END DATE"])
     pc_source = pd.Series(None, index=t.index, dtype=object)
@@ -96,6 +101,7 @@ def load():
         "registry_results": t["TRIAL ID"].isin(has_registry),
         "linked_paper": t["TRIAL ID"].isin(has_ext),
         "legacy_citation": legacy,
+        "nct": t["TRIAL ID"].map(nct).apply(lambda v: v if isinstance(v, list) else []),
     })[TRIAL_COLUMNS]
 
     ext_titles = ext["TITLE"].astype(str)

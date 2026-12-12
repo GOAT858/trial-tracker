@@ -39,6 +39,7 @@ OUT = ROOT / "docs" / "data"
 LIT = ROOT / "data" / "literature"
 REGISTRY_MODULES = ["anzctr", "isrctn"]
 MIN_SPONSOR_TRIALS = 10
+RECENT_FROM = pd.Timestamp("2018-01-01")  # first full year after the WHO joint statement
 MIN_FUNDER_TRIALS = 10
 FUNDER_ALIASES = [
     (r"\bNHMRC\b|national health (and|&) medical research council", "National Health and Medical Research Council (NHMRC)"),
@@ -135,16 +136,22 @@ def summarise(comp, due, snapshot):
         "headline_24m": tier_counts(comp[comp["pc"] <= snapshot - pd.DateOffset(months=24)])
         if snapshot is not None else None,
         "stopped_early": tier_counts(due[due["due_status"] == "Stopped early"]),
+        # Trials that completed after the 2017 statement: the pledge's own era.
+        "since_pledge": tier_counts(comp[comp["pc"] >= RECENT_FROM]),
+        "participants_since_pledge": participants_block(comp[comp["pc"] >= RECENT_FROM]),
         "participants": participants_block(comp),
         "participants_stopped_early": participants_block(due[due["due_status"] == "Stopped early"]),
         "evidence": {
             "registry_results": int(comp["registry_results"].sum()),
             "linked_paper": int(comp["linked_paper"].sum()),
             "legacy_citation": int(comp["legacy_citation"].sum()),
+            "ctgov_results": int(comp["ctgov_results"].sum()),
+            "ctgov_only": int((comp["ctgov_results"] & ~comp["registry_results"]).sum()),
+            "names_nct": int(comp["nct"].map(bool).sum()),
             "lit_results": int(comp["lit_results"].sum()),
             "lit_other_only": int((comp["lit_other"] & ~comp["lit_results"]).sum()),
             # trials our own search moved out of "nothing found"
-            "rescued_by_search": int((comp["lit_results"] & ~comp["registry_results"]
+            "rescued_by_search": int((comp["lit_results"] & ~comp["registry_results"] & ~comp["ctgov_results"]
                                       & ~comp["linked_paper"] & ~comp["legacy_citation"]).sum()),
         },
         "by_year": [{"year": int(y), **tier_counts(g)}
@@ -218,8 +225,18 @@ def funder_tables(comp, due):
             "signatories": signatories, "all_funders": other}, trial_lists
 
 
+def load_ctgov():
+    """NCT number -> results posted on ClinicalTrials.gov (scripts/link_ctgov.py)."""
+    p = ROOT / "data" / "literature" / "ctgov.json"
+    if not p.exists():
+        return {}, None
+    d = json.loads(p.read_text())
+    return {k: v for k, v in d["studies"].items() if v["has_results"]}, d["checked_utc"][:10]
+
+
 def main():
     regs = load_registries()
+    ctgov, ctgov_date = load_ctgov()
     if not regs:
         sys.exit("No registry snapshots found. Run the download scripts first.")
 
@@ -252,13 +269,18 @@ def main():
                                 str(a["year"])[:4], int(a in res), a["where"]] for a in arts[:6]]
         due["lit_results"] = lit_res
         due["lit_other"] = lit_oth
+        due["ctgov_results"] = due["nct"].map(lambda v: any(n in ctgov for n in (v or [])))
+        quality["names_nct"] = int(due["nct"].map(bool).sum())
         frames.append(due)
         registry_info[meta["name"]] = {**meta, "quality": quality, "cutoff_date": str(cutoff.date())}
 
     due = pd.concat(frames, ignore_index=True)
     due["tier"] = "none"
     due.loc[due["linked_paper"] | due["legacy_citation"] | due["lit_results"], "tier"] = "paper_only"
-    due.loc[due["registry_results"], "tier"] = "registry"
+    # Results posted on ClinicalTrials.gov for a dual-registered trial count as
+    # registry results: they are public, structured and on a WHO-recognised
+    # registry, even if not on the registry this trial is listed under here.
+    due.loc[due["registry_results"] | due["ctgov_results"], "tier"] = "registry"
     due["months_since"] = ((due["snapshot"] - due["pc"]).dt.days / 30.44).round().astype(int)
     due["year"] = due["pc"].dt.year
     due = sponsor_keys(due)
@@ -281,7 +303,10 @@ def main():
         early = g["phase"].astype(str).str.contains(r"Phase 0|Phase 1\b|Phase I\b", regex=True)
         iv = g[g["study_type"].str.lower().str.startswith("interventional")]
         p = iv["participants"]
-        vol = int(p[(iv["tier"] == "none") & p.notna() & (p > 0) & (p <= MAX_PARTICIPANTS)].sum())
+        vol_ok = p.notna() & (p > 0) & (p <= MAX_PARTICIPANTS)
+        vol = int(p[(iv["tier"] == "none") & vol_ok].sum())
+        rec = g[g["pc"] >= RECENT_FROM]
+        rec_vol = int(p[(iv["tier"] == "none") & vol_ok & (iv["pc"] >= RECENT_FROM)].sum())
         sponsors.append({
             "reg": g["registry"].iat[0],
             "sponsor": g["sponsor"].iat[0],
@@ -292,9 +317,13 @@ def main():
             "volunteers_none": vol,
             "oldest_none": str(g.loc[g["tier"] == "none", "pc"].min().date()) if (g["tier"] == "none").any() else "",
             **tier_counts(g),
+            # The same figures for trials completed after the 2017 statement.
+            "recent": {**tier_counts(rec), "volunteers_none": rec_vol},
         })
     sponsors.sort(key=lambda r: (-r["none"], -r["due"]))
     summary["sponsors_ranked"] = len(sponsors)
+    summary["recent_from"] = str(RECENT_FROM.date())
+    summary["ctgov_checked"] = ctgov_date
 
     # --- write ---------------------------------------------------------------
     OUT.mkdir(parents=True, exist_ok=True)
@@ -315,6 +344,7 @@ def main():
         "tier": due["tier"],
         "registry_results": due["registry_results"], "linked_paper": due["linked_paper"],
         "legacy_citation": due["legacy_citation"], "literature_match": due["lit_results"],
+        "ctgov_results": due["ctgov_results"], "nct": due["nct"].map(lambda v: "; ".join(v or [])),
         "url": due["url"],
     })
     trials.to_csv(OUT / "trials.csv", index=False)
@@ -327,8 +357,10 @@ def main():
     compact = trials[["registry", "trial_id", "title", "sponsor", "status", "phase", "study_type",
                       "completion", "months_since", "participants", "conditions", "tier"]].copy()
     compact["ev"] = (trials["registry_results"].astype(int) * 4 + trials["linked_paper"].astype(int) * 2
-                     + trials["legacy_citation"].astype(int) + trials["literature_match"].astype(int) * 8)
+                     + trials["legacy_citation"].astype(int) + trials["literature_match"].astype(int) * 8
+                     + trials["ctgov_results"].astype(int) * 16)
     compact["url"] = trials["url"]
+    compact["nct"] = trials["nct"]
     (OUT / "trials.json").write_text(json.dumps(
         {"columns": list(compact.columns), "rows": compact.values.tolist()},
         separators=(",", ":"), default=str))

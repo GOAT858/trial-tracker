@@ -237,6 +237,7 @@ const RO = (() => {
   // ---------------------------------------------------------- trial detail
   const EV = [
     [4, "Results posted in the registry"],
+    [16, "Results posted on ClinicalTrials.gov, where the trial is also registered"],
     [2, "A paper the registry itself linked to the trial"],
     [1, "A citation in the registry's free-text publication field"],
     [8, "A paper carrying the trial ID, found by our PubMed / Europe PMC / PMC full-text search"],
@@ -265,11 +266,12 @@ const RO = (() => {
         <dt>Status</dt><dd>${esc(row[idx.status])}</dd>
         <dt>Completed</dt><dd>${esc(row[idx.completion])} · ${fmt(row[idx.months_since])} months ago</dd>
         <dt>Phase · type</dt><dd>${esc(row[idx.phase])} · ${esc(row[idx.study_type])}</dd>
-        <dt>Participants</dt><dd>${row[idx.participants] >= 0 ? fmt(row[idx.participants]) : "Not stated"}</dd>
+        <dt>Participants</dt><dd>${row[idx.participants] > 0 ? fmt(row[idx.participants]) : "Not stated"}</dd>
+        ${row[idx.nct] ? `<dt>Also registered</dt><dd>${row[idx.nct].split("; ").map(n => `<a href="https://clinicaltrials.gov/study/${esc(n)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</dd>` : ""}
         ${row[idx.conditions] ? `<dt>Condition area</dt><dd>${esc(row[idx.conditions])}</dd>` : ""}
       </dl>
       <h3>What we checked</h3>
-      <ul class="evlist">${EV.map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
+      <ul class="evlist">${EV.filter(([bit]) => bit !== 16 || row[idx.nct]).map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
       ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}${WHERE[p[5]] ? ` · ${WHERE[p[5]]}` : ""}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
       <p style="margin-top:18px"><a class="btn primary" href="${esc(row[idx.url])}" target="_blank" rel="noopener">Open the registry record</a>
       <a class="btn" href="act.html#participants">I took part in this trial</a></p>

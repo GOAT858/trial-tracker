@@ -69,8 +69,13 @@ def parse(xml_bytes):
         outputs = [o.get("outputType") for o in t.findall("i:outputs/i:output", NS)]
         sponsors = ft.findall("i:sponsor", NS)
         sp = sponsors[0] if sponsors else None
+        # Other registrations (ClinicalTrials.gov, EudraCT...): results may sit there.
+        sec = " ".join(filter(None, [txt(t, ".//i:clinicalTrialsGovNumber"), txt(t, ".//i:eudraCTNumber")] +
+                       [(n.get("canonicalSecondaryNumber") or "") + " " + (n.text or "")
+                        for n in t.findall(".//i:secondaryNumbers/i:secondaryNumber", NS)]))
         recs.append({
             "id": (isrctn.text or "").strip(),
+            "nct": sorted(set(re.findall(r"NCT\d{8}", sec, re.I))),
             "registered": (isrctn.get("dateAssigned") or "")[:10],
             "title": txt(t, "i:trialDescription/i:title"),
             "status_override": txt(t, "i:trialDesign/i:overallStatusOverride") or txt(t, ".//i:overallStatusOverride"),

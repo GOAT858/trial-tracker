@@ -96,7 +96,7 @@ def load():
         "sponsor_country": "",
         "status": status,
         "due_status": due_status,
-        "phase": r["phase"].replace("", "Not stated").fillna("Not stated"),
+        "phase": r["phase"].replace({"": "Not stated", "Not Specified": "Not stated"}).fillna("Not stated"),
         "study_type": design.where(design != "", "Not stated"),
         "pc": end,
         "pc_source": "overall end date",
@@ -108,6 +108,7 @@ def load():
         "registry_results": r.apply(has_results, axis=1),
         "linked_paper": False,
         "legacy_citation": legacy,
+        "nct": r["nct"] if "nct" in r else [[] for _ in range(len(r))],
     })[TRIAL_COLUMNS]
 
     quality = {

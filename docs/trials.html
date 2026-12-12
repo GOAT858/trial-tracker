@@ -63,6 +63,7 @@ RO.boot(async summary => {
   const ev = r => {
     const e = r[I.ev], b = [];
     if (e & 4) b.push(["bg-registry", "Registry results"]);
+    if (e & 16) b.push(["bg-registry", "Results on ClinicalTrials.gov"]);
     if (e & 2) b.push(["bg-paper", "Registry-linked paper"]);
     if (e & 8) b.push(["bg-paper", "Paper found by search"]);
     if (e & 1) b.push(["bg-paper", "Publication note"]);
@@ -90,7 +91,7 @@ RO.boot(async summary => {
       tr.innerHTML = `<td><a href="${esc(x[I.url])}" target="_blank" rel="noopener">${esc(x[I.trial_id])}</a>${multi ? "" : ""}<div class="small">${esc(x[I.phase] !== "Not stated" ? x[I.phase] : x[I.study_type])}</div></td>
         <td class="trialtitle">${esc(x[I.title])}</td><td class="hide-sm">${esc(x[I.sponsor])}</td>
         <td class="num">${esc(x[I.completion])}<div class="small">${fmt(x[I.months_since])} mo ago</div></td>
-        <td class="num hide-sm">${x[I.participants] >= 0 ? fmt(x[I.participants]) : "–"}</td><td>${ev(x)}</td>`;
+        <td class="num hide-sm">${x[I.participants] > 0 ? fmt(x[I.participants]) : "–"}</td><td>${ev(x)}</td>`;
       const open = e => { if (e.target.tagName !== "A") RO.trialPanel(x, I); };
       tr.addEventListener("click", open);
       tr.addEventListener("keydown", e => { if (e.key === "Enter") RO.trialPanel(x, I); });

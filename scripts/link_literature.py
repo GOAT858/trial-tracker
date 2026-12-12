@@ -17,7 +17,7 @@ been looked for in:
 Everything is cached under data/literature/<registry>/ so reruns are
 incremental. Output: data/literature/<registry>/links.csv
 
-Usage: python scripts/link_literature.py anzctr|isrctn [pubmed|epmc|search|combine|all]
+Usage: python scripts/link_literature.py anzctr|isrctn [pubmed|epmc|pmc|search|combine|all]
 """
 
 import csv
@@ -206,6 +206,68 @@ class Linker:
                       flush=True)
         print()
 
+    # ---------------------------------------------------------- PMC full text
+    def pmc(self):
+        """Exact-ID search of PubMed Central full text (NCBI), by group testing.
+
+        Same idea as search(), on NCBI's PMC index, which covers the full text
+        of every PMC article and answers in a fraction of a second. Sequential,
+        within NCBI's three-requests-a-second limit for keyless clients."""
+        cache_p = self.dir / "pmc_idsearch.jsonl"
+        # Papers keep appearing, so a trial searched over 90 days ago is
+        # searched again; its earlier hits stay in the cache either way.
+        fresh_after = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 90 * 86400))
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        done = set()
+        if cache_p.exists():
+            for line in cache_p.read_text().splitlines():
+                if line.strip():
+                    rec = json.loads(line)
+                    if rec.get("at", today) >= fresh_after:
+                        done.update(rec["searched"])
+        todo = [d for d in self.candidates() if d not in done]
+        print(f"[{self.reg}] PMC full-text ID search: {len(done)} done, {len(todo)} to search")
+        sid = self.cfg["search_id"]
+
+        def esearch(ids):
+            term = " OR ".join(f'"{sid(d)}"' for d in ids)
+            time.sleep(0.36)
+            return json.loads(fetch(EUTILS + "esearch.fcgi", {
+                "db": "pmc", "term": term, "retmode": "json", "retmax": 50}))["esearchresult"]
+
+        def resolve(ids):
+            r = esearch(ids)
+            if int(r["count"]) == 0:
+                return []
+            if len(ids) == 1:
+                return [(ids[0], r["idlist"])]
+            mid = len(ids) // 2
+            return resolve(ids[:mid]) + resolve(ids[mid:])
+
+        def summarise(pmcids):
+            time.sleep(0.36)
+            res = json.loads(fetch(EUTILS + "esummary.fcgi", {
+                "db": "pmc", "id": ",".join(pmcids), "retmode": "json"}))["result"]
+            out = []
+            for u in pmcids:
+                a = res.get(u, {})
+                ids = {x.get("idtype"): x.get("value") for x in a.get("articleids", [])}
+                out.append({"pmid": ids.get("pmid"), "pmcid": "PMC" + u, "doi": ids.get("doi"),
+                            "title": a.get("title", ""), "year": (a.get("pubdate") or "")[:4],
+                            "pubtypes": [], "ids": [], "where": "pmc_fulltext"})
+            return out
+
+        batches = [todo[i:i + 50] for i in range(0, len(todo), 50)]
+        hits_total = 0
+        with cache_p.open("a") as f:
+            for i, batch in enumerate(batches, 1):
+                hits = resolve(batch)
+                rows = [{"id": d, "articles": summarise(p[:20])} for d, p in hits]
+                hits_total += len(rows)
+                f.write(json.dumps({"searched": batch, "hits": rows, "at": today}) + "\n")
+                f.flush()
+                print(f"  batch {i}/{len(batches)} · trials with hits {hits_total}", flush=True)
+
     # ---------------------------------------------------------- combine
     def _bulk_links(self):
         out = []
@@ -219,15 +281,43 @@ class Linker:
                             out.append((i, r))
         return out
 
+    def _pubmed_types(self, pmids):
+        """PubMed publication types for these PMIDs; Cochrane reviews are
+        also tagged Review whatever PubMed says. Cached across runs."""
+        cache_p = self.dir / "pubmed_types.json"
+        cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+        todo = sorted(p for p in pmids if p not in cache)
+        for i in range(0, len(todo), 200):
+            time.sleep(0.36)
+            res = json.loads(fetch(EUTILS + "esummary.fcgi", {
+                "db": "pubmed", "id": ",".join(todo[i:i + 200]), "retmode": "json"}))["result"]
+            for u in todo[i:i + 200]:
+                a = res.get(u, {})
+                types = list(a.get("pubtype", []))
+                if "cochrane" in (a.get("fulljournalname") or a.get("source") or "").lower():
+                    types.append("Review")
+                cache[u] = types
+        if todo:
+            cache_p.write_text(json.dumps(cache))
+        return cache
+
     def combine(self):
         links = self._bulk_links()
-        p = self.dir / "epmc_idsearch.jsonl"
-        if p.exists():
-            for line in p.read_text().splitlines():
-                if line.strip():
-                    for h in json.loads(line)["hits"]:
-                        for a in h["articles"]:
-                            links.append((h["id"], a))
+        for name in ("epmc_idsearch.jsonl", "pmc_idsearch.jsonl"):
+            p = self.dir / name
+            if p.exists():
+                for line in p.read_text().splitlines():
+                    if line.strip():
+                        for h in json.loads(line)["hits"]:
+                            for a in h["articles"]:
+                                links.append((h["id"], a))
+        # PMC summaries carry no publication type, and Cochrane reviews have
+        # titles like any trial's, so look the types up in PubMed (cached).
+        meta = self._pubmed_types({a.get("pmid") for _, a in links
+                                   if a.get("where") == "pmc_fulltext" and a.get("pmid")})
+        for _, a in links:
+            if a.get("where") == "pmc_fulltext" and a.get("pmid") in meta:
+                a["pubtypes"] = meta[a["pmid"]]
         seen, rows = set(), []
         for digits, r in links:
             key = (digits, r.get("pmid") or r.get("doi") or r.get("title"))
@@ -252,6 +342,8 @@ if __name__ == "__main__":
         L.pubmed()
     if step in ("all", "epmc"):
         L.epmc()
-    if step in ("all", "search"):
-        L.search()
+    if step == "search":
+        L.search()  # Europe PMC exact-ID search (slow; optional)
+    if step in ("all", "pmc"):
+        L.pmc()
     L.combine()

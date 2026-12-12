@@ -58,11 +58,16 @@
       <li><b>PubMed's secondary-ID field.</b> Journals and the National Library of Medicine attach registration numbers to article records.
         Every PubMed record with an ANZCTR or ISRCTN number is harvested.</li>
       <li><b>Europe PMC abstracts.</b> Every article whose text mentions the registry's ID prefix is harvested and IDs are read from its abstract.</li>
-      <li><b>Europe PMC exact-ID search,</b> which also covers the full text of open-access articles, where registration numbers usually sit
-        in the methods. Run for every due trial still without evidence.</li>
+      <li><b>PubMed Central full text.</b> For every due trial still without evidence, its exact registration number is searched
+        in the full text of all PubMed Central articles (NCBI), where registration numbers usually sit in the methods section.
+        IDs are tested in groups of 50 and any group with a hit is split until each hit is pinned to one trial.</li>
     </ol>
     <p>An article found this way counts as a trial's results only if it is not a review, meta-analysis or protocol/design paper, and was
-      published no earlier than the year the trial ended. Articles that fail that test are shown on the trial's page but not counted.</p>
+      published no earlier than the year the trial ended. Publication types come from PubMed, and anything in the Cochrane Database of
+      Systematic Reviews counts as a review. Articles that fail that test are shown on the trial's page but not counted.</p>
+    <p>A full-text match can be a citation rather than the trial's own report: another paper may mention the ID in its references.
+      Counting it anyway is the generous choice, so it can only move trials <em>out</em> of "nothing found". Each article on a trial's page
+      says where its ID was found, so a reader can check.</p>
     <div class="tablewrap"><table id="litTable"></table></div>
   </div>
 </section>
@@ -140,7 +145,7 @@
     <pre class="cite">python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/download_anzctr.py          # whole ANZCTR registry (Excel export)
 .venv/bin/python scripts/download_isrctn.py          # whole ISRCTN registry (public API)
-.venv/bin/python scripts/link_literature.py anzctr   # PubMed + Europe PMC
+.venv/bin/python scripts/link_literature.py anzctr   # PubMed, Europe PMC, PMC full text
 .venv/bin/python scripts/link_literature.py isrctn
 .venv/bin/python scripts/build.py                    # writes docs/data/*</pre>
     <p class="small">A scheduled job in the repository reruns this weekly, so the tracker stays live and its history is kept in git.</p>

@@ -27,6 +27,10 @@ NON_RESULT_OUTPUTS = {
 CITATION_LIKE = re.compile(
     r"doi|https?://|www\.|pmid|pubmed|\b\d+\s*\(\d+\)\s*:\s*\d+|\b(?:19|20)\d\d\s*;\s*\d+", re.I)
 PLANNED = re.compile(r"^\s*(planned|plan to|to be|will be|we (will|plan|intend)|intention|current publication and dissemination plan)", re.I)
+# The field lists the record's outputs one per line; protocol and other
+# non-results lines are not results.
+NON_RESULT_LINE = re.compile(r"protocol|statistical analysis plan|participant information|"
+                             r"hra research summary|trial website|consent form", re.I)
 PLACEHOLDER_REPORT = re.compile(r"^\s*(not provided|not applicable|n/?a|none|nil|-)\s*\.?\s*$", re.I)
 
 SPONSOR_TYPES = {
@@ -71,7 +75,8 @@ def load():
         return False
 
     pub = r["publication_details"].fillna("")
-    legacy = pub.str.contains(CITATION_LIKE) & ~pub.str.match(PLANNED)
+    legacy = pub.map(lambda p: not PLANNED.match(p) and any(
+        CITATION_LIKE.search(l) and not NON_RESULT_LINE.search(l) for l in p.splitlines()))
 
     final = pd.to_numeric(r["final"], errors="coerce")
     target = pd.to_numeric(r["target"], errors="coerce")
@@ -120,6 +125,6 @@ def load():
                                   "analysis plan, participant sheet or HRA summary, or a basic or "
                                   "plain-English results report",
         "linked_paper_label": "(ISRCTN does not auto-match papers; its results-article links count as registry results)",
-        "legacy_label": "a citation (DOI, URL, PMID or journal reference) in the publication-details field",
+        "legacy_label": "a citation (DOI, URL, PMID or journal reference) in the publication-details field, not counting protocol and other non-results lines",
     }
     return df, quality, meta

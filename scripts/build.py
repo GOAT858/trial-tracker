@@ -283,7 +283,7 @@ def main():
         p = iv["participants"]
         vol = int(p[(iv["tier"] == "none") & p.notna() & (p > 0) & (p <= MAX_PARTICIPANTS)].sum())
         sponsors.append({
-            "registry": g["registry"].iat[0],
+            "reg": g["registry"].iat[0],
             "sponsor": g["sponsor"].iat[0],
             "type": g["sponsor_type"].mode().iat[0],
             "country": g["sponsor_country"].mode().iat[0] if (g["sponsor_country"] != "").any() else "",

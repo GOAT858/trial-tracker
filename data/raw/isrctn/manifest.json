@@ -1,0 +1,9 @@
+{
+  "registry_reported_total": 29177,
+  "source": "ISRCTN API, /api/query/format/default, windows of dateApplied",
+  "downloaded_utc": "2026-12-12T21:21:30+00:00",
+  "file": "trials.jsonl.gz",
+  "records": 29177,
+  "requests": 241,
+  "sha256_uncompressed": "63907c4af87f4e3cc1d7aa1e250d607afebd4edd181aba10a1e16552a9392ecc"
+}

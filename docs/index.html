@@ -44,7 +44,7 @@
       <div class="card tile alert">
         <div class="label">Have no results we could find anywhere</div>
         <div class="value"><span data-k="headline.none">–</span></div>
-        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry, and no paper carrying the trial's ID in PubMed or Europe PMC</div>
+        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry, and no paper carrying the trial's ID in PubMed, Europe PMC or PubMed Central full text</div>
       </div>
       <div class="card tile alert">
         <div class="label">People who volunteered for those trials</div>
@@ -58,8 +58,7 @@
     </div>
     <div class="callout">
       <b>What "nothing found" means.</b> Nothing in the registry, and no article we could link to the trial through its
-      registration number, after searching the registry's own links, PubMed and Europe PMC (including open-access full
-      text). It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is invisible to this
+      registration number, after searching the registry's own links, PubMed, Europe PMC and the full text of PubMed Central. It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is invisible to this
       method. Every judgement call is made in the trial's favour, so these figures are floors.
       <a href="method.html">How it works</a> · <a href="method.html#validation">How often we're wrong</a>.
     </div>
@@ -128,8 +127,8 @@
     <p class="kicker">By disease area</p>
     <h2>Where the missing results are</h2>
     <p class="sub">Share of completed trials with nothing found, by the registry's condition category (a trial can sit in more than one).
-      The vertical line marks the overall rate. Categories with fewer than 20 trials are left out.</p>
-    <div class="card"><div id="condBars"></div></div>
+      The vertical line marks the overall rate. Categories with fewer than 20 trials are left out; the 15 worst are shown.</p>
+    <div id="condBars"></div>
   </div>
 </section>
 
@@ -223,12 +222,23 @@ RO.boot(async summary => {
     if (regs.includes("ANZCTR")) notes.push([2020, "NZ's HRC signs"]);
     RO.yearChart($("trendChart"), b.by_year, { notes });
     RO.yearTable($("trendTable"), b.by_year);
-    $("trendNote").textContent = regs.includes("ANZCTR")
-      ? "ANZCTR added a structured results section in October 2018; before that, it had only a free-text publication field."
-      : "";
+    $("trendNote").textContent = [
+      regs.includes("ANZCTR") ? "ANZCTR added a structured results section in October 2018; before that, it had only a free-text publication field." : "",
+      regs.includes("ISRCTN") ? "ISRCTN shows a trial as completed once its end date passes, so a late trial that never updated its record counts as completed here." : "",
+    ].filter(Boolean).join(" ");
 
     const ref = h.pct_none;
-    RO.hbars($("condBars"), [...b.by_condition].sort((a, c) => c.pct_none - a.pct_none), { ref });
+    // Each registry has its own condition vocabulary, so never merge them.
+    $("condBars").innerHTML = "";
+    regs.forEach(n => {
+      const x = summary.registries[n]; if (!x) return;
+      const card = document.createElement("div");
+      card.className = "card"; card.style.marginBottom = "16px";
+      if (regs.length > 1) card.innerHTML = `<p class="kicker" style="margin-top:0">${esc(n)} · line at ${pct(x.headline.pct_none)}</p>`;
+      const box = document.createElement("div"); card.appendChild(box);
+      $("condBars").appendChild(card);
+      RO.hbars(box, [...x.by_condition].sort((a, c) => c.pct_none - a.pct_none).slice(0, 15), { ref: x.headline.pct_none });
+    });
     RO.hbars($("typeBars"), b.by_sponsor_type.filter(g => g.due >= 30).sort((a, c) => c.pct_none - a.pct_none), { ref });
     const phaseOrder = g => (g.group.match(/(\d|IV|III|II|I)\b/) ? g.group : "~" + g.group);
     RO.hbars($("phaseBars"), b.by_phase.filter(g => g.due >= 30).sort((a, c) => c.pct_none - a.pct_none), { ref });

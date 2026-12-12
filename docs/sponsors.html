@@ -72,7 +72,7 @@ RO.boot(async summary => {
 
   function rows() {
     const r = RO.registry(), q = $("q").value.trim().toLowerCase(), type = $("type").value, min = +$("min").value;
-    return all.filter(s => (r === "all" || s.registry === r) && s.due >= min && (!type || s.type === type)
+    return all.filter(s => (r === "all" || s.reg === r) && s.due >= min && (!type || s.type === type)
         && (!q || s.sponsor.toLowerCase().includes(q)) && !($("noEarly").checked && s.pct_early_phase > 50))
       .sort((a, b) => {
         const k = sort.key, va = a[k], vb = b[k];
@@ -95,7 +95,7 @@ RO.boot(async summary => {
       tr.tabIndex = 0;
       tr.innerHTML = COLS.map(c => {
         if (c.key === "bar") return `<td class="barcell"></td>`;
-        if (c.key === "sponsor") return `<td><b style="font-weight:600">${esc(s.sponsor)}</b>${multi ? ` <span class="pill">${esc(s.registry)}</span>` : ""}${s.spellings > 1 ? `<div class="small">${s.spellings} spellings merged</div>` : ""}</td>`;
+        if (c.key === "sponsor") return `<td><b style="font-weight:600">${esc(s.sponsor)}</b>${multi ? ` <span class="pill">${esc(s.reg)}</span>` : ""}${s.spellings > 1 ? `<div class="small">${s.spellings} spellings merged</div>` : ""}</td>`;
         const v = s[c.key];
         return `<td class="${c.num ? "num" : ""} ${c.cls || ""}">${c.key.startsWith("pct") ? pct(v) : c.num ? fmt(v) : esc(v)}</td>`;
       }).join("");
@@ -114,16 +114,16 @@ RO.boot(async summary => {
 
   async function report(s) {
     const T = await RO.trials(), I = T.idx;
-    const mine = T.rows.filter(r => r[I.sponsor] === s.sponsor && r[I.registry] === s.registry && r[I.status] === "Completed");
+    const mine = T.rows.filter(r => r[I.sponsor] === s.sponsor && r[I.registry] === s.reg && r[I.status] === "Completed");
     const years = {};
     mine.forEach(r => { const y = +r[I.completion].slice(0, 4); (years[y] ||= { year: y, due: 0, registry: 0, paper_only: 0, none: 0 }); years[y].due++; years[y][r[I.tier]]++; });
     const yr = Object.values(years).sort((a, b) => a.year - b.year).map(d => ({ ...d,
       pct_registry: +(100 * d.registry / d.due).toFixed(1), pct_paper_only: +(100 * d.paper_only / d.due).toFixed(1), pct_none: +(100 * d.none / d.due).toFixed(1) }));
     const owed = mine.filter(r => r[I.tier] === "none").sort((a, b) => b[I.months_since] - a[I.months_since]);
-    const link = new URL(location.href); link.searchParams.set("sponsor", s.sponsor); if (multi) link.searchParams.set("r", s.registry);
+    const link = new URL(location.href); link.searchParams.set("sponsor", s.sponsor); if (multi) link.searchParams.set("r", s.reg);
     $("cardInner").innerHTML = `
       <button class="close" type="button" style="float:right">Close</button>
-      <p class="kicker">Sponsor report card · ${esc(s.registry)}</p>
+      <p class="kicker">Sponsor report card · ${esc(s.reg)}</p>
       <h2 style="margin-right:70px">${esc(s.sponsor)}</h2>
       <p class="small">${esc(s.type)}${s.country ? " · " + esc(s.country) : ""} · ${s.spellings} spelling${s.spellings > 1 ? "s" : ""} in the registry · early-phase share ${pct(s.pct_early_phase)}</p>
       <div class="tiles" style="margin:16px 0">
@@ -140,7 +140,7 @@ RO.boot(async summary => {
       <tbody id="owedBody"></tbody></table></div>
       <p style="margin-top:16px"><button type="button" id="copyLink">Copy link to this report card</button>
       <a class="btn" href="act.html#sponsors">How this sponsor can fix it</a>
-      <a class="btn" href="trials.html?sponsor=${encodeURIComponent(s.sponsor)}${multi ? `&r=${s.registry}` : ""}">All this sponsor's trials</a></p>`;
+      <a class="btn" href="trials.html?sponsor=${encodeURIComponent(s.sponsor)}${multi ? `&r=${s.reg}` : ""}">All this sponsor's trials</a></p>`;
     $("cardSeg").appendChild(RO.segBar(s, { title: s.sponsor }));
     if (yr.length > 2) { RO.legend($("cardLegend")); RO.yearChart($("cardChart"), yr); }
     const body = $("owedBody");
@@ -164,7 +164,7 @@ RO.boot(async summary => {
   document.addEventListener("ro:registry", draw);
   draw();
   const want = RO.params().get("sponsor");
-  if (want) { const s = all.find(x => x.sponsor === want && (RO.registry() === "all" || x.registry === RO.registry())); if (s) report(s); }
+  if (want) { const s = all.find(x => x.sponsor === want && (RO.registry() === "all" || x.reg === RO.registry())); if (s) report(s); }
 });
 </script>
 </body>

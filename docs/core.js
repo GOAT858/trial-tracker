@@ -83,7 +83,7 @@ const RO = (() => {
       <div><b>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
         WHO's 2017 joint statement. Not affiliated with any registry, the WHO or any funder.</div>
       <div><b>Data</b><br>${regs.map(m => `${esc(m.long_name)}: snapshot ${esc(m.snapshot_date)}`).join("<br>")}
-        <br>Literature: PubMed and Europe PMC.<br><a href="method.html#downloads">Download the data</a></div>
+        <br>Literature: PubMed, Europe PMC and PubMed Central.<br><a href="method.html#downloads">Download the data</a></div>
       <div><b>Fix a record</b><br>Sponsors fix their entry at the source by posting results to the registry; the
         next rebuild picks it up. <a href="act.html#sponsors">How</a>.</div>
     </div>`;
@@ -180,7 +180,7 @@ const RO = (() => {
   function yearChart(el, data, { notes = [] } = {}) {
     el.innerHTML = "";
     if (!data.length) { el.innerHTML = `<p class="small">Not enough data.</p>`; return; }
-    const W = 960, H = 320, m = { t: 30, r: 8, b: 28, l: 40 };
+    const W = 960, H = 320, m = { t: 16 + 14 * Math.max(1, notes.length), r: 8, b: 28, l: 40 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / data.length, bw = Math.min(24, band * 0.7);
     const y = v => m.t + ih - (v / 100) * ih;
     const ns = "http://www.w3.org/2000/svg";
@@ -220,8 +220,10 @@ const RO = (() => {
       const i = data.findIndex(d => d.year === yr);
       if (i < 0) return;
       const lx = m.l + band * i;
-      add("line", { x1: lx, x2: lx, y1: m.t - 20 + (k % 2) * 0, y2: m.t + ih, class: "annot" });
-      add("text", { x: lx + 4, y: m.t - 10, class: "annot-text" }, txt);
+      // Labels stack upward so neighbouring notes never overlap.
+      const ty = m.t - 8 - 14 * (notes.length - 1 - k);
+      add("line", { x1: lx, x2: lx, y1: ty - 10, y2: m.t + ih, class: "annot" });
+      add("text", { x: lx + 4, y: ty, class: "annot-text" }, txt);
     });
     el.appendChild(svg);
   }
@@ -237,7 +239,7 @@ const RO = (() => {
     [4, "Results posted in the registry"],
     [2, "A paper the registry itself linked to the trial"],
     [1, "A citation in the registry's free-text publication field"],
-    [8, "A paper carrying the trial ID, found by our PubMed / Europe PMC search"],
+    [8, "A paper carrying the trial ID, found by our PubMed / Europe PMC / PMC full-text search"],
   ];
   async function trialPanel(row, idx) {
     let dlg = $("trialPanel");
@@ -249,6 +251,8 @@ const RO = (() => {
     }
     const id = row[idx.trial_id], ev = row[idx.ev], tier = row[idx.tier];
     const t = TIERS.find(x => x.key === tier);
+    const WHERE = { pubmed_si: "ID in PubMed's registry field", epmc_abstract: "ID in the abstract",
+      epmc_search: "ID found by Europe PMC", pmc_fulltext: "ID in the full text (may be only a citation)" };
     const papers = (await load("papers").catch(() => ({})))[id] || [];
     const reg = row[idx.registry];
     dlg.innerHTML = `<div class="inner">
@@ -266,7 +270,7 @@ const RO = (() => {
       </dl>
       <h3>What we checked</h3>
       <ul class="evlist">${EV.map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
-      ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
+      ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}${WHERE[p[5]] ? ` · ${WHERE[p[5]]}` : ""}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
       <p style="margin-top:18px"><a class="btn primary" href="${esc(row[idx.url])}" target="_blank" rel="noopener">Open the registry record</a>
       <a class="btn" href="act.html#participants">I took part in this trial</a></p>
       <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove results were withheld. If you know of results we missed, the sponsor can add them to the registry record.</p>

@@ -1,21 +1,23 @@
-"""Find published papers that mention an ANZCTR trial ID.
+"""Find published papers that carry a trial's registration ID.
 
-ANZCTR already links some papers itself (Embase / Dimensions). This script
-adds an independent search of the literature, so a trial is only called
-"nothing found" after its ID has been looked for in:
+Registries link some papers themselves. This script adds an independent search
+of the literature, so a trial is only called "nothing found" after its ID has
+been looked for in:
 
-  1. PubMed, secondary-source ID field ([si]): registration numbers that the
-     journal or NLM attached to the article record.
-  2. Europe PMC abstracts: every article matching ACTRN* or ANZCTR, with trial
-     IDs pulled out of the abstract text.
-  3. Europe PMC open-access full text: for those articles whose abstract
-     did not carry the ID, the full text is fetched and searched (methods
-     sections are where registration numbers usually sit).
+  1. PubMed's secondary-source ID field ([si]): registration numbers the journal
+     or NLM attached to the article record. Harvested in bulk.
+  2. Europe PMC abstracts: every article matching the registry's ID prefix,
+     with IDs pulled out of the abstract text. Harvested in bulk.
+  3. Europe PMC exact-ID search, which also covers open-access full text
+     (methods sections, where registration numbers usually sit). Run only for
+     due trials still without any evidence, using group testing: up to 40 IDs
+     are OR-ed into one query; a batch with no hits clears all of them, and a
+     batch with hits is split in halves until each hit is pinned to its trial.
 
-Everything is cached under data/literature/ so reruns are incremental.
-Output: data/literature/links.csv  (one row per trial-ID / article pair).
+Everything is cached under data/literature/<registry>/ so reruns are
+incremental. Output: data/literature/<registry>/links.csv
 
-Usage: python scripts/link_literature.py [--skip-fulltext]
+Usage: python scripts/link_literature.py anzctr|isrctn [pubmed|epmc|search|combine|all]
 """
 
 import csv
@@ -27,22 +29,40 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
-LIT = ROOT / "data" / "literature"
 UA = "trial-results-tracker/1.0 (non-commercial research)"
 CTX = ssl.create_default_context()
-for _b in ("/etc/ssl/cert.pem",):
-    if Path(_b).exists():
-        CTX.load_verify_locations(_b)
+if Path("/etc/ssl/cert.pem").exists():
+    CTX.load_verify_locations("/etc/ssl/cert.pem")
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
 
-# ANZCTR numbers are 14 digits starting 126 (registered 2005 onwards), usually
-# written ACTRN12612000966897, sometimes with a space, colon or "ANZCTR" prefix.
-ID_RE = re.compile(r"(?:ACTRN|ANZCTR)?[\s:#\-]{0,3}(126\d{11})(?!\d)", re.I)
+REGISTRIES = {
+    "anzctr": {
+        "si_term": "ANZCTR[si] OR ACTRN*[si]",
+        "epmc_query": 'ACTRN* OR ANZCTR OR "Australian New Zealand Clinical Trials Registry"',
+        # 14 digits starting 126, written ACTRN12612000966897 / ACTRN 126... / ANZCTR 126...
+        "id_re": re.compile(r"(?:ACTRN|ANZCTR)?[\s:#\-]{0,3}(126\d{11})(?!\d)", re.I),
+        "search_id": lambda d: f"ACTRN{d}",
+    },
+    "isrctn": {
+        "si_term": "ISRCTN[si]",
+        "epmc_query": "ISRCTN*",
+        # ISRCTN + 8 digits; bare 8-digit numbers are too common to trust.
+        "id_re": re.compile(r"ISRCTN[\s:#\-]{0,3}(\d{8})(?!\d)", re.I),
+        "search_id": lambda d: f"ISRCTN{d}",
+    },
+}
 
 
-def fetch(url, params=None, tries=4, timeout=90):
+def fetch(url, params=None, tries=5, timeout=120):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     for i in range(tries):
@@ -53,144 +73,175 @@ def fetch(url, params=None, tries=4, timeout=90):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
         except Exception:
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
     raise RuntimeError(f"failed: {url[:200]}")
 
 
-def ids_in(text):
-    return sorted({m.group(1) for m in ID_RE.finditer(text or "")})
+class Linker:
+    def __init__(self, reg):
+        self.reg = reg
+        self.cfg = REGISTRIES[reg]
+        self.dir = ROOT / "data" / "literature" / reg
+        self.dir.mkdir(parents=True, exist_ok=True)
 
+    def ids_in(self, text):
+        return sorted({m.group(1) for m in self.cfg["id_re"].finditer(text or "")})
 
-# --------------------------------------------------------------- PubMed
-def pubmed_harvest():
-    out = LIT / "pubmed.jsonl"
-    E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-    d = json.loads(fetch(E + "esearch.fcgi", {
-        "db": "pubmed", "term": "ANZCTR[si] OR ACTRN*[si]",
-        "retmode": "json", "usehistory": "y", "retmax": 0}))["esearchresult"]
-    count, webenv, qk = int(d["count"]), d["webenv"], d["querykey"]
-    print(f"PubMed: {count} records with an ANZCTR secondary ID")
-    rows = []
-    for start in range(0, count, 200):
-        xml = fetch(E + "efetch.fcgi", {
-            "db": "pubmed", "query_key": qk, "WebEnv": webenv,
-            "retstart": start, "retmax": 200, "retmode": "xml"})
-        root = ET.fromstring(xml)
-        for art in root.iter("PubmedArticle"):
-            pmid = art.findtext(".//PMID")
-            title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
-            year = art.findtext(".//JournalIssue/PubDate/Year") or (art.findtext(".//JournalIssue/PubDate/MedlineDate") or "")[:4]
-            ptypes = [p.text for p in art.iter("PublicationType")]
-            acc = []
-            for db in art.iter("DataBank"):
-                acc += [a.text or "" for a in db.iter("AccessionNumber")]
-            abstract = " ".join("".join(a.itertext()) for a in art.iter("AbstractText"))
-            doi = next((i.text for i in art.iter("ArticleId") if i.get("IdType") == "doi"), None)
-            ids = sorted(set(ids_in(" ".join(acc))) | set(ids_in(abstract)))
-            rows.append({"pmid": pmid, "doi": doi, "title": title, "year": year,
-                         "pubtypes": ptypes, "ids": ids, "where": "pubmed_si"})
-        print(f"  {min(start + 200, count)}/{count}", end="\r")
-        time.sleep(0.4)
-    out.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
-    print(f"\nPubMed: {sum(1 for r in rows if r['ids'])} records carry a parseable ANZCTR ID")
+    # ---------------------------------------------------------- PubMed [si]
+    def pubmed(self):
+        d = json.loads(fetch(EUTILS + "esearch.fcgi", {
+            "db": "pubmed", "term": self.cfg["si_term"], "retmode": "json",
+            "usehistory": "y", "retmax": 0}))["esearchresult"]
+        count, webenv, qk = int(d["count"]), d["webenv"], d["querykey"]
+        print(f"[{self.reg}] PubMed: {count} records with a registration ID")
+        rows = []
+        for start in range(0, count, 200):
+            xml = fetch(EUTILS + "efetch.fcgi", {
+                "db": "pubmed", "query_key": qk, "WebEnv": webenv,
+                "retstart": start, "retmax": 200, "retmode": "xml"})
+            for art in ET.fromstring(xml).iter("PubmedArticle"):
+                t = art.find(".//ArticleTitle")
+                acc = [a.text or "" for db in art.iter("DataBank") for a in db.iter("AccessionNumber")]
+                abstract = " ".join("".join(a.itertext()) for a in art.iter("AbstractText"))
+                rows.append({
+                    "pmid": art.findtext(".//PMID"),
+                    "doi": next((i.text for i in art.iter("ArticleId") if i.get("IdType") == "doi"), None),
+                    "title": "".join(t.itertext()) if t is not None else "",
+                    "year": art.findtext(".//JournalIssue/PubDate/Year")
+                            or (art.findtext(".//JournalIssue/PubDate/MedlineDate") or "")[:4],
+                    "pubtypes": [p.text for p in art.iter("PublicationType")],
+                    "ids": sorted(set(self.ids_in(" ".join(acc))) | set(self.ids_in(abstract))),
+                    "where": "pubmed_si"})
+            print(f"  {min(start + 200, count)}/{count}", end="\r", flush=True)
+            time.sleep(0.4)
+        (self.dir / "pubmed.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        print()
 
+    # ---------------------------------------------------------- Europe PMC bulk
+    def epmc(self):
+        rows, cursor, n = [], "*", 0
+        while True:
+            d = json.loads(fetch(EPMC + "search", {
+                "query": self.cfg["epmc_query"], "format": "json", "resultType": "core",
+                "pageSize": 1000, "cursorMark": cursor}))
+            res = d["resultList"]["result"]
+            for r in res:
+                rows.append(self._epmc_row(r, self.ids_in(r.get("abstractText", "")), "epmc_abstract"))
+            n += len(res)
+            print(f"  [{self.reg}] Europe PMC: {n}/{d['hitCount']}", end="\r", flush=True)
+            nxt = d.get("nextCursorMark")
+            if not res or not nxt or nxt == cursor:
+                break
+            cursor = nxt
+            time.sleep(0.3)
+        (self.dir / "epmc.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        print()
 
-# --------------------------------------------------------------- Europe PMC
-EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
+    @staticmethod
+    def _epmc_row(r, ids, where):
+        pts = r.get("pubTypeList", {}).get("pubType", [])
+        return {"pmid": r.get("pmid"), "pmcid": r.get("pmcid"), "doi": r.get("doi"),
+                "title": r.get("title", ""), "year": r.get("pubYear"),
+                "pubtypes": pts if isinstance(pts, list) else [pts], "ids": ids, "where": where}
 
+    # ---------------------------------------------------------- exact-ID search
+    def candidates(self):
+        """Due trials (12m+ past completion) with no evidence of results yet."""
+        mod = __import__(f"registries.{self.reg}", fromlist=["load"])
+        df, _, meta = mod.load()
+        cutoff = pd.Timestamp(meta["snapshot_date"]) - pd.DateOffset(months=12)
+        due = df[df["due_status"].notna() & df["pc"].notna() & (df["pc"] <= cutoff)]
+        bare = due[~due["registry_results"] & ~due["linked_paper"] & ~due["legacy_citation"]]
+        found = {r[0] for r in self._bulk_links()}
+        return sorted(set(bare["id_digits"]) - found)
 
-def epmc_harvest():
-    out = LIT / "epmc.jsonl"
-    rows, cursor, n = [], "*", 0
-    while True:
-        d = json.loads(fetch(EPMC + "search", {
-            "query": "ACTRN* OR ANZCTR OR \"Australian New Zealand Clinical Trials Registry\"",
-            "format": "json", "resultType": "core", "pageSize": 1000, "cursorMark": cursor}))
-        res = d["resultList"]["result"]
-        for r in res:
-            pts = r.get("pubTypeList", {}).get("pubType", [])
-            rows.append({
-                "id": r.get("id"), "source": r.get("source"), "pmid": r.get("pmid"),
-                "pmcid": r.get("pmcid"), "doi": r.get("doi"), "title": r.get("title", ""),
-                "year": r.get("pubYear"), "pubtypes": pts if isinstance(pts, list) else [pts],
-                "oa": r.get("isOpenAccess") == "Y" and bool(r.get("pmcid")),
-                "ids": ids_in(r.get("abstractText", "")), "where": "epmc_abstract"})
-        n += len(res)
-        print(f"  Europe PMC: {n}/{d['hitCount']}", end="\r")
-        nxt = d.get("nextCursorMark")
-        if not res or not nxt or nxt == cursor:
-            break
-        cursor = nxt
-        time.sleep(0.3)
-    out.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
-    print(f"\nEurope PMC: {len(rows)} articles, {sum(1 for r in rows if r['ids'])} with an ID in the abstract")
+    def search(self):
+        cache_p = self.dir / "epmc_idsearch.jsonl"
+        done = set()
+        if cache_p.exists():
+            for line in cache_p.read_text().splitlines():
+                if line.strip():
+                    done.update(json.loads(line)["searched"])
+        todo = [d for d in self.candidates() if d not in done]
+        print(f"[{self.reg}] exact-ID search: {len(done)} done, {len(todo)} to search")
+        sid = self.cfg["search_id"]
 
+        def query(ids, page=25):
+            q = " OR ".join(sid(d) for d in ids)
+            return json.loads(fetch(EPMC + "search", {
+                "query": q, "format": "json", "resultType": "core", "pageSize": page}))
 
-def epmc_fulltext():
-    cache = LIT / "epmc_fulltext.jsonl"
-    done = {}
-    if cache.exists():
-        for line in cache.read_text().splitlines():
-            if line.strip():
-                j = json.loads(line)
-                done[j["pmcid"]] = j["ids"]
-    todo = [r for r in map(json.loads, (LIT / "epmc.jsonl").read_text().splitlines())
-            if r["oa"] and not r["ids"] and r["pmcid"] not in done]
-    print(f"Full text: {len(done)} cached, {len(todo)} to fetch")
-    with cache.open("a") as f:
-        for i, r in enumerate(todo, 1):
-            xml = fetch(f"{EPMC}{r['pmcid']}/fullTextXML")
-            ids = ids_in(xml.decode("utf-8", "replace")) if xml else []
-            f.write(json.dumps({"pmcid": r["pmcid"], "ids": ids, "ok": xml is not None}) + "\n")
-            if i % 50 == 0:
+        def resolve(ids):
+            """Group test: returns list of (digits, article rows)."""
+            d = query(ids, 25 if len(ids) == 1 else 1)
+            if d["hitCount"] == 0:
+                return []
+            if len(ids) == 1:
+                return [(ids[0], [self._epmc_row(r, [ids[0]], "epmc_search")
+                                  for r in d["resultList"]["result"]])]
+            mid = len(ids) // 2
+            return resolve(ids[:mid]) + resolve(ids[mid:])
+
+        batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
+        hits_total = 0
+        with cache_p.open("a") as f, ThreadPoolExecutor(max_workers=4) as pool:
+            for i, (batch, hits) in enumerate(zip(batches, pool.map(resolve, batches)), 1):
+                hits_total += len(hits)
+                f.write(json.dumps({"searched": batch, "hits": [
+                    {"id": d, "articles": arts} for d, arts in hits]}) + "\n")
                 f.flush()
-                print(f"  {i}/{len(todo)}", end="\r")
-            time.sleep(0.15)
-    print()
+                print(f"  batch {i}/{len(batches)} · trials with hits so far {hits_total}",
+                      end="\r", flush=True)
+        print()
 
+    # ---------------------------------------------------------- combine
+    def _bulk_links(self):
+        out = []
+        for fname in ("pubmed.jsonl", "epmc.jsonl"):
+            p = self.dir / fname
+            if p.exists():
+                for line in p.read_text().splitlines():
+                    if line.strip():
+                        r = json.loads(line)
+                        for i in r["ids"]:
+                            out.append((i, r))
+        return out
 
-# --------------------------------------------------------------- combine
-def combine():
-    links = []
-    for r in map(json.loads, (LIT / "pubmed.jsonl").read_text().splitlines()):
-        for i in r["ids"]:
-            links.append((i, r["where"], r["pmid"], r["doi"], r["title"], r["year"], ";".join(r["pubtypes"])))
-    ep = LIT / "epmc.jsonl"
-    epmc = [json.loads(l) for l in ep.read_text().splitlines() if l.strip()] if ep.exists() else []
-    ft = {}
-    if (LIT / "epmc_fulltext.jsonl").exists():
-        for l in (LIT / "epmc_fulltext.jsonl").read_text().splitlines():
-            if l.strip():
-                j = json.loads(l)
-                ft[j["pmcid"]] = j["ids"]
-    for r in epmc:
-        where, ids = r["where"], r["ids"]
-        if not ids and r["pmcid"] in ft:
-            where, ids = "epmc_fulltext", ft[r["pmcid"]]
-        for i in ids:
-            links.append((i, where, r["pmid"], r["doi"], r["title"], r["year"], ";".join(r["pubtypes"])))
-    seen, uniq = set(), []
-    for l in links:
-        key = (l[0], l[2] or l[3] or l[4])
-        if key not in seen:
+    def combine(self):
+        links = self._bulk_links()
+        p = self.dir / "epmc_idsearch.jsonl"
+        if p.exists():
+            for line in p.read_text().splitlines():
+                if line.strip():
+                    for h in json.loads(line)["hits"]:
+                        for a in h["articles"]:
+                            links.append((h["id"], a))
+        seen, rows = set(), []
+        for digits, r in links:
+            key = (digits, r.get("pmid") or r.get("doi") or r.get("title"))
+            if key in seen:
+                continue
             seen.add(key)
-            uniq.append(l)
-    with (LIT / "links.csv").open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["actrn_digits", "where", "pmid", "doi", "title", "year", "pubtypes"])
-        w.writerows(uniq)
-    print(f"links.csv: {len(uniq)} trial-article links, {len({u[0] for u in uniq})} distinct trial IDs")
+            rows.append([digits, r["where"], r.get("pmid") or "", r.get("doi") or "",
+                         r.get("title") or "", r.get("year") or "", ";".join(p for p in r["pubtypes"] if p)])
+        with (self.dir / "links.csv").open("w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["id_digits", "where", "pmid", "doi", "title", "year", "pubtypes"])
+            w.writerows(rows)
+        print(f"[{self.reg}] links.csv: {len(rows)} trial-article links, "
+              f"{len({r[0] for r in rows})} distinct trials")
 
 
 if __name__ == "__main__":
-    LIT.mkdir(parents=True, exist_ok=True)
-    step = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "all"
+    reg = sys.argv[1]
+    step = sys.argv[2] if len(sys.argv) > 2 else "all"
+    L = Linker(reg)
     if step in ("all", "pubmed"):
-        pubmed_harvest()
+        L.pubmed()
     if step in ("all", "epmc"):
-        epmc_harvest()
-    if step in ("all", "fulltext") and "--skip-fulltext" not in sys.argv:
-        epmc_fulltext()
-    combine()
+        L.epmc()
+    if step in ("all", "search"):
+        L.search()
+    L.combine()

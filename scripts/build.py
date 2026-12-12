@@ -1,7 +1,7 @@
 """Build the tracker's data files from an ANZCTR snapshot.
 
 Reads data/raw/anzctr_<date>.zip (from download_anzctr.py), applies the
-overdue rule, and writes JSON + CSV into site/data/ for the static site.
+overdue rule, and writes JSON + CSV into docs/data/ for the static site (docs/ is served by GitHub Pages).
 
 The rule (WHO joint statement on public disclosure of results, 18 May 2017):
   * A trial is DUE if its status is Completed (or Stopped early) and its
@@ -36,7 +36,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-OUT = ROOT / "site" / "data"
+OUT = ROOT / "docs" / "data"
 
 DUE_STATUSES = ["Completed", "Stopped early"]
 NON_RESULT_TYPES = {"Protocol", "Statistical analysis plan"}

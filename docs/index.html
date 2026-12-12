@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results Owed</title>
+<meta name="description" content="A public tracker of completed clinical trials in the Australian New Zealand Clinical Trials Registry (ANZCTR) that have disclosed no results, measured against the 12-month deadline in the WHO's 2017 joint statement.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Results Owed</a>
+    <nav>
+      <a href="#pledge">The pledge</a>
+      <a href="#trend">Over time</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#trials">Every trial</a>
+      <a href="#method">Method &amp; limits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section>
+  <div class="wrap">
+    <p class="kicker">After the headlines · Australia &amp; New Zealand</p>
+    <h1>In 2017, research funders promised every trial's results within 12 months. Here is how that went in Australia and New Zealand.</h1>
+    <p class="lede">
+      On 18 May 2017 the WHO announced that about half of all clinical trials go unreported. The world's largest
+      medical research funders signed a joint statement: results public within <b>12 months</b> of primary completion,
+      and public systems to monitor it. The US and EU got those trackers. The Australian New Zealand Clinical Trials
+      Registry (ANZCTR) had none we could find. This is that tracker.
+    </p>
+
+    <div class="tiles">
+      <div class="card tile">
+        <div class="label">Completed trials past the 12-month deadline</div>
+        <div class="value" data-k="headline.due">–</div>
+        <div class="note">Primary completion before <span data-k="cutoff_date">–</span></div>
+      </div>
+      <div class="card tile">
+        <div class="label">No results posted in the registry</div>
+        <div class="value"><span data-k="noRegistryPct">–</span>%</div>
+        <div class="note"><span data-k="noRegistry">–</span> trials, the WHO's 12-month standard</div>
+      </div>
+      <div class="card tile">
+        <div class="label">No results found anywhere</div>
+        <div class="value"><span data-k="headline.pct_none">–</span>%</div>
+        <div class="note"><span data-k="headline.none">–</span> trials: nothing in the registry, no paper citing the trial ID</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="small" style="margin-bottom:8px">All <span data-k="headline.due">–</span> completed trials past the deadline</div>
+      <div id="heroSeg"></div>
+    </div>
+
+    <div class="callout">
+      <b>What "no results found" means.</b> No results were disclosed in the registry, and we found no paper
+      linked to the trial's registration number. It does <b>not</b> prove results were hidden: a paper that never
+      prints its trial ID is invisible to us. Every judgement call in the method is made in the trial's favour, so
+      this figure is a floor, not an estimate. <a href="#method">Method and limitations</a>.
+    </div>
+  </div>
+</section>
+
+<section id="pledge">
+  <div class="wrap">
+    <p class="kicker">The pledge check</p>
+    <h2>New Zealand's funder signed in 2020. Its trials still mostly don't post results.</h2>
+    <p class="sub">
+      The Health Research Council of New Zealand joined the WHO joint statement on 27 July 2020, committing that
+      trials it funds disclose results in the registry within 12 months. Below: HRC-funded trials split by whether
+      they completed before or after it signed. Australia's NHMRC, which is not a signatory, is shown for comparison.
+    </p>
+    <div class="pledge" id="pledgeCards"></div>
+    <p class="small">
+      Funding is read from the registry's funding-source field (name match, all spelling variants). Samples are
+      small, so treat differences of a few points as noise. Trials completed recently have had less time for a
+      journal paper, which inflates "nothing found" in the "after" group; the registry-results share is the fair
+      comparison, because the 12-month registry deadline has passed for every trial shown.
+    </p>
+  </div>
+</section>
+
+<section id="trend">
+  <div class="wrap">
+    <p class="kicker">Over time</p>
+    <h2>Disclosure rose when the registry added a results section, then slid back</h2>
+    <p class="sub">Completed trials by year of primary completion, share in each tier. Years with fewer than 20 due trials are omitted.</p>
+    <div class="card">
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart" id="trendChart"></div>
+      <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
+    </div>
+    <p class="small">
+      ANZCTR introduced a structured "study results" section in October 2018; before that, the registry had only a
+      free-text publication field. The latest years have had the least time for a paper to appear, so their
+      "nothing found" share will fall somewhat as papers are matched. Registry results are a different matter:
+      every trial here is already past the 12-month registry deadline.
+    </p>
+  </div>
+</section>
+
+<section id="sponsors">
+  <div class="wrap">
+    <p class="kicker">Sponsors</p>
+    <h2>Who owes the most results</h2>
+    <p class="sub">
+      Organisations with at least <span data-k="min_sponsor_trials">10</span> completed trials past the deadline.
+      Click a row to see its trials. Individual investigators are not named or ranked.
+    </p>
+    <div class="controls">
+      <input type="search" id="spSearch" placeholder="Search sponsors" aria-label="Search sponsors">
+      <select id="spType" aria-label="Sponsor type"><option value="">All sponsor types</option></select>
+      <select id="spMin" aria-label="Minimum trials">
+        <option value="10">10+ trials due</option>
+        <option value="25">25+ trials due</option>
+        <option value="50">50+ trials due</option>
+      </select>
+    </div>
+    <div class="legend" id="spLegend"></div>
+    <div class="tablewrap"><table id="spTable"></table></div>
+    <button class="morebtn" id="spMore" hidden>Show all sponsors</button>
+    <p class="small">
+      "Early phase" is the share of the sponsor's trials that are Phase 0 or Phase 1. Early-phase trials, often run by
+      contract research organisations for an overseas drug company, have weaker reporting norms and are frequently
+      registered under the contractor's name rather than the drug's owner. Compare like with like.
+      Sponsor names are merged across spelling variants (e.g. "The University of Sydney" / "University of Sydney");
+      the "spellings" count shows how many raw variants were merged.
+    </p>
+  </div>
+</section>
+
+<section id="trials">
+  <div class="wrap">
+    <p class="kicker">Every trial</p>
+    <h2>Look up any trial</h2>
+    <p class="sub">All completed or stopped-early trials past the 12-month deadline, with what we found for each. Each ID links to the registry entry.</p>
+    <div class="controls">
+      <input type="search" id="trSearch" placeholder="Search ID, title or sponsor" aria-label="Search trials">
+      <select id="trTier" aria-label="What was found">
+        <option value="">Anything found</option>
+        <option value="none">Nothing found</option>
+        <option value="paper_only">Paper only, no registry results</option>
+        <option value="registry">Registry results</option>
+      </select>
+      <select id="trStatus" aria-label="Status">
+        <option value="Completed">Completed</option>
+        <option value="Stopped early">Stopped early</option>
+        <option value="">Completed or stopped early</option>
+      </select>
+      <span id="trChip"></span>
+    </div>
+    <div class="tablewrap"><table id="trTable"><tbody><tr><td>Loading trials…</td></tr></tbody></table></div>
+    <div class="pager" id="trPager"></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <p class="kicker">Method &amp; limits</p>
+    <h2>How a trial is classified</h2>
+    <p class="sub">
+      Source: the full ANZCTR export (<span data-k="total_records">–</span> registered trials), downloaded
+      <span data-k="snapshot_date">–</span>. The rule uses the WHO joint statement's own definition and deadline, so
+      the threshold is the one funders signed, not ours.
+    </p>
+    <ol class="limits">
+      <li><b>Due.</b> Status is Completed (or Stopped early, shown separately), and primary completion was more than
+        12 months before the snapshot. Primary completion is the registry's actual last-visit date ("the last visit
+        of the last subject", the WHO definition), falling back to the actual end date.</li>
+      <li><b>Registry results</b> <span class="sw bg-registry"></span>: any entry in the registry's study-results
+        section except a protocol or statistical analysis plan, which are not results.</li>
+      <li><b>Paper only</b> <span class="sw bg-paper"></span>: no registry results, but either a publication ANZCTR
+        itself matched to the trial ID (via Embase or Dimensions), or a citation in the older free-text publication
+        field. Placeholder text ("nil", "none to date", "not applicable") does not count.</li>
+      <li><b>Nothing found</b> <span class="sw bg-none"></span>: none of the above.</li>
+    </ol>
+
+    <h3>What this can't tell you</h3>
+    <ul class="limits">
+      <li><b>"Nothing found" is not "hidden".</b> A paper that never mentions its ACTRN cannot be matched, so some
+        of these trials were published. The claim is precisely that results were not disclosed in the registry or
+        anywhere linked to it. Linking registry entries to PubMed by title and investigator is the next step.</li>
+      <li><b>Generous by design.</b> Any matched paper counts, even though <span data-k="quality.external_pubs_protocol_titled">–</span>
+        of <span data-k="quality.external_pubs_total">–</span> auto-matched papers have "protocol" or "rationale and design" in the title
+        and are probably not results. That makes "paper only" too high and "nothing found" too low.</li>
+      <li><b>Dates are self-reported.</b> <span data-k="quality.completed_no_date">–</span> of
+        <span data-k="quality.completed_total">–</span> trials marked Completed have no completion date at all and are
+        excluded from every figure here. That gap is itself a registry data-quality problem.</li>
+      <li><b>We can't see when results were posted</b>, only whether they exist now. A trial counted as having registry
+        results may have posted them years late.</li>
+      <li><b>Sponsor names were merged by rule</b> (case, punctuation, "The", company suffixes, plus a short list of
+        known aliases). Organisations sharing a name in different countries are kept apart. Errors are possible:
+        check a sponsor's trials before quoting its figure.</li>
+      <li><b>One registry.</b> Reporting duties differ by country and funder, so this measures disclosure practice,
+        not law-breaking. ANZCTR also hosts trials from outside Australia and New Zealand.</li>
+      <li><b>Corroboration.</b> A 2025 study in the <i>Journal of Clinical Epidemiology</i> found about 10% of ANZCTR
+        records reported any results in the registry. That was a one-off snapshot; this tracker rebuilds from a fresh
+        download with one command.</li>
+    </ul>
+
+    <h3>Downloads</h3>
+    <p class="downloads">
+      <a href="data/trials.csv" download>trials.csv</a>
+      <a href="data/sponsors.csv" download>sponsors.csv</a>
+      <a href="data/summary.json" download>summary.json</a>
+    </p>
+    <p class="small">
+      Data: ANZCTR, used under its terms for non-commercial research. Snapshot sha256
+      <code data-k="snapshot.sha256" style="word-break:break-all">–</code>.
+      Code and rebuild instructions are in the project repository.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Results Owed is an independent project built for the Blind Spot hackathon (kickoff phrase: "After the headlines").
+    It is not affiliated with ANZCTR, the WHO or any funder. Sponsors who believe a trial is misclassified can fix it at the
+    source by adding results to their ANZCTR record; the next rebuild will pick it up.
+  </div>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

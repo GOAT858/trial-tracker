@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funders — Results Owed</title>
+<meta name="description" content="The funders who signed the WHO's 2017 joint statement on results disclosure, measured against their own promise.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<section>
+  <div class="wrap">
+    <p class="kicker">Funders</p>
+    <h1>The funders who promised, measured against their own promise</h1>
+    <p class="lede">Each signatory of the 2017 joint statement pledged, within 12 months of signing, a policy requiring the trials it
+      funds to disclose results, and public monitoring of it. Below, every signatory whose name appears in a registry's
+      funding-source field, and how its trials did after that policy deadline.</p>
+    <div id="regbar"></div>
+    <div id="legend"></div>
+    <div class="tablewrap"><table id="sigTbl"></table></div>
+    <p class="small">"After deadline" means trials whose primary completion fell at least 12 months after the funder signed, so a
+      disclosure policy should already have applied for their whole reporting window. Funder names are matched by pattern across
+      spelling variants in the registry's funding field (patterns are in <code>data/pledge_signatories.json</code>); a funder that part-funded
+      a trial counts. Small numbers are noisy: treat any funder with fewer than 20 trials as an anecdote, not a rate.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">All funders</p>
+    <h2>Every funder named on 10 or more due trials</h2>
+    <p class="sub">Including funders that never signed. Names are merged across spelling variants by rule.</p>
+    <div class="controls"><input type="search" id="q" placeholder="Search funders" aria-label="Search funders"></div>
+    <div class="tablewrap"><table id="allTbl"></table></div>
+    <button class="morebtn" id="more" hidden>Show all</button>
+  </div>
+</section>
+</main>
+
+<dialog class="panel" id="card" style="max-width:900px"><div class="inner" id="cardInner"></div></dialog>
+
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $, fmt, pct, esc } = RO;
+  RO.regSwitch($("regbar"), summary, { label: "Registry" });
+  RO.legend($("legend"));
+  const F = summary.funders, multi = RO.regNames(summary).length > 1;
+  let showAll = false;
+
+  function draw() {
+    const r = RO.registry();
+    const sig = F.signatories.filter(s => r === "all" || s.registries.includes(r));
+    $("sigTbl").innerHTML = `<thead><tr><th>Signatory</th><th class="num hide-sm">Signed</th><th class="num">Trials due</th>
+      <th class="num">Ended after policy deadline</th><th>After deadline</th><th class="num">% in registry</th><th class="num">Nothing found</th></tr></thead><tbody></tbody>`;
+    const tb = $("sigTbl").querySelector("tbody");
+    if (r !== "all") tb.insertAdjacentHTML("beforeend", `<tr><td colspan="7" class="small">Counts include trials from every registry where the funder appears. Switch to "Both registries" for the full picture.</td></tr>`);
+    sig.forEach(s => {
+      const tr = document.createElement("tr"); tr.className = "clickable"; tr.tabIndex = 0;
+      const a = s.after;
+      tr.innerHTML = `<td><b style="font-weight:600">${esc(s.funder)}</b>${multi ? ` ${s.registries.map(x => `<span class="pill">${esc(x)}</span>`).join(" ")}` : ""}</td>
+        <td class="num hide-sm">${esc(s.joined)}</td><td class="num">${fmt(s.all.due)}</td><td class="num">${fmt(a.due)}</td>
+        <td class="barcell"></td><td class="num">${a.due ? pct(a.pct_registry) : "–"}</td><td class="num">${a.due ? `${fmt(a.none)} (${pct(a.pct_none)})` : "–"}</td>`;
+      if (a.due) tr.querySelector(".barcell").appendChild(RO.segBar(a, { thin: true, labels: false, title: `${s.funder}, after deadline` }));
+      tr.addEventListener("click", () => card(s));
+      tr.addEventListener("keydown", e => { if (e.key === "Enter") card(s); });
+      tb.appendChild(tr);
+    });
+
+    const q = $("q").value.trim().toLowerCase();
+    const list = F.all_funders.filter(f => (r === "all" || f.registries.includes(r)) && (!q || f.funder.toLowerCase().includes(q)));
+    $("allTbl").innerHTML = `<thead><tr><th>Funder</th><th class="num">Trials due</th><th>Breakdown</th><th class="num">% in registry</th><th class="num">Nothing found</th><th class="num">% nothing</th></tr></thead><tbody>` +
+      (showAll ? list : list.slice(0, 40)).map((f, i) => `<tr><td>${esc(f.funder)}${multi ? ` ${f.registries.map(x => `<span class="pill">${esc(x)}</span>`).join(" ")}` : ""}${f.spellings > 1 ? `<div class="small">${f.spellings} spellings merged</div>` : ""}</td>
+        <td class="num">${fmt(f.due)}</td><td class="barcell" data-i="${i}"></td><td class="num">${pct(f.pct_registry)}</td><td class="num">${fmt(f.none)}</td><td class="num">${pct(f.pct_none)}</td></tr>`).join("") + "</tbody>";
+    $("allTbl").querySelectorAll(".barcell").forEach(td => { const f = list[+td.dataset.i]; td.appendChild(RO.segBar(f, { thin: true, labels: false, title: f.funder })); });
+    $("more").hidden = showAll || list.length <= 40;
+    $("more").textContent = `Show all ${list.length} funders`;
+  }
+
+  async function card(s) {
+    const [T, FT] = await Promise.all([RO.trials(), RO.load("funder_trials")]);
+    const I = T.idx, ids = new Set(FT[s.funder] || []);
+    const rows = T.rows.filter(r => ids.has(r[I.trial_id]) && r[I.status] === "Completed");
+    const after = rows.filter(r => r[I.completion] >= s.policy_deadline);
+    const owed = after.filter(r => r[I.tier] !== "registry").sort((a, b) => b[I.months_since] - a[I.months_since]);
+    $("cardInner").innerHTML = `<button class="close" type="button" style="float:right">Close</button>
+      <p class="kicker">Signatory · signed ${esc(s.joined)} · policy due ${esc(s.policy_deadline)}</p>
+      <h2 style="margin-right:70px">${esc(s.funder)}</h2>
+      <div class="grid2" style="margin:16px 0">
+        <div><div class="small">Before its policy deadline (${fmt(s.all.due - s.after.due)} trials)</div><div id="segBefore"></div></div>
+        <div><div class="small">After its policy deadline (${fmt(s.after.due)} trials)</div><div id="segAfter"></div></div>
+      </div>
+      <h3>Trials ending after the deadline with no results in the registry (${fmt(owed.length)})</h3>
+      <p class="small">The pledge asks for results in a registry, so "paper only" trials are listed too.</p>
+      <div class="tablewrap"><table><thead><tr><th>Trial</th><th>Title</th><th>Sponsor</th><th class="num">Ended</th><th>Found</th></tr></thead><tbody id="owed"></tbody></table></div>`;
+    const before = { due: s.all.due - s.after.due };
+    ["registry", "paper_only", "none"].forEach(k => { before[k] = s.all[k] - s.after[k]; before["pct_" + k] = before.due ? +(100 * before[k] / before.due).toFixed(1) : null; });
+    if (before.due) $("segBefore").appendChild(RO.segBar(before, { title: "Before deadline" })); else $("segBefore").textContent = "None";
+    if (s.after.due) $("segAfter").appendChild(RO.segBar(s.after, { title: "After deadline" })); else $("segAfter").textContent = "None yet";
+    const tb = $("owed");
+    owed.forEach(r => {
+      const tr = document.createElement("tr"); tr.className = "clickable";
+      const t = RO.TIERS.find(x => x.key === r[I.tier]);
+      tr.innerHTML = `<td><a href="${esc(r[I.url])}" target="_blank" rel="noopener">${esc(r[I.trial_id])}</a></td><td class="trialtitle">${esc(r[I.title])}</td><td>${esc(r[I.sponsor])}</td><td class="num">${esc(r[I.completion])}</td><td><span class="badge"><i class="sw ${t.cls}"></i>${t.short}</span></td>`;
+      tr.addEventListener("click", e => { if (e.target.tagName !== "A") RO.trialPanel(r, I); });
+      tb.appendChild(tr);
+    });
+    if (!owed.length) tb.innerHTML = `<tr><td colspan="5">None.</td></tr>`;
+    $("cardInner").querySelector(".close").onclick = () => $("card").close();
+    if (!$("card").open) $("card").showModal();
+  }
+  $("card").addEventListener("click", e => { if (e.target === $("card")) $("card").close(); });
+  $("q").addEventListener("input", draw);
+  $("more").addEventListener("click", () => { showAll = true; draw(); });
+  document.addEventListener("ro:registry", draw);
+  draw();
+});
+</script>
+</body>
+</html>

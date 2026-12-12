@@ -3,3 +3,4 @@ __pycache__/
 data/raw/*.zip
 data/raw/extracted/
 .DS_Store
+data/raw/isrctn/*.gz

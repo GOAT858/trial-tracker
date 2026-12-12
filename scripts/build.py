@@ -40,6 +40,12 @@ LIT = ROOT / "data" / "literature"
 REGISTRY_MODULES = ["anzctr", "isrctn"]
 MIN_SPONSOR_TRIALS = 10
 MIN_FUNDER_TRIALS = 10
+FUNDER_ALIASES = [
+    (r"\bNHMRC\b|national health (and|&) medical research council", "National Health and Medical Research Council (NHMRC)"),
+    (r"\bMRFF\b|medical research future fund", "Medical Research Future Fund (MRFF)"),
+    (r"australian research council|\bARC\b", "Australian Research Council"),
+]
+NOT_A_FUNDER = re.compile(r"^\s*(un-?funded|self[- ]?funded|none|nil|no funding|not applicable|n/?a|investigator[- ]initiated|internal)\b", re.I)
 # Trials bigger than this are usually population campaigns or record-linkage
 # studies; they are counted separately so they don't swamp the volunteer total.
 MAX_PARTICIPANTS = 5000
@@ -157,7 +163,7 @@ def funder_tables(comp, due):
     fl = comp[["registry", "trial_id", "funders", "tier", "pc"]].explode("funders").dropna(subset=["funders"])
     fl = fl[fl["funders"].astype(str).str.strip() != ""]
     names = fl["funders"].astype(str)
-    signatories = []
+    signatories, trial_lists = [], {}
     for s in sig["signatories"]:
         m = names.str.contains(s["pattern"], case=False, regex=True)
         if s["exclude"]:
@@ -169,6 +175,7 @@ def funder_tables(comp, due):
         joined = pd.Timestamp(s["joined"])
         deadline = joined + pd.DateOffset(months=12)  # policy due 12 months after signing
         after = hit[hit["pc"] >= deadline]
+        trial_lists[s["name"]] = sorted(hit["trial_id"].tolist())
         signatories.append({
             "funder": s["name"], "joined": s["joined"],
             "policy_deadline": str(deadline.date()),
@@ -179,22 +186,36 @@ def funder_tables(comp, due):
         })
     signatories.sort(key=lambda r: -r["all"]["due"])
 
-    fl["fkey"] = fl["funders"].map(norm)
+    # Canonical funder keys: a signatory pattern wins; then known aliases;
+    # then the generic name normaliser. "Unfunded"-type entries are dropped.
+    canon = [(re.compile(s["pattern"], re.I), re.compile(s["exclude"], re.I) if s["exclude"] else None, s["name"])
+             for s in sig["signatories"]]
+    canon += [(re.compile(p, re.I), None, n) for p, n in FUNDER_ALIASES]
+
+    def fkey(name):
+        for pat, exc, label in canon:
+            if pat.search(name) and not (exc and exc.search(name)):
+                return label
+        return norm(name)
+
+    fl["fkey"] = fl["funders"].astype(str).map(fkey)
+    fl = fl[~fl["funders"].astype(str).str.contains(NOT_A_FUNDER, regex=True)]
     other = []
     for key, g in fl.groupby("fkey"):
         g = g.drop_duplicates("trial_id")
         if len(g) < MIN_FUNDER_TRIALS or not key:
             continue
         hit = comp[comp["trial_id"].isin(set(g["trial_id"]))]
+        is_canon = any(key == c[2] for c in canon)
         other.append({
-            "funder": g["funders"].value_counts().index[0],
+            "funder": key if is_canon else g["funders"].value_counts().index[0],
             "registries": sorted(hit["registry"].unique().tolist()),
             "spellings": int(g["funders"].nunique()),
             **tier_counts(hit),
         })
     other.sort(key=lambda r: (-r["none"], -r["due"]))
     return {"pledge_text": sig["pledge"], "source": sig["source"],
-            "signatories": signatories, "all_funders": other}
+            "signatories": signatories, "all_funders": other}, trial_lists
 
 
 def main():
@@ -251,7 +272,7 @@ def main():
         summary["registries"][name] = {**info, **summarise(c, d, pd.Timestamp(info["snapshot_date"]))}
     summary["combined"] = summarise(comp, due, None)
     summary["combined"]["registries"] = list(registry_info)
-    summary["funders"] = funder_tables(comp, due)
+    summary["funders"], funder_trials = funder_tables(comp, due)
 
     sponsors = []
     for key, g in comp[comp["sponsor_key"] != ""].groupby("sponsor_key"):
@@ -280,6 +301,7 @@ def main():
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     (OUT / "sponsors.json").write_text(json.dumps(sponsors, separators=(",", ":")))
     (OUT / "papers.json").write_text(json.dumps(papers, separators=(",", ":")))
+    (OUT / "funder_trials.json").write_text(json.dumps(funder_trials, separators=(",", ":")))
 
     due = due.sort_values("months_since", ascending=False)
     trials = pd.DataFrame({
@@ -310,6 +332,16 @@ def main():
     (OUT / "trials.json").write_text(json.dumps(
         {"columns": list(compact.columns), "rows": compact.values.tolist()},
         separators=(",", ":"), default=str))
+
+    # History: one entry per distinct set of snapshot dates, so successive
+    # weekly rebuilds show whether anything is changing.
+    hist_p = OUT / "history.json"
+    history = json.loads(hist_p.read_text()) if hist_p.exists() else []
+    entry = {"snapshots": {n: r["snapshot_date"] for n, r in summary["registries"].items()},
+             "headline": {n: {k: r["headline"][k] for k in ("due", "registry", "paper_only", "none", "pct_registry", "pct_none")}
+                          for n, r in summary["registries"].items()}}
+    history = [h for h in history if h["snapshots"] != entry["snapshots"]] + [entry]
+    hist_p.write_text(json.dumps(history, indent=1))
 
     for name, r in summary["registries"].items():
         h, e, p = r["headline"], r["evidence"], r["participants"]

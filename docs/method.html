@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method — Results Owed</title>
+<meta name="description" content="How Results Owed classifies trials, where its data comes from, how often it is wrong, and what it cannot tell you.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main" class="prose">
+<section>
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h1>How it works, how often it's wrong, and what it can't tell you</h1>
+    <p class="lede">Every number on this site is rebuilt from public data by scripts anyone can run. The rule is the one the funders
+      signed, not ours, and every judgement call goes in the trial's favour.</p>
+    <p class="toc"><a href="#rule">The rule</a><a href="#registries">Registries</a><a href="#literature">Literature search</a><a href="#validation">Validation</a><a href="#limits">Limitations</a><a href="#others">Who else does this</a><a href="#downloads">Downloads</a><a href="#reproduce">Reproduce</a><a href="#declarations">Declarations</a></p>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="wrap">
+    <h2>The rule</h2>
+    <ol class="steps">
+      <li><b>A trial is due</b> if the registry marks it completed (or stopped early, reported separately), and its primary completion
+        date is more than 12 months before the registry snapshot. Twelve months is the WHO joint statement's deadline for results in a registry.</li>
+      <li><b>Results in the registry</b> <i class="sw bg-registry"></i>: the registry record carries a results entry (summary results, a
+        results article, a plain-language summary, a conference abstract and similar), not counting protocols, analysis plans or participant
+        information.</li>
+      <li><b>Paper found, no registry results</b> <i class="sw bg-paper"></i>: no registry results, but a publication exists: one the
+        registry itself linked, a citation in the registry's free-text publication field, or an article our literature search found carrying the
+        trial's registration number that plausibly reports it.</li>
+      <li><b>Nothing found</b> <i class="sw bg-none"></i>: none of the above.</li>
+    </ol>
+    <p>The pledge asked for results <i>in a registry</i> within 12 months, so "paper found, no registry results" trials have still not met it.
+      The site leads with "nothing found" anyway, because it is the more conservative claim.</p>
+  </div>
+</section>
+
+<section id="registries">
+  <div class="wrap">
+    <h2>The registries</h2>
+    <div class="tablewrap"><table id="regTable"></table></div>
+    <div id="regNotes"></div>
+  </div>
+</section>
+
+<section id="literature">
+  <div class="wrap">
+    <h2>The literature search</h2>
+    <p>Registries link some papers themselves. Before calling any trial "nothing found", we look for its registration number in three places:</p>
+    <ol class="steps">
+      <li><b>PubMed's secondary-ID field.</b> Journals and the National Library of Medicine attach registration numbers to article records.
+        Every PubMed record with an ANZCTR or ISRCTN number is harvested.</li>
+      <li><b>Europe PMC abstracts.</b> Every article whose text mentions the registry's ID prefix is harvested and IDs are read from its abstract.</li>
+      <li><b>Europe PMC exact-ID search,</b> which also covers the full text of open-access articles, where registration numbers usually sit
+        in the methods. Run for every due trial still without evidence.</li>
+    </ol>
+    <p>An article found this way counts as a trial's results only if it is not a review, meta-analysis or protocol/design paper, and was
+      published no earlier than the year the trial ended. Articles that fail that test are shown on the trial's page but not counted.</p>
+    <div class="tablewrap"><table id="litTable"></table></div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <h2>Validation: how often is "nothing found" wrong?</h2>
+    <div id="valBody"><p class="loading">Loading…</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>Limitations</h2>
+    <ul>
+      <li><b>"Nothing found" is not "hidden".</b> A paper that never prints its registration number is invisible to this method. The claim is
+        precisely that results were not disclosed in the registry, and no article linked to the trial through its ID could be found.</li>
+      <li><b>Dates are self-reported.</b> <span id="noDate">–</span> trials marked completed have no completion date at all and are left out of every
+        figure, which is itself a registry data-quality problem. Others have dates that are wrong.</li>
+      <li><b>ISRCTN status is computed.</b> ISRCTN marks a trial "Completed" once its planned overall end date passes, unless the trialist
+        updates it. Some ISRCTN trials counted here may really still be running, which would overstate ISRCTN's figures; equally, ISRCTN's end
+        date is the overall end, usually later than primary completion, which understates them.</li>
+      <li><b>We can't see when results were posted</b>, only whether they exist now, so "results in the registry" may include late reporting.</li>
+      <li><b>Generous by design.</b> Any registry-linked paper counts, though some are protocols; any citation in a free-text field counts; any
+        output attached to an ISRCTN record that isn't a protocol or plan counts.</li>
+      <li><b>Sponsor and funder names are merged by rule</b> (case, punctuation, "The", company suffixes, and a short alias list). Same-named
+        organisations in different countries are kept apart. Errors are possible: read a sponsor's trials before quoting its figure.
+        Individual investigators are never named.</li>
+      <li><b>Participant counts</b> use final enrolment where the registry has it, otherwise target enrolment, for interventional trials only, and
+        leave out trials of more than 5,000 participants. Some trials enrol fewer people than their target.</li>
+      <li><b>Different registries, different duties.</b> Reporting obligations differ by country, funder and trial type, so this measures
+        disclosure practice against the WHO standard, not law-breaking.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="others">
+  <div class="wrap">
+    <h2>Who else is working on this</h2>
+    <p>Searched before and during the build. What exists, and why it leaves a gap:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>What exists</th><th>Covers</th><th>Why it leaves the gap</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://fdaaa.trialstracker.net/">FDAAA TrialsTracker</a></td><td>US trials under FDAAA, ClinicalTrials.gov</td><td>US only. About 78% of due trials had reported results in April 2025 (as cited in <i>Trials</i>, 2025): evidence that public tracking and enforcement move the number.</td></tr>
+        <tr><td><a href="https://eu.trialstracker.net/">EU Trials Tracker</a></td><td>EU Clinical Trials Register</td><td>EU drug trials only.</td></tr>
+        <tr><td>ANZCTR's own reports and auto-linking</td><td>ANZCTR</td><td>ANZCTR links papers it finds in Embase and Dimensions, and offers a results template. Its reports on trial activity are periodic, "produced when funding is available", and not a trial-by-trial results monitor.</td></tr>
+        <tr><td><a href="https://clinicaltrialsaustralia.io/methodology">Australian Clinical Trials Intelligence Dashboard</a></td><td>Australian trials starting 2019 onwards</td><td>A trial-activity dashboard (sites, sponsors, multinational share). We could not confirm that it measures results disclosure trial by trial, and its start-date window excludes most trials that are now due.</td></tr>
+        <tr><td>UK Health Research Authority</td><td>UK-approved trials</td><td>Has required a final report within a year of a UK trial ending since 2021, and the new UK clinical trials regulations require results on a registry. We found no public trial-by-trial compliance list.</td></tr>
+        <tr><td>Academic snapshots: <i>MJA</i> 2023; <i>J Clin Epidemiol</i> 2025</td><td>ANZCTR, ISRCTN</td><td>One-off measurements (under 13% of ANZCTR trials with results versus 54% for ISRCTN in the MJA analysis), consistent with what we find, but not live or trial-level.</td></tr>
+        <tr><td>Commercial disclosure vendors</td><td>Many registries</td><td>Private and paid, sold to the sponsors being measured.</td></tr>
+        <tr><td>WHO ICTRP</td><td>All WHO registries</td><td>A search portal, not a compliance tracker.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">If something here is wrong, or a tracker exists that we missed, we want to know: it should be listed.</p>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <h2>Downloads</h2>
+    <ul>
+      <li><a href="data/trials.csv" download>trials.csv</a>: every due trial, with its tier and every piece of evidence found.</li>
+      <li><a href="data/sponsors.csv" download>sponsors.csv</a>: sponsors with 10 or more due trials.</li>
+      <li><a href="data/pledge_signatories.csv" download>pledge_signatories.csv</a>: signatory funders, before and after their policy deadlines.</li>
+      <li><a href="data/summary.json" download>summary.json</a>: every aggregate on the site, with snapshot checksums.</li>
+      <li><a href="data/papers.json" download>papers.json</a>: articles carrying each trial's ID, as found by the literature search.</li>
+    </ul>
+    <p class="small">Registry data is reused for non-commercial research. Literature metadata comes from PubMed (NLM) and Europe PMC.</p>
+  </div>
+</section>
+
+<section id="reproduce">
+  <div class="wrap">
+    <h2>Reproduce it</h2>
+    <pre class="cite">python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/download_anzctr.py          # whole ANZCTR registry (Excel export)
+.venv/bin/python scripts/download_isrctn.py          # whole ISRCTN registry (public API)
+.venv/bin/python scripts/link_literature.py anzctr   # PubMed + Europe PMC
+.venv/bin/python scripts/link_literature.py isrctn
+.venv/bin/python scripts/build.py                    # writes docs/data/*</pre>
+    <p class="small">A scheduled job in the repository reruns this weekly, so the tracker stays live and its history is kept in git.</p>
+  </div>
+</section>
+
+<section id="declarations">
+  <div class="wrap">
+    <h2>Declarations</h2>
+    <ul>
+      <li>Built for the Blind Spot hackathon (kickoff phrase: "After the headlines"). A feasibility check of the ANZCTR export and the ISRCTN
+        API was run before kickoff; no code or data from it is used here.</li>
+      <li>Built with Claude Code (Anthropic's Claude) for research, code and writing, under human direction and review.</li>
+      <li>Independent. Not affiliated with ANZCTR, ISRCTN, the WHO, any funder or any sponsor. No funding.</li>
+    </ul>
+    <h3>Cite this</h3>
+    <pre class="cite" id="cite"></pre>
+  </div>
+</section>
+</main>
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $, fmt, pct, esc } = RO;
+  const regs = Object.values(summary.registries);
+  $("regTable").innerHTML = `<thead><tr><th>Registry</th><th>Snapshot</th><th class="num">Records</th><th class="num">Completed</th><th class="num">No completion date</th><th class="num">Due (12m+)</th><th>Checksum</th></tr></thead><tbody>` +
+    regs.map(r => `<tr><td><b>${esc(r.name)}</b><div class="small">${esc(r.long_name)}</div><div class="small">${esc(r.source_note)}</div></td><td>${esc(r.snapshot_date)}</td>
+      <td class="num">${fmt(r.quality.records)}</td><td class="num">${fmt(r.quality.completed_total)}</td><td class="num">${fmt(r.quality.completed_no_date)}</td><td class="num">${fmt(r.headline.due)}</td>
+      <td><code style="font-size:11px;word-break:break-all">${esc((r.snapshot.sha256 || r.snapshot.sha256_uncompressed || "").slice(0, 16))}…</code></td></tr>`).join("") + "</tbody>";
+  $("regNotes").innerHTML = regs.map(r => `<h3>${esc(r.name)}</h3><ul>
+      <li>Registry results: ${esc(r.registry_results_label)}.</li>
+      <li>Registry-linked paper: ${esc(r.linked_paper_label)}.</li>
+      <li>Free-text citation: ${esc(r.legacy_label)}.</li></ul>`).join("");
+  $("noDate").textContent = fmt(regs.reduce((a, r) => a + r.quality.completed_no_date, 0));
+  $("litTable").innerHTML = `<thead><tr><th>Registry</th><th class="num">Trial–article links found</th><th class="num">Trials with any article</th><th class="num">Completed trials counted as having a paper via search</th><th class="num">…of which the registry showed nothing</th></tr></thead><tbody>` +
+    regs.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.quality.literature_links)}</td><td class="num">${fmt(r.quality.literature_trials)}</td><td class="num">${fmt(r.evidence.lit_results)}</td><td class="num">${fmt(r.evidence.rescued_by_search)}</td></tr>`).join("") + "</tbody>";
+
+  try {
+    const v = await RO.load("validation");
+    $("valBody").innerHTML = v.html;
+  } catch {
+    $("valBody").innerHTML = `<p>The validation check has not been run for this build.</p>`;
+  }
+  const y = new Date().getFullYear();
+  $("cite").textContent = `Results Owed: a public tracker of overdue clinical trial results for ANZCTR and ISRCTN. ${y}. Data snapshots: ${regs.map(r => `${r.name} ${r.snapshot_date}`).join(", ")}. ${location.origin}${location.pathname.replace(/method\.html$/, "")}`;
+});
+</script>
+</body>
+</html>

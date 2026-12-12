@@ -1,0 +1,47 @@
+name: Weekly refresh
+
+# Rebuilds the tracker from fresh registry snapshots every week, so it stays a
+# live monitor rather than a one-off measurement. The time is deliberately not
+# on the hour, as ISRCTN asks of automated API users.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Download ANZCTR
+        run: python scripts/download_anzctr.py
+      - name: Download ISRCTN
+        run: python scripts/download_isrctn.py
+      - name: Literature links (incremental; caches are committed)
+        run: |
+          python scripts/link_literature.py anzctr
+          python scripts/link_literature.py isrctn
+      - name: Build
+        run: |
+          python scripts/build.py
+          python scripts/validate_sample.py report || true
+      - name: Commit
+        run: |
+          git config user.name "results-owed-bot"
+          git config user.email "results-owed-bot@users.noreply.github.com"
+          git add -A data docs
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Weekly refresh: snapshot $(date -u +%Y-%m-%d)"
+          git push

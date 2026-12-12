@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take action — Results Owed</title>
+<meta name="description" content="What participants, sponsors, funders and journalists can do about overdue clinical trial results.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main" class="prose">
+<section>
+  <div class="wrap">
+    <p class="kicker">Take action</p>
+    <h1>Every overdue result can be fixed by the people who ran the trial</h1>
+    <p class="lede">This tracker only reports what the registries and the literature show. The fix happens at the source: a sponsor
+      posting results to the registry record. Here is what each group can do.</p>
+    <p class="toc"><a href="#participants">If you took part in a trial</a><a href="#sponsors">If you run trials</a><a href="#funders">If you fund trials</a><a href="#journalists">Journalists and researchers</a></p>
+  </div>
+</section>
+
+<section id="participants">
+  <div class="wrap">
+    <p class="kicker">If you took part in a trial</p>
+    <h2>You are entitled to ask what your trial found</h2>
+    <ol class="steps">
+      <li><b>Find your trial.</b> The registration number (ACTRN… or ISRCTN…) is usually on your participant information sheet
+        or consent form. <a href="trials.html">Look it up here</a>.</li>
+      <li><b>Open the registry record.</b> It lists a contact for public queries and a contact for scientific queries, and the sponsor.</li>
+      <li><b>Write to them.</b> A short, polite message is enough. You can use the one below.</li>
+      <li><b>If nothing changes,</b> the ethics committee that approved the trial is also listed on most records, and the trial's
+        funder may have a results-reporting policy.</li>
+    </ol>
+    <h3>A message you can send</h3>
+    <div class="controls"><input id="tid" placeholder="Trial ID, e.g. ACTRN12612000966897" aria-label="Trial ID" style="flex:0 1 320px"><button type="button" id="copyMsg">Copy message</button></div>
+    <pre class="cite" id="msg"></pre>
+  </div>
+</section>
+
+<section id="sponsors">
+  <div class="wrap">
+    <p class="kicker">If you run or sponsor trials</p>
+    <h2>Fixing a record takes minutes, and the next rebuild picks it up</h2>
+    <p>A summary of results in the registry is enough to meet the WHO statement's 12-month expectation, even before a paper is published.
+      A results summary need not block later journal publication: the International Committee of Medical Journal Editors does not
+      treat results posted in a registry as prior publication when they are limited to a brief structured abstract or tables.</p>
+    <div class="grid2">
+      <div class="card">
+        <p class="kicker">ANZCTR</p>
+        <ol class="steps">
+          <li>Log in to your ANZCTR account at <a href="https://www.anzctr.org.au/">anzctr.org.au</a> and open the registered trial.</li>
+          <li>Start an update and go to the <b>Summary results</b> step.</li>
+          <li>Add a results entry: a results article (with DOI), basic results, or a plain-language summary. Protocols and analysis plans
+            do not count as results.</li>
+          <li>Check the recruitment status and the actual end / last-visit dates are right, then submit. ANZCTR reviews updates before
+            they appear.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="kicker">ISRCTN</p>
+        <ol class="steps">
+          <li>Log in to your account at <a href="https://www.isrctn.com/">isrctn.com</a> for the trial, or contact the ISRCTN editorial office.</li>
+          <li>Submit an update adding the results: a link to the results publication, a basic results summary, or a plain-English
+            results summary.</li>
+          <li>Correct the overall end date if the trial ended later than registered, or mark it stopped if it stopped early.</li>
+          <li>ISRCTN editors review the update before it appears on the record.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small">Also make sure your published papers print the trial's registration number in the abstract. Many papers that exist are
+      invisible to trackers, systematic reviewers and patients because they never mention it.</p>
+    <p class="small">If a trial is listed here wrongly (for example, its results are in a paper that doesn't print its ID), adding that paper to
+      the registry record is the fix, and it helps every reader of the registry, not only this site.</p>
+  </div>
+</section>
+
+<section id="funders">
+  <div class="wrap">
+    <p class="kicker">If you fund trials</p>
+    <h2>The 2017 statement asked you to monitor this publicly</h2>
+    <p>The <a href="funders.html">Funders page</a> lists, for each signatory, every trial it funded that ended after its policy deadline
+      without results in the registry. All of it is downloadable. Use it to follow up with grantees, and publish what you find: the
+      statement's own words are that "the outputs from the monitoring process will be publicly available".</p>
+  </div>
+</section>
+
+<section id="journalists">
+  <div class="wrap">
+    <p class="kicker">Journalists and researchers</p>
+    <h2>Everything here is open and reproducible</h2>
+    <ul>
+      <li>Every figure comes from public registry data and public literature databases, rebuilt by scripts in the
+        <a href="method.html#reproduce">public repository</a>.</li>
+      <li><a href="method.html#downloads">Download</a> the trial-level data, sponsor and funder tables.</li>
+      <li>Before naming a sponsor, read its trials. "Nothing found" is a floor on non-disclosure, not proof of concealment, and the
+        <a href="method.html#validation">validation check</a> estimates how often a paper exists that we could not link.</li>
+      <li>Suggested wording: "no results had been posted to the registry, and no publication citing the trial's registration
+        number could be found", rather than "the results were hidden".</li>
+    </ul>
+  </div>
+</section>
+</main>
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $ } = RO;
+  const tid = RO.params().get("trial") || "";
+  $("tid").value = tid;
+  const msg = () => {
+    const id = $("tid").value.trim() || "[trial registration number]";
+    return `Dear trial team,
+
+I took part in the clinical trial ${id}. The registry record shows the trial has ended, but I could not find a summary of its results on the registry or in a published paper.
+
+Could you tell me when the results will be made public, and add a summary of them (or a link to the publication) to the registry record?
+
+Under the World Health Organization's 2017 joint statement on public disclosure of results, results are expected within 12 months of the trial's completion. Sharing them helps the people who took part, and the patients who come after us.
+
+Thank you for running the trial, and for your help.
+
+[Your name]`;
+  };
+  const draw = () => ($("msg").textContent = msg());
+  $("tid").addEventListener("input", draw);
+  $("copyMsg").onclick = async () => { try { await navigator.clipboard.writeText(msg()); $("copyMsg").textContent = "Copied"; } catch { /* clipboard blocked: text stays selectable */ } };
+  draw();
+});
+</script>
+</body>
+</html>

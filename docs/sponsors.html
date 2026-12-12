@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsors — Results Owed</title>
+<meta name="description" content="Which trial sponsors owe the most clinical trial results, with a report card for each.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<section>
+  <div class="wrap">
+    <p class="kicker">Sponsors</p>
+    <h1>Who owes the most results</h1>
+    <p class="lede">The sponsor is the organisation responsible for a trial, and for reporting it. Every organisation with at least
+      <span id="minN">10</span> completed trials past the 12-month deadline is listed. Click a row for its report card.</p>
+    <div id="regbar"></div>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search sponsors" aria-label="Search sponsors">
+      <select id="type" aria-label="Sponsor type"><option value="">All sponsor types</option></select>
+      <select id="min" aria-label="Minimum trials">
+        <option value="10">10+ trials due</option><option value="25">25+ trials due</option>
+        <option value="50">50+ trials due</option><option value="100">100+ trials due</option>
+      </select>
+      <label class="small"><input type="checkbox" id="noEarly"> Hide sponsors with mostly early-phase trials</label>
+    </div>
+    <div id="legend"></div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <button class="morebtn" id="more" hidden>Show all</button>
+    <div class="callout" style="margin-top:24px">
+      <b>Read this before quoting a sponsor's figure.</b> "Nothing found" means nothing in the registry and no article carrying the
+      trial ID, not proof that results were withheld. Early-phase trials (Phase 0/1), often run by contract research organisations
+      and registered under the contractor's name rather than the drug's owner, have weaker reporting norms. Sponsor names are merged
+      across spelling variants by rule; check a sponsor's trials before quoting it. Individual investigators are never named.
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="panel" id="card" style="max-width:900px"><div class="inner" id="cardInner"></div></dialog>
+
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $, fmt, pct, esc } = RO;
+  $("minN").textContent = summary.min_sponsor_trials;
+  RO.regSwitch($("regbar"), summary, { label: "Registry" });
+  RO.legend($("legend"));
+  const all = await RO.load("sponsors");
+  const multi = RO.regNames(summary).length > 1;
+  const types = [...new Set(all.map(s => s.type))].sort();
+  $("type").insertAdjacentHTML("beforeend", types.map(t => `<option>${esc(t)}</option>`).join(""));
+  const COLS = [
+    { key: "sponsor", label: "Sponsor" },
+    { key: "type", label: "Type", cls: "hide-sm" },
+    { key: "due", label: "Due", num: true },
+    { key: "bar", label: "Breakdown", sortKey: "pct_none" },
+    { key: "none", label: "Nothing found", num: true },
+    { key: "pct_none", label: "% nothing", num: true },
+    { key: "pct_registry", label: "% in registry", num: true },
+    { key: "volunteers_none", label: "Volunteers", num: true, cls: "hide-sm", title: "People enrolled in this sponsor's interventional trials with nothing found" },
+    { key: "pct_early_phase", label: "Early phase", num: true, cls: "hide-sm", title: "Share of the sponsor's trials that are Phase 0 or 1" },
+  ];
+  let sort = { key: "none", dir: -1 }, showAll = false;
+  const SHOW = 30;
+  const tbl = $("tbl");
+
+  function rows() {
+    const r = RO.registry(), q = $("q").value.trim().toLowerCase(), type = $("type").value, min = +$("min").value;
+    return all.filter(s => (r === "all" || s.registry === r) && s.due >= min && (!type || s.type === type)
+        && (!q || s.sponsor.toLowerCase().includes(q)) && !($("noEarly").checked && s.pct_early_phase > 50))
+      .sort((a, b) => {
+        const k = sort.key, va = a[k], vb = b[k];
+        return (typeof va === "string" ? va.localeCompare(vb) : (va ?? -1) - (vb ?? -1)) * sort.dir || b.due - a.due;
+      });
+  }
+  function draw() {
+    const list = rows();
+    tbl.innerHTML = `<thead><tr>${COLS.map(c => {
+      const sk = c.sortKey || c.key, on = sort.key === sk;
+      return `<th class="sortable ${c.num ? "num" : ""} ${c.cls || ""}" data-sort="${sk}" ${c.title ? `title="${esc(c.title)}"` : ""} aria-sort="${on ? (sort.dir > 0 ? "ascending" : "descending") : "none"}">${c.label} <span class="arrow">${on ? (sort.dir > 0 ? "▲" : "▼") : ""}</span></th>`;
+    }).join("")}</tr></thead><tbody></tbody>`;
+    const tb = tbl.querySelector("tbody");
+    $("more").hidden = showAll || list.length <= SHOW;
+    $("more").textContent = `Show all ${list.length} sponsors`;
+    if (!list.length) tb.innerHTML = `<tr><td colspan="${COLS.length}">No sponsors match.</td></tr>`;
+    (showAll ? list : list.slice(0, SHOW)).forEach(s => {
+      const tr = document.createElement("tr");
+      tr.className = "clickable";
+      tr.tabIndex = 0;
+      tr.innerHTML = COLS.map(c => {
+        if (c.key === "bar") return `<td class="barcell"></td>`;
+        if (c.key === "sponsor") return `<td><b style="font-weight:600">${esc(s.sponsor)}</b>${multi ? ` <span class="pill">${esc(s.registry)}</span>` : ""}${s.spellings > 1 ? `<div class="small">${s.spellings} spellings merged</div>` : ""}</td>`;
+        const v = s[c.key];
+        return `<td class="${c.num ? "num" : ""} ${c.cls || ""}">${c.key.startsWith("pct") ? pct(v) : c.num ? fmt(v) : esc(v)}</td>`;
+      }).join("");
+      tr.querySelector(".barcell").appendChild(RO.segBar(s, { thin: true, labels: false, title: s.sponsor }));
+      const open = () => report(s);
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+      tb.appendChild(tr);
+    });
+    tbl.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      sort = { key: k, dir: sort.key === k ? -sort.dir : (k === "sponsor" || k === "type" ? 1 : -1) };
+      draw();
+    }));
+  }
+
+  async function report(s) {
+    const T = await RO.trials(), I = T.idx;
+    const mine = T.rows.filter(r => r[I.sponsor] === s.sponsor && r[I.registry] === s.registry && r[I.status] === "Completed");
+    const years = {};
+    mine.forEach(r => { const y = +r[I.completion].slice(0, 4); (years[y] ||= { year: y, due: 0, registry: 0, paper_only: 0, none: 0 }); years[y].due++; years[y][r[I.tier]]++; });
+    const yr = Object.values(years).sort((a, b) => a.year - b.year).map(d => ({ ...d,
+      pct_registry: +(100 * d.registry / d.due).toFixed(1), pct_paper_only: +(100 * d.paper_only / d.due).toFixed(1), pct_none: +(100 * d.none / d.due).toFixed(1) }));
+    const owed = mine.filter(r => r[I.tier] === "none").sort((a, b) => b[I.months_since] - a[I.months_since]);
+    const link = new URL(location.href); link.searchParams.set("sponsor", s.sponsor); if (multi) link.searchParams.set("r", s.registry);
+    $("cardInner").innerHTML = `
+      <button class="close" type="button" style="float:right">Close</button>
+      <p class="kicker">Sponsor report card · ${esc(s.registry)}</p>
+      <h2 style="margin-right:70px">${esc(s.sponsor)}</h2>
+      <p class="small">${esc(s.type)}${s.country ? " · " + esc(s.country) : ""} · ${s.spellings} spelling${s.spellings > 1 ? "s" : ""} in the registry · early-phase share ${pct(s.pct_early_phase)}</p>
+      <div class="tiles" style="margin:16px 0">
+        <div class="card tile"><div class="label">Completed trials due</div><div class="value">${fmt(s.due)}</div></div>
+        <div class="card tile"><div class="label">Results in the registry</div><div class="value">${pct(s.pct_registry)}</div><div class="note">${fmt(s.registry)} trials</div></div>
+        <div class="card tile alert"><div class="label">Nothing found</div><div class="value">${fmt(s.none)}</div><div class="note">${pct(s.pct_none)} · oldest ended ${esc(s.oldest_none || "–")}</div></div>
+        <div class="card tile"><div class="label">Volunteers in those trials</div><div class="value">${fmt(s.volunteers_none)}</div><div class="note">interventional trials</div></div>
+      </div>
+      <div id="cardSeg"></div>
+      ${yr.length > 2 ? `<h3>By year of completion</h3><div id="cardLegend"></div><div class="chart" id="cardChart"></div>` : ""}
+      <h3>Trials with nothing found (${fmt(owed.length)})</h3>
+      <p class="small">Oldest first. Click one to see what we checked.</p>
+      <div class="tablewrap"><table><thead><tr><th>Trial</th><th>Title</th><th class="num">Ended</th><th class="num hide-sm">Participants</th></tr></thead>
+      <tbody id="owedBody"></tbody></table></div>
+      <p style="margin-top:16px"><button type="button" id="copyLink">Copy link to this report card</button>
+      <a class="btn" href="act.html#sponsors">How this sponsor can fix it</a>
+      <a class="btn" href="trials.html?sponsor=${encodeURIComponent(s.sponsor)}${multi ? `&r=${s.registry}` : ""}">All this sponsor's trials</a></p>`;
+    $("cardSeg").appendChild(RO.segBar(s, { title: s.sponsor }));
+    if (yr.length > 2) { RO.legend($("cardLegend")); RO.yearChart($("cardChart"), yr); }
+    const body = $("owedBody");
+    owed.slice(0, 200).forEach(r => {
+      const tr = document.createElement("tr"); tr.className = "clickable";
+      tr.innerHTML = `<td><a href="${esc(r[I.url])}" target="_blank" rel="noopener">${esc(r[I.trial_id])}</a></td><td class="trialtitle">${esc(r[I.title])}</td><td class="num">${esc(r[I.completion])}</td><td class="num hide-sm">${r[I.participants] >= 0 ? fmt(r[I.participants]) : "–"}</td>`;
+      tr.addEventListener("click", e => { if (e.target.tagName !== "A") RO.trialPanel(r, I); });
+      body.appendChild(tr);
+    });
+    if (owed.length > 200) body.insertAdjacentHTML("beforeend", `<tr><td colspan="4" class="small">…and ${owed.length - 200} more in the full list.</td></tr>`);
+    $("cardInner").querySelector(".close").onclick = () => $("card").close();
+    $("copyLink").onclick = async () => { try { await navigator.clipboard.writeText(link.href); $("copyLink").textContent = "Link copied"; } catch { prompt("Copy this link", link.href); } };
+    history.replaceState(null, "", link);
+    if (!$("card").open) $("card").showModal();
+  }
+  $("card").addEventListener("close", () => { const u = new URL(location.href); u.searchParams.delete("sponsor"); history.replaceState(null, "", u); });
+  $("card").addEventListener("click", e => { if (e.target === $("card")) $("card").close(); });
+
+  ["q", "type", "min", "noEarly"].forEach(id => $(id).addEventListener("input", () => { showAll = false; draw(); }));
+  $("more").addEventListener("click", () => { showAll = true; draw(); });
+  document.addEventListener("ro:registry", draw);
+  draw();
+  const want = RO.params().get("sponsor");
+  if (want) { const s = all.find(x => x.sponsor === want && (RO.registry() === "all" || x.registry === RO.registry())); if (s) report(s); }
+});
+</script>
+</body>
+</html>

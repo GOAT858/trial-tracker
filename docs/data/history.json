@@ -1,0 +1,17 @@
+[
+ {
+  "snapshots": {
+   "ANZCTR": "2026-12-12"
+  },
+  "headline": {
+   "ANZCTR": {
+    "due": 11142,
+    "registry": 2459,
+    "paper_only": 4702,
+    "none": 3981,
+    "pct_registry": 22.1,
+    "pct_none": 35.7
+   }
+  }
+ }
+]

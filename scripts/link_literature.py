@@ -10,7 +10,7 @@ been looked for in:
      with IDs pulled out of the abstract text. Harvested in bulk.
   3. Europe PMC exact-ID search, which also covers open-access full text
      (methods sections, where registration numbers usually sit). Run only for
-     due trials still without any evidence, using group testing: up to 40 IDs
+     due trials still without any evidence, using group testing: up to 20 IDs
      are OR-ed into one query; a batch with no hits clears all of them, and a
      batch with hits is split in halves until each hit is pinned to its trial.
 
@@ -174,26 +174,36 @@ class Linker:
                 "query": q, "format": "json", "resultType": "core", "pageSize": page}))
 
         def resolve(ids):
-            """Group test: returns list of (digits, article rows)."""
-            d = query(ids, 25 if len(ids) == 1 else 1)
+            """Group test: returns (hits, failed) where hits is a list of
+            (digits, article rows) and failed lists IDs whose query errored."""
+            try:
+                d = query(ids, 25 if len(ids) == 1 else 1)
+            except RuntimeError:
+                if len(ids) == 1:
+                    return [], ids
+                d = {"hitCount": -1}  # unknown: split and retry smaller
             if d["hitCount"] == 0:
-                return []
+                return [], []
             if len(ids) == 1:
                 return [(ids[0], [self._epmc_row(r, [ids[0]], "epmc_search")
-                                  for r in d["resultList"]["result"]])]
+                                  for r in d["resultList"]["result"]])], []
             mid = len(ids) // 2
-            return resolve(ids[:mid]) + resolve(ids[mid:])
+            h1, f1 = resolve(ids[:mid])
+            h2, f2 = resolve(ids[mid:])
+            return h1 + h2, f1 + f2
 
-        batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
-        hits_total = 0
-        with cache_p.open("a") as f, ThreadPoolExecutor(max_workers=4) as pool:
-            for i, (batch, hits) in enumerate(zip(batches, pool.map(resolve, batches)), 1):
+        batches = [todo[i:i + 20] for i in range(0, len(todo), 20)]
+        hits_total = failed_total = 0
+        with cache_p.open("a") as f, ThreadPoolExecutor(max_workers=8) as pool:
+            for i, (batch, (hits, failed)) in enumerate(zip(batches, pool.map(resolve, batches)), 1):
                 hits_total += len(hits)
-                f.write(json.dumps({"searched": batch, "hits": [
+                failed_total += len(failed)
+                # failed IDs are not marked searched, so a rerun retries them
+                f.write(json.dumps({"searched": [b for b in batch if b not in failed], "hits": [
                     {"id": d, "articles": arts} for d, arts in hits]}) + "\n")
                 f.flush()
-                print(f"  batch {i}/{len(batches)} · trials with hits so far {hits_total}",
-                      end="\r", flush=True)
+                print(f"  batch {i}/{len(batches)} · trials with hits {hits_total} · failed {failed_total}",
+                      flush=True)
         print()
 
     # ---------------------------------------------------------- combine

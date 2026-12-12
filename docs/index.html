@@ -3,228 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Results Owed</title>
-<meta name="description" content="A public tracker of completed clinical trials in the Australian New Zealand Clinical Trials Registry (ANZCTR) that have disclosed no results, measured against the 12-month deadline in the WHO's 2017 joint statement.">
+<title>Results Owed — overdue clinical trial results</title>
+<meta name="description" content="A public tracker of completed clinical trials whose results are overdue under the WHO's 2017 joint statement, for two registries no one else was monitoring: ANZCTR and ISRCTN.">
+<meta property="og:title" content="Results Owed">
+<meta property="og:description" content="In 2017 the world's biggest health research funders promised every trial's results within 12 months, and public monitoring. This is that monitoring.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top">Results Owed</a>
-    <nav>
-      <a href="#pledge">The pledge</a>
-      <a href="#trend">Over time</a>
-      <a href="#sponsors">Sponsors</a>
-      <a href="#trials">Every trial</a>
-      <a href="#method">Method &amp; limits</a>
-    </nav>
-  </div>
-</header>
+<main id="main">
 
-<main id="top">
 <section>
   <div class="wrap">
-    <p class="kicker">After the headlines · Australia &amp; New Zealand</p>
-    <h1>In 2017, research funders promised every trial's results within 12 months. Here is how that went in Australia and New Zealand.</h1>
+    <p class="kicker">After the headlines</p>
+    <h1>In 2017, the world's biggest health research funders promised every trial's results within a year, and public monitoring to prove it. Here is that monitoring.</h1>
     <p class="lede">
-      On 18 May 2017 the WHO announced that about half of all clinical trials go unreported. The world's largest
-      medical research funders signed a joint statement: results public within <b>12 months</b> of primary completion,
-      and public systems to monitor it. The US and EU got those trackers. The Australian New Zealand Clinical Trials
-      Registry (ANZCTR) had none we could find. This is that tracker.
+      Trials that finish and never report their results distort the evidence doctors rely on, and break a promise to
+      the people who volunteered for them. The US and EU have public trackers for this. Two other major registries,
+      the <b>Australian New Zealand Clinical Trials Registry</b> and the international <b>ISRCTN</b> registry, had no
+      live, trial-by-trial tracker we could find. This is one.
     </p>
-
+    <div id="regbar"></div>
     <div class="tiles">
       <div class="card tile">
-        <div class="label">Completed trials past the 12-month deadline</div>
+        <div class="label">Completed trials more than a year past their end</div>
         <div class="value" data-k="headline.due">–</div>
-        <div class="note">Primary completion before <span data-k="cutoff_date">–</span></div>
+        <div class="note">The WHO statement's 12-month deadline has passed for every one</div>
       </div>
       <div class="card tile">
-        <div class="label">No results posted in the registry</div>
-        <div class="value"><span data-k="noRegistryPct">–</span>%</div>
-        <div class="note"><span data-k="noRegistry">–</span> trials, the WHO's 12-month standard</div>
+        <div class="label">Have no results posted in the registry</div>
+        <div class="value"><span id="noRegPct">–</span></div>
+        <div class="note"><span id="noRegN">–</span> trials, the registry being where funders pledged results would go</div>
       </div>
-      <div class="card tile">
-        <div class="label">No results found anywhere</div>
-        <div class="value"><span data-k="headline.pct_none">–</span>%</div>
-        <div class="note"><span data-k="headline.none">–</span> trials: nothing in the registry, no paper citing the trial ID</div>
+      <div class="card tile alert">
+        <div class="label">Have no results we could find anywhere</div>
+        <div class="value"><span data-k="headline.none">–</span></div>
+        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry, and no paper carrying the trial's ID in PubMed or Europe PMC</div>
+      </div>
+      <div class="card tile alert">
+        <div class="label">People who volunteered for those trials</div>
+        <div class="value" data-k="participants.none">–</div>
+        <div class="note">Enrolled in <span data-k="participants.none_trials">–</span> interventional trials with nothing found (trials of over 5,000 left out)</div>
       </div>
     </div>
-
     <div class="card">
       <div class="small" style="margin-bottom:8px">All <span data-k="headline.due">–</span> completed trials past the deadline</div>
       <div id="heroSeg"></div>
     </div>
-
     <div class="callout">
-      <b>What "no results found" means.</b> No results were disclosed in the registry, and we found no paper
-      linked to the trial's registration number. It does <b>not</b> prove results were hidden: a paper that never
-      prints its trial ID is invisible to us. Every judgement call in the method is made in the trial's favour, so
-      this figure is a floor, not an estimate. <a href="#method">Method and limitations</a>.
+      <b>What "nothing found" means.</b> Nothing in the registry, and no article we could link to the trial through its
+      registration number, after searching the registry's own links, PubMed and Europe PMC (including open-access full
+      text). It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is invisible to this
+      method. Every judgement call is made in the trial's favour, so these figures are floors.
+      <a href="method.html">How it works</a> · <a href="method.html#validation">How often we're wrong</a>.
     </div>
   </div>
 </section>
 
-<section id="pledge">
+<section id="promise">
   <div class="wrap">
-    <p class="kicker">The pledge check</p>
-    <h2>New Zealand's funder signed in 2020. Its trials still mostly don't post results.</h2>
-    <p class="sub">
-      The Health Research Council of New Zealand joined the WHO joint statement on 27 July 2020, committing that
-      trials it funds disclose results in the registry within 12 months. Below: HRC-funded trials split by whether
-      they completed before or after it signed. Australia's NHMRC, which is not a signatory, is shown for comparison.
+    <p class="kicker">The promise</p>
+    <h2>On 18 May 2017, the WHO said about half of all clinical trials go unreported. Funders signed this:</h2>
+    <blockquote class="pledge" id="pledgeQuote">…</blockquote>
+    <p>
+      The Gates Foundation, Wellcome, the UK Medical Research Council and NIHR, the Indian Council of Medical Research,
+      Médecins Sans Frontières and others signed that day. New Zealand's Health Research Council joined in 2020.
+      Then the story left the news. The statement's last line asked for public monitoring of results reporting; for the
+      registries on this site, no public, trial-by-trial monitor existed until now.
     </p>
-    <div class="pledge" id="pledgeCards"></div>
-    <p class="small">
-      Funding is read from the registry's funding-source field (name match, all spelling variants). Samples are
-      small, so treat differences of a few points as noise. Trials completed recently have had less time for a
-      journal paper, which inflates "nothing found" in the "after" group; the registry-results share is the fair
-      comparison, because the 12-month registry deadline has passed for every trial shown.
-    </p>
+    <div class="grid2" id="pledgeCards"></div>
+    <p class="small">Signatories had 12 months from signing to put a disclosure policy in place, so "after" counts only trials that
+      ended after that policy deadline. <a href="funders.html">Every signatory, measured against its own promise</a>.</p>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <p class="kicker">The people</p>
+    <h2>Each unreported trial asked people to accept risk for knowledge that never reached anyone</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="small">Volunteers in completed interventional trials with nothing found</div>
+        <div class="serif" style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0" data-k="participants.none">–</div>
+        <p class="small" style="margin:0">Across <span data-k="participants.none_trials">–</span> trials. Uses final enrolment where the registry has it
+          (<span data-k="participants.final_share">–</span>% of trials counted), otherwise the target. <span data-k="participants.trials_over_cap">–</span>
+          trials with more than 5,000 participants, mostly population campaigns, are left out, so this is a floor.</p>
+      </div>
+      <div class="card">
+        <div class="small">Trials that were stopped early</div>
+        <div class="serif" style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0"><span data-k="stopped_early.pct_none">–</span>%</div>
+        <p class="small" style="margin:0">have nothing found (<span data-k="stopped_early.none">–</span> of <span data-k="stopped_early.due">–</span>), against
+          <span data-k="headline.pct_none">–</span>% of trials that ran to completion. Trials stop early for futility, harm, or slow
+          recruitment, and each reason is something the next trial needs to know.</p>
+        <div id="stoppedSeg" style="margin-top:12px"></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="trend">
   <div class="wrap">
     <p class="kicker">Over time</p>
-    <h2>Disclosure rose when the registry added a results section, then slid back</h2>
-    <p class="sub">Completed trials by year of primary completion, share in each tier. Years with fewer than 20 due trials are omitted.</p>
+    <h2>Has anything changed since the headlines?</h2>
+    <p class="sub">Completed trials by year of completion, share in each tier. Years with fewer than 20 trials are left out. The most
+      recent years have had the least time for a journal paper, so their "nothing found" share will fall a little; the registry deadline
+      has passed for all of them.</p>
     <div class="card">
-      <div class="legend" id="trendLegend"></div>
+      <div id="trendLegend"></div>
       <div class="chart" id="trendChart"></div>
       <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
     </div>
-    <p class="small">
-      ANZCTR introduced a structured "study results" section in October 2018; before that, the registry had only a
-      free-text publication field. The latest years have had the least time for a paper to appear, so their
-      "nothing found" share will fall somewhat as papers are matched. Registry results are a different matter:
-      every trial here is already past the 12-month registry deadline.
-    </p>
+    <p class="small" id="trendNote"></p>
   </div>
 </section>
 
-<section id="sponsors">
+<section id="conditions">
   <div class="wrap">
-    <p class="kicker">Sponsors</p>
-    <h2>Who owes the most results</h2>
-    <p class="sub">
-      Organisations with at least <span data-k="min_sponsor_trials">10</span> completed trials past the deadline.
-      Click a row to see its trials. Individual investigators are not named or ranked.
-    </p>
-    <div class="controls">
-      <input type="search" id="spSearch" placeholder="Search sponsors" aria-label="Search sponsors">
-      <select id="spType" aria-label="Sponsor type"><option value="">All sponsor types</option></select>
-      <select id="spMin" aria-label="Minimum trials">
-        <option value="10">10+ trials due</option>
-        <option value="25">25+ trials due</option>
-        <option value="50">50+ trials due</option>
-      </select>
+    <p class="kicker">By disease area</p>
+    <h2>Where the missing results are</h2>
+    <p class="sub">Share of completed trials with nothing found, by the registry's condition category (a trial can sit in more than one).
+      The vertical line marks the overall rate. Categories with fewer than 20 trials are left out.</p>
+    <div class="card"><div id="condBars"></div></div>
+  </div>
+</section>
+
+<section id="sponsortypes">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p class="kicker">By sponsor type</p>
+        <h2>Who sponsors the trials with nothing found</h2>
+        <p class="sub">Share with nothing found. Industry sponsors here are often contract research organisations running early-phase
+          studies for overseas companies.</p>
+        <div class="card"><div id="typeBars"></div></div>
+      </div>
+      <div>
+        <p class="kicker">By phase</p>
+        <h2>Early-phase trials report least</h2>
+        <p class="sub">Share with nothing found, by trial phase. Phase 1 trials have weaker reporting norms, but the WHO statement covers
+          every trial.</p>
+        <div class="card"><div id="phaseBars"></div></div>
+      </div>
     </div>
-    <div class="legend" id="spLegend"></div>
-    <div class="tablewrap"><table id="spTable"></table></div>
-    <button class="morebtn" id="spMore" hidden>Show all sponsors</button>
-    <p class="small">
-      "Early phase" is the share of the sponsor's trials that are Phase 0 or Phase 1. Early-phase trials, often run by
-      contract research organisations for an overseas drug company, have weaker reporting norms and are frequently
-      registered under the contractor's name rather than the drug's owner. Compare like with like.
-      Sponsor names are merged across spelling variants (e.g. "The University of Sydney" / "University of Sydney");
-      the "spellings" count shows how many raw variants were merged.
-    </p>
   </div>
 </section>
 
-<section id="trials">
+<section id="compare" hidden>
   <div class="wrap">
-    <p class="kicker">Every trial</p>
-    <h2>Look up any trial</h2>
-    <p class="sub">All completed or stopped-early trials past the 12-month deadline, with what we found for each. Each ID links to the registry entry.</p>
-    <div class="controls">
-      <input type="search" id="trSearch" placeholder="Search ID, title or sponsor" aria-label="Search trials">
-      <select id="trTier" aria-label="What was found">
-        <option value="">Anything found</option>
-        <option value="none">Nothing found</option>
-        <option value="paper_only">Paper only, no registry results</option>
-        <option value="registry">Registry results</option>
-      </select>
-      <select id="trStatus" aria-label="Status">
-        <option value="Completed">Completed</option>
-        <option value="Stopped early">Stopped early</option>
-        <option value="">Completed or stopped early</option>
-      </select>
-      <span id="trChip"></span>
-    </div>
-    <div class="tablewrap"><table id="trTable"><tbody><tr><td>Loading trials…</td></tr></tbody></table></div>
-    <div class="pager" id="trPager"></div>
+    <p class="kicker">Registries compared</p>
+    <h2>Two registries, same rule</h2>
+    <p class="sub">Each registry is measured with the same 12-month rule. Their reporting tools differ, so compare with care: see
+      <a href="method.html#registries">how each registry records results</a>.</p>
+    <div class="tablewrap"><table id="compareTable"></table></div>
   </div>
 </section>
 
-<section id="method">
+<section id="search">
   <div class="wrap">
-    <p class="kicker">Method &amp; limits</p>
-    <h2>How a trial is classified</h2>
-    <p class="sub">
-      Source: the full ANZCTR export (<span data-k="total_records">–</span> registered trials), downloaded
-      <span data-k="snapshot_date">–</span>. The rule uses the WHO joint statement's own definition and deadline, so
-      the threshold is the one funders signed, not ours.
-    </p>
-    <ol class="limits">
-      <li><b>Due.</b> Status is Completed (or Stopped early, shown separately), and primary completion was more than
-        12 months before the snapshot. Primary completion is the registry's actual last-visit date ("the last visit
-        of the last subject", the WHO definition), falling back to the actual end date.</li>
-      <li><b>Registry results</b> <span class="sw bg-registry"></span>: any entry in the registry's study-results
-        section except a protocol or statistical analysis plan, which are not results.</li>
-      <li><b>Paper only</b> <span class="sw bg-paper"></span>: no registry results, but either a publication ANZCTR
-        itself matched to the trial ID (via Embase or Dimensions), or a citation in the older free-text publication
-        field. Placeholder text ("nil", "none to date", "not applicable") does not count.</li>
-      <li><b>Nothing found</b> <span class="sw bg-none"></span>: none of the above.</li>
-    </ol>
-
-    <h3>What this can't tell you</h3>
-    <ul class="limits">
-      <li><b>"Nothing found" is not "hidden".</b> A paper that never mentions its ACTRN cannot be matched, so some
-        of these trials were published. The claim is precisely that results were not disclosed in the registry or
-        anywhere linked to it. Linking registry entries to PubMed by title and investigator is the next step.</li>
-      <li><b>Generous by design.</b> Any matched paper counts, even though <span data-k="quality.external_pubs_protocol_titled">–</span>
-        of <span data-k="quality.external_pubs_total">–</span> auto-matched papers have "protocol" or "rationale and design" in the title
-        and are probably not results. That makes "paper only" too high and "nothing found" too low.</li>
-      <li><b>Dates are self-reported.</b> <span data-k="quality.completed_no_date">–</span> of
-        <span data-k="quality.completed_total">–</span> trials marked Completed have no completion date at all and are
-        excluded from every figure here. That gap is itself a registry data-quality problem.</li>
-      <li><b>We can't see when results were posted</b>, only whether they exist now. A trial counted as having registry
-        results may have posted them years late.</li>
-      <li><b>Sponsor names were merged by rule</b> (case, punctuation, "The", company suffixes, plus a short list of
-        known aliases). Organisations sharing a name in different countries are kept apart. Errors are possible:
-        check a sponsor's trials before quoting its figure.</li>
-      <li><b>One registry.</b> Reporting duties differ by country and funder, so this measures disclosure practice,
-        not law-breaking. ANZCTR also hosts trials from outside Australia and New Zealand.</li>
-      <li><b>Corroboration.</b> A 2025 study in the <i>Journal of Clinical Epidemiology</i> found about 10% of ANZCTR
-        records reported any results in the registry. That was a one-off snapshot; this tracker rebuilds from a fresh
-        download with one command.</li>
-    </ul>
-
-    <h3>Downloads</h3>
-    <p class="downloads">
-      <a href="data/trials.csv" download>trials.csv</a>
-      <a href="data/sponsors.csv" download>sponsors.csv</a>
-      <a href="data/summary.json" download>summary.json</a>
-    </p>
-    <p class="small">
-      Data: ANZCTR, used under its terms for non-commercial research. Snapshot sha256
-      <code data-k="snapshot.sha256" style="word-break:break-all">–</code>.
-      Code and rebuild instructions are in the project repository.
-    </p>
+    <p class="kicker">Before we called anything "nothing found"</p>
+    <h2>We searched the literature for every trial ID</h2>
+    <div class="grid3" id="searchCards"></div>
+    <p class="small">Articles are only counted as a trial's results if they are not a review or protocol and were published no earlier than the
+      year the trial ended. <a href="method.html#literature">Details</a>.</p>
   </div>
 </section>
+
+<section class="tight">
+  <div class="wrap grid3">
+    <a class="card" href="sponsors.html" style="text-decoration:none;color:inherit"><p class="kicker">Sponsors</p><b>Which organisations owe the most results</b><p class="small">Ranked tables and a report card for every sponsor with 10 or more due trials.</p></a>
+    <a class="card" href="trials.html" style="text-decoration:none;color:inherit"><p class="kicker">Took part in a trial?</p><b>Look up any trial by ID, title or sponsor</b><p class="small">See what we found, and what you can ask for.</p></a>
+    <a class="card" href="act.html" style="text-decoration:none;color:inherit"><p class="kicker">Take action</p><b>Sponsors can fix their record in minutes</b><p class="small">Step-by-step guides, and what participants, funders and journalists can do.</p></a>
+  </div>
+</section>
+
 </main>
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $, fmt, pct, esc } = RO;
+  RO.regSwitch($("regbar"), summary, { label: "Showing" });
+  const sig = summary.funders.signatories;
+  const pledge = summary.funders.pledge_text;
+  const last = "We agree that transparency is important and therefore the outputs from the monitoring process will be publicly available.";
+  $("pledgeQuote").innerHTML = esc(pledge).replace(esc(last), `<mark>${esc(last)}</mark>`) +
+    `<footer>Joint statement on public disclosure of results from clinical trials, 18 May 2017. <a href="${esc(summary.funders.source)}">WHO</a></footer>`;
 
-<footer>
-  <div class="wrap">
-    Results Owed is an independent project built for the Blind Spot hackathon (kickoff phrase: "After the headlines").
-    It is not affiliated with ANZCTR, the WHO or any funder. Sponsors who believe a trial is misclassified can fix it at the
-    source by adding results to their ANZCTR record; the next rebuild will pick it up.
-  </div>
-</footer>
-<div class="tip" id="tip"></div>
-<script src="app.js"></script>
+  function draw() {
+    const r = RO.registry(), b = RO.block(summary, r);
+    RO.fill(document, b);
+    const h = b.headline;
+    $("noRegPct").textContent = pct(Math.round((100 - h.pct_registry) * 10) / 10);
+    $("noRegN").textContent = fmt(h.due - h.registry);
+    $("heroSeg").replaceChildren(RO.segBar(h, { title: "Completed trials past the deadline" }));
+    $("stoppedSeg").replaceChildren(RO.segBar(b.stopped_early, { title: "Trials stopped early" }));
+
+    // pledge cards: biggest signatories present in this registry selection
+    const regs = r === "all" ? RO.regNames(summary) : [r];
+    const cards = sig.filter(s => s.registries.some(x => regs.includes(x)) && s.after.due >= 20).slice(0, 2);
+    $("pledgeCards").innerHTML = "";
+    cards.forEach(s => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = `<p class="kicker">${esc(s.funder)}</p>
+        <p style="margin:0 0 10px">Signed ${esc(s.joined)}. Of <b>${fmt(s.after.due)}</b> trials it funded that ended after its
+        policy deadline (${esc(s.policy_deadline)}), <b>${fmt(s.after.registry)} (${pct(s.after.pct_registry)})</b> posted results in the
+        registry, and <b>${fmt(s.after.none)}</b> have nothing found anywhere.</p>`;
+      c.appendChild(RO.segBar(s.after, { title: `${s.funder}: trials ending after its policy deadline` }));
+      $("pledgeCards").appendChild(c);
+    });
+
+    RO.legend($("trendLegend"));
+    const notes = [[2017, "WHO statement"]];
+    if (regs.includes("ANZCTR")) notes.push([2020, "NZ's HRC signs"]);
+    RO.yearChart($("trendChart"), b.by_year, { notes });
+    RO.yearTable($("trendTable"), b.by_year);
+    $("trendNote").textContent = regs.includes("ANZCTR")
+      ? "ANZCTR added a structured results section in October 2018; before that, it had only a free-text publication field."
+      : "";
+
+    const ref = h.pct_none;
+    RO.hbars($("condBars"), [...b.by_condition].sort((a, c) => c.pct_none - a.pct_none), { ref });
+    RO.hbars($("typeBars"), b.by_sponsor_type.filter(g => g.due >= 30).sort((a, c) => c.pct_none - a.pct_none), { ref });
+    const phaseOrder = g => (g.group.match(/(\d|IV|III|II|I)\b/) ? g.group : "~" + g.group);
+    RO.hbars($("phaseBars"), b.by_phase.filter(g => g.due >= 30).sort((a, c) => c.pct_none - a.pct_none), { ref });
+
+    const names = RO.regNames(summary);
+    $("compare").hidden = names.length < 2;
+    if (names.length > 1) {
+      $("compareTable").innerHTML = `<thead><tr><th>Registry</th><th class="num">Snapshot</th><th class="num">Trials due</th>
+        <th class="num">Registry results</th><th class="num">Paper only</th><th class="num">Nothing found</th><th class="num hide-sm">Volunteers, nothing found</th></tr></thead><tbody>` +
+        names.map(n => { const x = summary.registries[n], hh = x.headline;
+          return `<tr><td><b>${esc(n)}</b><div class="small">${esc(x.long_name)}</div></td><td class="num">${esc(x.snapshot_date)}</td><td class="num">${fmt(hh.due)}</td>
+            <td class="num">${pct(hh.pct_registry)}</td><td class="num">${pct(hh.pct_paper_only)}</td><td class="num"><b>${pct(hh.pct_none)}</b> (${fmt(hh.none)})</td><td class="num hide-sm">${fmt(x.participants.none)}</td></tr>`; }).join("") +
+        "</tbody>";
+    }
+
+    const e = b.evidence;
+    $("searchCards").innerHTML = [
+      [fmt(e.lit_results), "completed trials have an article carrying their ID that plausibly reports results"],
+      [fmt(e.rescued_by_search), "of those were found only by our search: the registry showed nothing for them"],
+      [fmt(e.lit_other_only), "more had only reviews, protocols or earlier papers mentioning them, which we did not count as results"],
+    ].map(([v, l]) => `<div class="card tile"><div class="value">${v}</div><div class="note">${l}</div></div>`).join("");
+  }
+  draw();
+  document.addEventListener("ro:registry", draw);
+});
+</script>
 </body>
 </html>

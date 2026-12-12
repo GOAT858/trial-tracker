@@ -1,0 +1,536 @@
+{
+ "snapshot": {
+  "source": "ANZCTR TrialSearch.aspx, download option 'all.xls'",
+  "downloaded_utc": "2026-12-12T20:19:20+00:00",
+  "file": "anzctr_2026-12-12.zip",
+  "bytes": 94375702,
+  "sha256": "6b5a5678964ea524764f4363c6396e10e04cd24d76fada834d17910e3bd13b2e"
+ },
+ "snapshot_date": "2026-12-12",
+ "cutoff_date": "2025-12-12",
+ "total_records": 29155,
+ "headline": {
+  "due": 11142,
+  "registry": 2459,
+  "paper_only": 4181,
+  "none": 4502,
+  "pct_registry": 22.1,
+  "pct_paper_only": 37.5,
+  "pct_none": 40.4
+ },
+ "headline_24m": {
+  "due": 10531,
+  "registry": 2352,
+  "paper_only": 4057,
+  "none": 4122,
+  "pct_registry": 22.3,
+  "pct_paper_only": 38.5,
+  "pct_none": 39.1
+ },
+ "stopped_early": {
+  "due": 1300,
+  "registry": 186,
+  "paper_only": 355,
+  "none": 759,
+  "pct_registry": 14.3,
+  "pct_paper_only": 27.3,
+  "pct_none": 58.4
+ },
+ "evidence_sources": {
+  "registry_results": 2459,
+  "external_publication": 4489,
+  "legacy_citation": 1881
+ },
+ "quality": {
+  "completed_total": 13238,
+  "completed_no_date": 1819,
+  "completed_future_date": 0,
+  "completed_not_yet_due": 277,
+  "legacy_placeholder_entries": 1141,
+  "external_pubs_total": 12548,
+  "external_pubs_protocol_titled": 1777
+ },
+ "by_year": [
+  {
+   "year": 2005,
+   "due": 27,
+   "registry": 2,
+   "paper_only": 17,
+   "none": 8,
+   "pct_registry": 7.4,
+   "pct_paper_only": 63.0,
+   "pct_none": 29.6
+  },
+  {
+   "year": 2006,
+   "due": 41,
+   "registry": 5,
+   "paper_only": 23,
+   "none": 13,
+   "pct_registry": 12.2,
+   "pct_paper_only": 56.1,
+   "pct_none": 31.7
+  },
+  {
+   "year": 2007,
+   "due": 75,
+   "registry": 6,
+   "paper_only": 47,
+   "none": 22,
+   "pct_registry": 8.0,
+   "pct_paper_only": 62.7,
+   "pct_none": 29.3
+  },
+  {
+   "year": 2008,
+   "due": 109,
+   "registry": 12,
+   "paper_only": 74,
+   "none": 23,
+   "pct_registry": 11.0,
+   "pct_paper_only": 67.9,
+   "pct_none": 21.1
+  },
+  {
+   "year": 2009,
+   "due": 173,
+   "registry": 18,
+   "paper_only": 112,
+   "none": 43,
+   "pct_registry": 10.4,
+   "pct_paper_only": 64.7,
+   "pct_none": 24.9
+  },
+  {
+   "year": 2010,
+   "due": 226,
+   "registry": 18,
+   "paper_only": 159,
+   "none": 49,
+   "pct_registry": 8.0,
+   "pct_paper_only": 70.4,
+   "pct_none": 21.7
+  },
+  {
+   "year": 2011,
+   "due": 282,
+   "registry": 26,
+   "paper_only": 167,
+   "none": 89,
+   "pct_registry": 9.2,
+   "pct_paper_only": 59.2,
+   "pct_none": 31.6
+  },
+  {
+   "year": 2012,
+   "due": 465,
+   "registry": 39,
+   "paper_only": 273,
+   "none": 153,
+   "pct_registry": 8.4,
+   "pct_paper_only": 58.7,
+   "pct_none": 32.9
+  },
+  {
+   "year": 2013,
+   "due": 553,
+   "registry": 59,
+   "paper_only": 285,
+   "none": 209,
+   "pct_registry": 10.7,
+   "pct_paper_only": 51.5,
+   "pct_none": 37.8
+  },
+  {
+   "year": 2014,
+   "due": 626,
+   "registry": 73,
+   "paper_only": 344,
+   "none": 209,
+   "pct_registry": 11.7,
+   "pct_paper_only": 55.0,
+   "pct_none": 33.4
+  },
+  {
+   "year": 2015,
+   "due": 647,
+   "registry": 99,
+   "paper_only": 304,
+   "none": 244,
+   "pct_registry": 15.3,
+   "pct_paper_only": 47.0,
+   "pct_none": 37.7
+  },
+  {
+   "year": 2016,
+   "due": 877,
+   "registry": 130,
+   "paper_only": 393,
+   "none": 354,
+   "pct_registry": 14.8,
+   "pct_paper_only": 44.8,
+   "pct_none": 40.4
+  },
+  {
+   "year": 2017,
+   "due": 912,
+   "registry": 181,
+   "paper_only": 343,
+   "none": 388,
+   "pct_registry": 19.8,
+   "pct_paper_only": 37.6,
+   "pct_none": 42.5
+  },
+  {
+   "year": 2018,
+   "due": 950,
+   "registry": 295,
+   "paper_only": 263,
+   "none": 392,
+   "pct_registry": 31.1,
+   "pct_paper_only": 27.7,
+   "pct_none": 41.3
+  },
+  {
+   "year": 2019,
+   "due": 952,
+   "registry": 322,
+   "paper_only": 282,
+   "none": 348,
+   "pct_registry": 33.8,
+   "pct_paper_only": 29.6,
+   "pct_none": 36.6
+  },
+  {
+   "year": 2020,
+   "due": 746,
+   "registry": 259,
+   "paper_only": 228,
+   "none": 259,
+   "pct_registry": 34.7,
+   "pct_paper_only": 30.6,
+   "pct_none": 34.7
+  },
+  {
+   "year": 2021,
+   "due": 657,
+   "registry": 237,
+   "paper_only": 185,
+   "none": 235,
+   "pct_registry": 36.1,
+   "pct_paper_only": 28.2,
+   "pct_none": 35.8
+  },
+  {
+   "year": 2022,
+   "due": 735,
+   "registry": 216,
+   "paper_only": 192,
+   "none": 327,
+   "pct_registry": 29.4,
+   "pct_paper_only": 26.1,
+   "pct_none": 44.5
+  },
+  {
+   "year": 2023,
+   "due": 753,
+   "registry": 193,
+   "paper_only": 198,
+   "none": 362,
+   "pct_registry": 25.6,
+   "pct_paper_only": 26.3,
+   "pct_none": 48.1
+  },
+  {
+   "year": 2024,
+   "due": 759,
+   "registry": 175,
+   "paper_only": 166,
+   "none": 418,
+   "pct_registry": 23.1,
+   "pct_paper_only": 21.9,
+   "pct_none": 55.1
+  },
+  {
+   "year": 2025,
+   "due": 537,
+   "registry": 92,
+   "paper_only": 102,
+   "none": 343,
+   "pct_registry": 17.1,
+   "pct_paper_only": 19.0,
+   "pct_none": 63.9
+  }
+ ],
+ "by_sponsor_type": [
+  {
+   "group": "University",
+   "due": 3967,
+   "registry": 903,
+   "paper_only": 1575,
+   "none": 1489,
+   "pct_registry": 22.8,
+   "pct_paper_only": 39.7,
+   "pct_none": 37.5
+  },
+  {
+   "group": "Individual",
+   "due": 2548,
+   "registry": 583,
+   "paper_only": 998,
+   "none": 967,
+   "pct_registry": 22.9,
+   "pct_paper_only": 39.2,
+   "pct_none": 38.0
+  },
+  {
+   "group": "Hospital",
+   "due": 1668,
+   "registry": 413,
+   "paper_only": 644,
+   "none": 611,
+   "pct_registry": 24.8,
+   "pct_paper_only": 38.6,
+   "pct_none": 36.6
+  },
+  {
+   "group": "Commercial sector/Industry",
+   "due": 1394,
+   "registry": 193,
+   "paper_only": 318,
+   "none": 883,
+   "pct_registry": 13.8,
+   "pct_paper_only": 22.8,
+   "pct_none": 63.3
+  },
+  {
+   "group": "Government body",
+   "due": 510,
+   "registry": 94,
+   "paper_only": 206,
+   "none": 210,
+   "pct_registry": 18.4,
+   "pct_paper_only": 40.4,
+   "pct_none": 41.2
+  },
+  {
+   "group": "Other",
+   "due": 371,
+   "registry": 101,
+   "paper_only": 150,
+   "none": 120,
+   "pct_registry": 27.2,
+   "pct_paper_only": 40.4,
+   "pct_none": 32.3
+  },
+  {
+   "group": "Charities/Societies/Foundations",
+   "due": 346,
+   "registry": 73,
+   "paper_only": 159,
+   "none": 114,
+   "pct_registry": 21.1,
+   "pct_paper_only": 46.0,
+   "pct_none": 32.9
+  },
+  {
+   "group": "Other Collaborative groups",
+   "due": 338,
+   "registry": 99,
+   "paper_only": 131,
+   "none": 108,
+   "pct_registry": 29.3,
+   "pct_paper_only": 38.8,
+   "pct_none": 32.0
+  }
+ ],
+ "by_phase": [
+  {
+   "group": "Not Applicable",
+   "due": 7674,
+   "registry": 1868,
+   "paper_only": 2765,
+   "none": 3041,
+   "pct_registry": 24.3,
+   "pct_paper_only": 36.0,
+   "pct_none": 39.6
+  },
+  {
+   "group": "Phase 1",
+   "due": 902,
+   "registry": 104,
+   "paper_only": 207,
+   "none": 591,
+   "pct_registry": 11.5,
+   "pct_paper_only": 22.9,
+   "pct_none": 65.5
+  },
+  {
+   "group": "Not stated",
+   "due": 635,
+   "registry": 46,
+   "paper_only": 320,
+   "none": 269,
+   "pct_registry": 7.2,
+   "pct_paper_only": 50.4,
+   "pct_none": 42.4
+  },
+  {
+   "group": "Phase 4",
+   "due": 625,
+   "registry": 129,
+   "paper_only": 277,
+   "none": 219,
+   "pct_registry": 20.6,
+   "pct_paper_only": 44.3,
+   "pct_none": 35.0
+  },
+  {
+   "group": "Phase 2",
+   "due": 551,
+   "registry": 134,
+   "paper_only": 255,
+   "none": 162,
+   "pct_registry": 24.3,
+   "pct_paper_only": 46.3,
+   "pct_none": 29.4
+  },
+  {
+   "group": "Phase 3",
+   "due": 399,
+   "registry": 89,
+   "paper_only": 203,
+   "none": 107,
+   "pct_registry": 22.3,
+   "pct_paper_only": 50.9,
+   "pct_none": 26.8
+  },
+  {
+   "group": "Phase 1 / Phase 2",
+   "due": 130,
+   "registry": 33,
+   "paper_only": 56,
+   "none": 41,
+   "pct_registry": 25.4,
+   "pct_paper_only": 43.1,
+   "pct_none": 31.5
+  },
+  {
+   "group": "Phase 3 / Phase 4",
+   "due": 103,
+   "registry": 22,
+   "paper_only": 45,
+   "none": 36,
+   "pct_registry": 21.4,
+   "pct_paper_only": 43.7,
+   "pct_none": 35.0
+  },
+  {
+   "group": "Phase 2 / Phase 3",
+   "due": 95,
+   "registry": 32,
+   "paper_only": 39,
+   "none": 24,
+   "pct_registry": 33.7,
+   "pct_paper_only": 41.1,
+   "pct_none": 25.3
+  },
+  {
+   "group": "Phase 0",
+   "due": 28,
+   "registry": 2,
+   "paper_only": 14,
+   "none": 12,
+   "pct_registry": 7.1,
+   "pct_paper_only": 50.0,
+   "pct_none": 42.9
+  }
+ ],
+ "by_study_type": [
+  {
+   "group": "Interventional",
+   "due": 9758,
+   "registry": 2136,
+   "paper_only": 3773,
+   "none": 3849,
+   "pct_registry": 21.9,
+   "pct_paper_only": 38.7,
+   "pct_none": 39.4
+  },
+  {
+   "group": "Observational",
+   "due": 1384,
+   "registry": 323,
+   "paper_only": 408,
+   "none": 653,
+   "pct_registry": 23.3,
+   "pct_paper_only": 29.5,
+   "pct_none": 47.2
+  }
+ ],
+ "funders": {
+  "hrc_nz": {
+   "label": "Health Research Council of New Zealand (signed 27 Jul 2020)",
+   "all": {
+    "due": 256,
+    "registry": 73,
+    "paper_only": 124,
+    "none": 59,
+    "pct_registry": 28.5,
+    "pct_paper_only": 48.4,
+    "pct_none": 23.0
+   },
+   "before": {
+    "due": 161,
+    "registry": 41,
+    "paper_only": 92,
+    "none": 28,
+    "pct_registry": 25.5,
+    "pct_paper_only": 57.1,
+    "pct_none": 17.4
+   },
+   "after": {
+    "due": 95,
+    "registry": 32,
+    "paper_only": 32,
+    "none": 31,
+    "pct_registry": 33.7,
+    "pct_paper_only": 33.7,
+    "pct_none": 32.6
+   }
+  },
+  "nhmrc": {
+   "label": "NHMRC, Australia (not a signatory)",
+   "all": {
+    "due": 1140,
+    "registry": 287,
+    "paper_only": 628,
+    "none": 225,
+    "pct_registry": 25.2,
+    "pct_paper_only": 55.1,
+    "pct_none": 19.7
+   },
+   "before": {
+    "due": 766,
+    "registry": 185,
+    "paper_only": 460,
+    "none": 121,
+    "pct_registry": 24.2,
+    "pct_paper_only": 60.1,
+    "pct_none": 15.8
+   },
+   "after": {
+    "due": 374,
+    "registry": 102,
+    "paper_only": 168,
+    "none": 104,
+    "pct_registry": 27.3,
+    "pct_paper_only": 44.9,
+    "pct_none": 27.8
+   }
+  }
+ },
+ "min_sponsor_trials": 10,
+ "sponsors_ranked": 123,
+ "built": "2026-12-12T12:26:43"
+}

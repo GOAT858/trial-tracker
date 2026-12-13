@@ -63,9 +63,10 @@ const RO = (() => {
     const hdr = document.createElement("header");
     hdr.className = "site";
     hdr.innerHTML = `<a class="skip" href="#main">Skip to content</a><div class="wrap">
-      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Results Owed</a>
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Results Owed<small>Clinical trial results tracker</small></a>
       <nav class="main" aria-label="Main">${PAGES.map(([h, l]) =>
         `<a href="${h}${location.search}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+      ${here === "trials.html" ? "" : `<a class="navcta" href="trials.html">Look up your trial</a>`}
     </div>`;
     document.body.prepend(hdr);
     // keep ?r= when navigating
@@ -79,14 +80,16 @@ const RO = (() => {
     const ftr = document.createElement("footer");
     ftr.className = "site";
     const regs = summary ? Object.values(summary.registries) : [];
-    ftr.innerHTML = `<div class="wrap cols">
-      <div><b>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
+    ftr.innerHTML = `<div class="wrap"><div class="cols">
+      <div><b class="fbrand"><i></i>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
         WHO's 2017 joint statement. Not affiliated with any registry, the WHO or any funder.</div>
       <div><b>Data</b><br>${regs.map(m => `${esc(m.long_name)}: snapshot ${esc(m.snapshot_date)}`).join("<br>")}
         <br>Literature: PubMed, Europe PMC and PubMed Central.<br><a href="method.html#downloads">Download the data</a></div>
       <div><b>Fix a record</b><br>Sponsors fix their entry at the source by posting results to the registry; the
         next rebuild picks it up. <a href="act.html#sponsors">How</a>.</div>
-    </div>`;
+    </div>
+    <div class="legal">Rebuilt weekly from public registry and literature data. Figures are floors, not accusations:
+      <a href="method.html#validation">how often "nothing found" is wrong</a> · <a href="method.html#limits">limitations</a></div></div>`;
     document.body.append(ftr);
     if (!$("tip")) { const t = document.createElement("div"); t.className = "tip"; t.id = "tip"; document.body.append(t); }
   }
@@ -283,6 +286,15 @@ const RO = (() => {
     dlg.addEventListener("close", () => { const v = new URL(location.href); v.searchParams.delete("trial"); history.replaceState(null, "", v); }, { once: true });
   }
 
+  // Fade sections' cards in as they scroll into view (skipped for reduced motion).
+  function reveal() {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...document.querySelectorAll("main > section:not(:first-child) .card, main > section:not(:first-child) h2, main > section:not(:first-child) .tablewrap")]
+      .filter(el => el.getBoundingClientRect().top > innerHeight);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  }
+
   async function boot(fn) {
     let summary = null;
     try { summary = await load("summary"); } catch (e) { console.error(e); }
@@ -292,7 +304,7 @@ const RO = (() => {
         `<div class="wrap callout warn">Couldn't load the data files. If you opened this page from disk, serve the folder instead: <code>python3 -m http.server -d docs</code>.</div>`);
       return;
     }
-    try { await fn(summary); } catch (e) {
+    try { await fn(summary); reveal(); } catch (e) {
       console.error(e);
       document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="wrap callout warn">Something went wrong drawing this page: ${esc(e.message)}</div>`);
     }

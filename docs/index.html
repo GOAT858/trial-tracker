@@ -13,23 +13,49 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,650;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="main">
 
-<section>
+<section class="hero">
   <div class="wrap">
-    <p class="kicker">After the headlines</p>
-    <h1>In 2017, the world's biggest health research funders promised every trial's results within a year, and public monitoring to prove it. Here is that monitoring.</h1>
+    <p class="eyebrow"><span class="live"><i></i>Live tracker</span> After the headlines · ANZCTR + ISRCTN</p>
+    <h1>In 2017, the world's biggest health research funders promised every trial's results within a year, and public monitoring to prove it.<span class="h1-tail"> Here is that monitoring.</span></h1>
+    <div class="hero-stat">
+      <div class="bignum num" id="bigNone" data-k="headline.none">–</div>
+      <p class="bigcap">completed clinical trials with <em>no results found anywhere</em>, more than a year after they ended.
+        Out of <b data-k="headline.due">–</b> past the deadline, with <b data-k="participants.none">–</b> volunteers enrolled in them.</p>
+    </div>
+    <figure class="dotfield" aria-label="Every completed trial past the deadline, one dot per ten trials, coloured by what we found">
+      <canvas id="dots" role="img"></canvas>
+      <figcaption>
+        <span><i class="sw bg-registry"></i>Results in a registry <b id="dRegistry">–</b></span>
+        <span><i class="sw bg-paper"></i>Paper only <b id="dPaper">–</b></span>
+        <span><i class="sw bg-none"></i>Nothing found <b id="dNone">–</b></span>
+        <span class="muted">Each dot is 10 trials</span>
+      </figcaption>
+    </figure>
+    <div class="hero-actions">
+      <form class="herosearch" action="trials.html" role="search">
+        <label class="visually-hidden" for="heroQ">Search trials</label>
+        <input id="heroQ" name="q" type="search" placeholder="Took part in a trial? Search its ID (ACTRN…, ISRCTN…), title or sponsor" autocomplete="off">
+        <button type="submit">Look it up</button>
+      </form>
+      <div id="regbar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="after-hero">
+  <div class="wrap">
     <p class="lede">
       Trials that finish and never report their results distort the evidence doctors rely on, and break a promise to
       the people who volunteered for them. The US and EU have public trackers for this. Two other major registries,
       the <b>Australian New Zealand Clinical Trials Registry</b> and the international <b>ISRCTN</b> registry, had no
       live, trial-by-trial tracker we could find. This is one.
     </p>
-    <div id="regbar"></div>
     <div class="tiles">
       <div class="card tile">
         <div class="label">Completed trials more than a year past their end</div>
@@ -67,7 +93,7 @@
 
 <section id="promise">
   <div class="wrap">
-    <p class="kicker">The promise</p>
+    <p class="kicker"><span class="secnum">01</span>The promise</p>
     <h2>On 18 May 2017, the WHO said about half of all clinical trials go unreported. Funders signed this:</h2>
     <blockquote class="pledge" id="pledgeQuote">…</blockquote>
     <p>
@@ -84,7 +110,7 @@
 
 <section id="people">
   <div class="wrap">
-    <p class="kicker">The people</p>
+    <p class="kicker"><span class="secnum">02</span>The people</p>
     <h2>Each unreported trial asked people to accept risk for knowledge that never reached anyone</h2>
     <div class="grid2">
       <div class="card">
@@ -108,7 +134,7 @@
 
 <section id="trend">
   <div class="wrap">
-    <p class="kicker">Over time</p>
+    <p class="kicker"><span class="secnum">03</span>Over time</p>
     <h2>Has anything changed since the headlines?</h2>
     <p class="sub">Completed trials by year of completion, share in each tier. Years with fewer than 20 trials are left out. The most
       recent years have had the least time for a journal paper, so their "nothing found" share will fall a little; the registry deadline
@@ -133,7 +159,7 @@
 
 <section id="conditions">
   <div class="wrap">
-    <p class="kicker">By disease area</p>
+    <p class="kicker"><span class="secnum">04</span>By disease area</p>
     <h2>Where the missing results are</h2>
     <p class="sub">Share of completed trials with nothing found, by the registry's condition category (a trial can sit in more than one).
       The vertical line marks the overall rate. Categories with fewer than 20 trials are left out; the 15 worst are shown.</p>
@@ -202,6 +228,48 @@ RO.boot(async summary => {
   $("pledgeQuote").innerHTML = esc(pledge).replace(esc(last), `<mark>${esc(last)}</mark>`) +
     `<footer>Joint statement on public disclosure of results from clinical trials, 18 May 2017. <a href="${esc(summary.funders.source)}">WHO</a></footer>`;
 
+  // ---- hero dot field: one dot per 10 trials, filled column by column so each tier forms a block
+  const cv = $("dots"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dotsH = null, anim = 0;
+  function drawDots(h, still = false) {
+    dotsH = h; lastW = cv.clientWidth;
+    $("dRegistry").textContent = fmt(h.registry); $("dPaper").textContent = fmt(h.paper_only); $("dNone").textContent = fmt(h.none);
+    cancelAnimationFrame(anim);
+    const css = getComputedStyle(document.documentElement);
+    const col = { registry: css.getPropertyValue("--t-registry").trim(), paper_only: css.getPropertyValue("--t-paper").trim(), none: css.getPropertyValue("--t-none").trim() };
+    const w = cv.clientWidth, dpr = window.devicePixelRatio || 1;
+    const n = Math.round(h.due / 10);
+    let rows = w < 560 ? 14 : 22, cols = Math.ceil(n / rows);
+    if (w / cols < 3.4) { cols = Math.floor(w / 3.4); rows = Math.ceil(n / cols); }  // narrow screens: more rows, never crop
+    const pitch = Math.min(9, w / cols), r = Math.max(1, pitch * 0.36);
+    const H = Math.ceil(rows * pitch);
+    cv.width = w * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cuts = [["registry", Math.round(h.registry / 10)], ["paper_only", Math.round(h.paper_only / 10)]];
+    const tierOf = i => i < cuts[0][1] ? "registry" : i < cuts[0][1] + cuts[1][1] ? "paper_only" : "none";
+    const x0 = (w - cols * pitch) / 2;
+    const paint = upto => {
+      ctx.clearRect(0, 0, w, H);
+      for (let i = 0; i < Math.min(n, upto); i++) {
+        const c = Math.floor(i / rows), rr = i % rows;
+        ctx.fillStyle = col[tierOf(i)];
+        ctx.beginPath(); ctx.arc(x0 + c * pitch + pitch / 2, rr * pitch + pitch / 2, r, 0, 6.283); ctx.fill();
+      }
+    };
+    if (reduce || still) { paint(n); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); paint(Math.ceil(n * e)); if (k < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+    countUp($("bigNone"), h.none, dur);
+  }
+  function countUp(el, to, dur) {
+    if (reduce) return;
+    const t0 = performance.now(), tok = el._tok = {};
+    const step = t => { if (el._tok !== tok) return; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  let rz, lastW = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (dotsH && cv.clientWidth !== lastW) drawDots(dotsH, true); }, 150); });
+
   function draw() {
     const r = RO.registry(), b = RO.block(summary, r);
     RO.fill(document, b);
@@ -209,6 +277,7 @@ RO.boot(async summary => {
     $("noRegPct").textContent = pct(Math.round((100 - h.pct_registry) * 10) / 10);
     $("noRegN").textContent = fmt(h.due - h.registry);
     $("heroSeg").replaceChildren(RO.segBar(h, { title: "Completed trials past the deadline" }));
+    drawDots(h);
     $("stoppedSeg").replaceChildren(RO.segBar(b.stopped_early, { title: "Trials stopped early" }));
 
     // pledge cards: biggest signatories present in this registry selection

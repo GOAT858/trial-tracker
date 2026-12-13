@@ -120,7 +120,7 @@ gets a fresh validation run:
    affiliation.
 3. For every candidate article, a reviewer reads the title and, where it
    could be the same trial, the abstract and the author affiliations, then
-   records `match` / `no` with a reason in `data/validation/*_review.csv`.
+   records `yes` (same trial) or `no` with a reason in `data/validation/*_review.csv`.
 4. Report the share of sampled trials with a matching article, with a Wilson
    95% interval. That share is the estimated rate at which `none` misses a
    publication.

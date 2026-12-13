@@ -4,7 +4,7 @@
 major registries that had none: the Australian New Zealand Clinical Trials Registry (ANZCTR) and the
 international ISRCTN registry.**
 
-**Live site:** https://goat858.github.io/trial-tracker/
+**Live site:** https://results-owed.pages.dev (mirror: https://goat858.github.io/trial-tracker/)
 
 ## After the headlines
 

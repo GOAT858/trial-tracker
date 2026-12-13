@@ -60,7 +60,9 @@ const RO = (() => {
   ];
   const REPO = "https://github.com/GOAT858/trial-tracker";
   function chrome(summary) {
-    const here = location.pathname.split("/").pop() || "index.html";
+    // Hosts with clean URLs (e.g. Cloudflare Pages) serve "/trials" for "trials.html".
+    const last = location.pathname.split("/").pop();
+    const here = !last ? "index.html" : /\.html$/.test(last) ? last : last + ".html";
     const snap = summary ? Object.values(summary.registries).map(m => m.snapshot_date).sort().pop() : "";
     const hdr = document.createElement("header");
     hdr.className = "site";

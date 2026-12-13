@@ -55,7 +55,7 @@ const RO = (() => {
 
   // ---------------------------------------------------------- chrome
   const PAGES = [
-    ["trials.html", "Search trials"], ["check.html", "Check a list"], ["data.html", "Data & downloads"], ["findings.html", "Findings"],
+    ["trials.html", "Search trials"], ["check.html", "Check a list"], ["preprints.html", "Preprints"], ["data.html", "Data & downloads"], ["findings.html", "Findings"],
     ["sponsors.html", "Sponsors"], ["funders.html", "Funders"], ["method.html", "Method"],
   ];
   const REPO = "https://github.com/GOAT858/trial-tracker";
@@ -270,6 +270,8 @@ const RO = (() => {
     const WHERE = { pubmed_si: "ID in PubMed's registry field", epmc_abstract: "ID in the title or abstract",
       epmc_search: "ID found by Europe PMC", pmc_fulltext: "ID in the full text (may be only a citation)" };
     const papers = (await load("papers").catch(() => ({})))[id] || [];
+    const subs = ((await load("submissions").catch(() => ({}))).items || []).filter(x => (x.trial_id || "").toUpperCase() === id.toUpperCase() ||
+      (row[idx.nct] || "").split("; ").includes((x.trial_id || "").toUpperCase()));
     const v = verdict(row, idx);
     const rec = recordObject(row, idx);
     const cite = `Results Owed. Trial record ${id}: ${v.head.toLowerCase()}. Data snapshot ${rec.snapshot || ""}. ${location.origin}${location.pathname.replace(/[^/]*$/, "")}trials.html?trial=${id}`;
@@ -293,11 +295,15 @@ const RO = (() => {
       <h3>What was checked</h3>
       <ul class="evlist">${EV.filter(([bit]) => bit !== 16 || row[idx.nct]).map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
       ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}${WHERE[p[5]] ? ` · ${WHERE[p[5]]}` : ""}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
+      ${subs.length ? `<h3>Community submissions</h3><ul class="evlist">${subs.map(x => `<li><span class="mark no">↗</span><span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+        <span class="muted">· ${esc(x.org)} · listed ${esc(x.accepted)}</span><br><span class="small">Preprint or results submitted by the ${esc((x.relationship || "").toLowerCase())}; not peer reviewed and not counted in this trial's outcome.
+        <a href="${esc(x.issue)}" target="_blank" rel="noopener">Review record</a></span></span></li>`).join("")}</ul>` : ""}
       <div class="actions">
         ${tier !== "registry" ? `<a class="btn primary" href="act.html?trial=${encodeURIComponent(id)}#participants">Ask for the results</a>` : ""}
         <button type="button" class="btn" data-act="json">Download record (JSON)</button>
         <button type="button" class="btn" data-act="cite">Copy citation</button>
         <button type="button" class="btn" data-act="link">Copy link</button>
+        ${tier !== "registry" ? `<a class="btn" href="preprints.html?trial=${encodeURIComponent(id)}#submit">Submit a preprint or results</a>` : ""}
         <a class="btn" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${id}`)}&body=${encodeURIComponent(`Trial: ${id}\nCurrently shown as: ${v.head}\nData snapshot: ${rec.snapshot}\n\nWhat we missed (link to the results, the paper's PMID or DOI, or the registry record):\n\n\nYour relationship to the trial (optional):\n`)}">Report a missed result</a>
       </div>
       <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove

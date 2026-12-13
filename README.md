@@ -64,6 +64,7 @@ completed trials whose primary completion was more than 12 months before the sna
 | **Home** | A registry front page: one search box, the four headline counts (each a link to that set of trials), and entry points to every tool |
 | **Search trials** | All 37,174 due trial records with registry-style filters: outcome, registry, status, completion year, sponsor type, phase, study type, condition area and sponsor, each with live counts. Sort, page, and download the whole filtered set as CSV, JSON or a summary table (counts by registry, year and outcome). Click a trial for its record: verdict, details, what was checked, linked articles, and buttons to download the record, copy a citation, ask for the results, or report a result we missed (opens a pre-filled GitHub issue) |
 | **Check a list** | For systematic reviews and guidelines: paste a reference list, search export or trial IDs (ACTRN, ISRCTN, or NCT for dual-registered trials) and get each trial's status, a sentence for the paper, and a CSV. Runs entirely in the browser |
+| **Preprints** | A moderated, public list of preprints and results for trials, including trials that were never registered. Anyone can submit through a form that checks the entry (required fields, ID format and register lookup, links, DOI, dates, no emails or phone numbers) and opens it as a GitHub issue. A person reviews every submission; nothing is listed automatically. Listings are marked "not peer reviewed" and never change a trial's outcome in the register |
 | **Data & downloads** | Every data file with row counts, sizes and SHA-256 checksums; ready-made subsets (e.g. completed trials with nothing found); the data dictionary; R and Python code that loads the data; a methods paragraph for papers; citation text and BibTeX |
 | **Findings** | The full analysis: key findings, the pledge and its signatories, change since 2017, the people affected, disease areas, sponsor types, phases, the two registries compared, the literature search |
 | **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card, a link to all its trials in the search, and a button that drafts a factual letter to the sponsor listing its trials with nothing found (the site never sends anything) |
@@ -74,6 +75,17 @@ completed trials whose primary completion was more than 12 months before the sna
 Every view is linkable: search filters live in the address (`trials.html?tier=none&status=Completed&from=2018&r=ANZCTR`),
 as do single records (`?trial=ACTRN…`) and sponsor cards (`sponsors.html?sponsor=…`). All data is downloadable as CSV and JSON
 from `docs/data/`, described in `docs/data/manifest.json` and `docs/data/data_dictionary.csv`.
+
+## Moderating submissions
+
+Submissions arrive as GitHub issues (from the form on `preprints.html`, or the issue form in
+`.github/ISSUE_TEMPLATE/submission.yml`). After reviewing one against the checklist on that page:
+
+```bash
+python3 scripts/accept_submission.py 12 --close           # list issue #12, comment, close
+python3 scripts/accept_submission.py 12 --decline "reason" # close without listing
+git add docs/data/submissions.json && git commit -m "List submission #12" && git push
+```
 
 ## The rule
 

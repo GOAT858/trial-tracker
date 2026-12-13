@@ -1,0 +1,73 @@
+name: Submit a preprint or an unregistered trial
+description: Results for a registered trial (e.g. a preprint), or a trial that was never registered. Reviewed by a person before it is listed.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Easier with the form on the site: https://goat858.github.io/trial-tracker/preprints.html#submit
+        Everything here is public. Do not include participant-level data or anyone's personal details.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Submission type
+      options:
+        - Results for a registered trial
+        - Unregistered trial
+    validations: { required: true }
+  - type: input
+    id: trial_id
+    attributes:
+      label: Trial registration number
+      description: ACTRN…, ISRCTN…, NCT… or another registry's ID. Leave blank only for an unregistered trial.
+  - type: input
+    id: title
+    attributes: { label: Title }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: Link to the preprint or results
+      description: medRxiv, OSF, Zenodo, an institutional repository or a journal. Must be publicly readable.
+    validations: { required: true }
+  - type: input
+    id: doi
+    attributes: { label: DOI }
+  - type: input
+    id: org
+    attributes: { label: Lead organisation }
+    validations: { required: true }
+  - type: input
+    id: country
+    attributes: { label: Country }
+  - type: input
+    id: condition
+    attributes: { label: Condition }
+  - type: input
+    id: participants
+    attributes: { label: Number of participants }
+  - type: input
+    id: completion
+    attributes: { label: Completion date, description: YYYY-MM or YYYY-MM-DD }
+  - type: textarea
+    id: summary
+    attributes: { label: Summary of results, description: Up to 1500 characters. Main outcome and what was found. }
+    validations: { required: true }
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the trial
+      options: [Investigator or trial team, Sponsor or funder staff, Participant, Other]
+    validations: { required: true }
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: The link is publicly readable and reports this trial's results.
+          required: true
+        - label: This submission contains no participant-level data and no identifiable personal information.
+          required: true
+        - label: I understand the listing is public and is not peer review or trial registration.
+          required: true

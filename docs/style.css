@@ -426,3 +426,20 @@ details table { margin-top: 8px; }
   .search-layout { grid-template-columns: 1fr; }
   footer.site { background: none; color: var(--ink); }
 }
+
+/* ---------- preprints & submissions ---------- */
+.subform { max-width: 900px; }
+.formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 12px 0; }
+.fld.wide { grid-column: 1 / -1; }
+.fld label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+.fld input, .fld select, .fld textarea { width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #fff; color: var(--ink); }
+.fld textarea { resize: vertical; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 2px rgba(10,91,181,.18); }
+.req { font-size: 11.5px; font-weight: 600; color: var(--red); margin-left: 4px; }
+.hint { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.subform .fgroup { border-bottom: 0; }
+.decl .fopt { align-items: flex-start; }
+.evlist .bad { color: #fff; background: var(--red); }
+.empty-box { border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 20px; background: var(--soft); max-width: 900px; }
+#checks { max-width: 900px; }
+@media (max-width: 640px) { .formgrid { grid-template-columns: 1fr; } }

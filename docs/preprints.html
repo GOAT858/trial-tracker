@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preprints and unregistered trials — Results Owed</title>
+<meta name="description" content="A moderated, public list of preprints and results for clinical trials, including trials that were never registered.">
+<meta property="og:title" content="Preprints and unregistered trials — Results Owed">
+<meta property="og:description" content="A moderated, public list of preprints and results for clinical trials, including trials that were never registered.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%230b3d6e'/><rect x='4' y='4' width='8' height='8' fill='%23c8372d'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<div class="pagehead"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Preprints and unregistered trials</p>
+  <h1>Preprints and unregistered trials</h1>
+  <p class="sub">Results that never reached a registry or a journal can still be made public. Trial teams, sponsors and participants can
+    submit a preprint or results summary for a registered trial, or list a trial that was never registered. A person checks every
+    submission before it appears here.</p>
+  <p class="toc"><a href="#list">Listed submissions</a><a href="#submit">Submit</a><a href="#review">How review works</a></p>
+</div></div>
+
+<section id="list"><div class="wrap">
+  <h2>Listed submissions</h2>
+  <div class="callout"><b>Not peer reviewed.</b> These are preprints and summaries checked by a moderator for the points under
+    <a href="#review">How review works</a>, not for scientific quality. Listing a preprint does not change a trial's outcome in the
+    register: that still follows the <a href="method.html#rule">published rule</a>. Unregistered trials had no public protocol written
+    before they started, so their outcomes cannot be checked against one.</div>
+  <div class="controls">
+    <input type="search" id="lq" placeholder="Search title, ID, organisation, condition" aria-label="Search submissions">
+    <select id="ltype" aria-label="Type"><option value="">All types</option><option>Results for a registered trial</option><option>Unregistered trial</option></select>
+    <button type="button" class="btn" id="lcsv">Download CSV</button>
+    <button type="button" class="btn" id="ljson">JSON</button>
+  </div>
+  <div id="items"><p class="loading">Loading…</p></div>
+</div></section>
+
+<section id="submit"><div class="wrap">
+  <h2>Submit</h2>
+  <p>Fill in the form and press <b>Check submission</b>. The page checks it, then opens it on GitHub for you to send (a free GitHub account
+    is needed; it is also how the moderator can reach you). Everything you send is public.</p>
+  <form id="sf" class="subform" novalidate>
+    <fieldset class="fgroup"><legend class="flabel">What are you submitting?</legend>
+      <label class="fopt"><input type="radio" name="type" value="Results for a registered trial" checked> <span>Results for a registered trial (e.g. a preprint)</span></label>
+      <label class="fopt"><input type="radio" name="type" value="Unregistered trial"> <span>A trial that was never registered</span></label>
+    </fieldset>
+    <div class="formgrid">
+      <div class="fld" id="w_trial_id"><label for="trial_id">Trial registration number <span class="req" id="idreq">required</span></label>
+        <input id="trial_id" placeholder="ACTRN…, ISRCTN…, NCT… or another registry's ID"><div class="hint" id="idinfo"></div></div>
+      <div class="fld wide"><label for="title">Title <span class="req">required</span></label><input id="title"></div>
+      <div class="fld wide"><label for="link">Link to the preprint or results <span class="req">required</span></label>
+        <input id="link" type="url" placeholder="https://www.medrxiv.org/…, https://osf.io/…, https://zenodo.org/…"></div>
+      <div class="fld"><label for="doi">DOI</label><input id="doi" placeholder="10.1101/…"></div>
+      <div class="fld"><label for="org">Lead organisation <span class="req">required</span></label><input id="org"></div>
+      <div class="fld"><label for="country">Country</label><input id="country"></div>
+      <div class="fld"><label for="condition">Condition</label><input id="condition"></div>
+      <div class="fld"><label for="participants">Number of participants</label><input id="participants" inputmode="numeric"></div>
+      <div class="fld"><label for="completion">Completion date</label><input id="completion" placeholder="YYYY-MM or YYYY-MM-DD"></div>
+      <div class="fld wide"><label for="summary">Summary of results <span class="req">required</span> <span class="muted" id="sumn">0 / 1500</span></label>
+        <textarea id="summary" rows="6" maxlength="1500" placeholder="Main outcome, what was found, and anything stopped or changed."></textarea></div>
+      <div class="fld"><label for="relationship">Your relationship to the trial <span class="req">required</span></label>
+        <select id="relationship"><option value="">Choose…</option><option>Investigator or trial team</option><option>Sponsor or funder staff</option><option>Participant</option><option>Other</option></select></div>
+    </div>
+    <fieldset class="fgroup decl"><legend class="flabel">Declarations</legend>
+      <label class="fopt"><input type="checkbox" id="d1"> <span>The link is publicly readable and reports this trial's results.</span></label>
+      <label class="fopt"><input type="checkbox" id="d2"> <span>It contains no participant-level data and no identifiable personal information.</span></label>
+      <label class="fopt"><input type="checkbox" id="d3"> <span>I understand the listing is public and is not peer review or trial registration.</span></label>
+    </fieldset>
+    <p><button type="submit" class="btn primary">Check submission</button></p>
+  </form>
+  <div id="checks" hidden>
+    <h3>Checks</h3>
+    <ul class="evlist" id="checklist"></ul>
+    <p id="sendrow"></p>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap">
+  <h2>How review works</h2>
+  <p>No automated or AI judgement decides what is listed. The page runs the format checks above; then a person reads each submission and
+    lists it only if all of these hold:</p>
+  <ol class="steps">
+    <li>The link opens, is publicly readable, and is a preprint, results summary or publication, not a press release or advert.</li>
+    <li>It reports results of the trial named: same intervention, population and, for registered trials, the same registration number or
+      matching design.</li>
+    <li>It contains no participant-level data or identifiable personal information.</li>
+    <li>For a registered trial, the registration number exists. For an unregistered trial, the organisation and design are stated plainly.</li>
+    <li>The summary is factual and matches the linked document.</li>
+  </ol>
+  <p>Accepted submissions are added to <code>data/submissions.json</code> in the public repository, with a link to the GitHub issue where
+    the submission and the decision are recorded. Declined submissions are closed with the reason. Unregistered trials are encouraged to
+    register retrospectively on <a href="https://www.anzctr.org.au/">ANZCTR</a> or <a href="https://www.isrctn.com/">ISRCTN</a>.</p>
+</div></section>
+</main>
+<script src="core.js"></script>
+<script>
+RO.boot(async () => {
+  const { $, fmt, esc } = RO;
+  const S = await RO.load("submissions").catch(() => ({ items: [] }));
+  const items = S.items || [];
+  const LABEL = { registry: "Results posted", paper_only: "Paper only", none: "Nothing found" };
+  const CLS = { registry: "v-ok", paper_only: "v-part", none: "v-bad" };
+
+  // ---------------------------------------------------------- listing
+  function list() {
+    const q = $("lq").value.trim().toLowerCase(), t = $("ltype").value;
+    const rows = items.filter(x => (!t || x.type === t) && (!q || [x.title, x.trial_id, x.org, x.condition, x.country].join(" ").toLowerCase().includes(q)));
+    if (!items.length) { $("items").innerHTML = `<div class="empty-box"><b>No submissions listed yet.</b> Have results for a trial in the register that shows
+      <span class="tag v-bad">Nothing found</span>? <a href="#submit">Submit them</a>.</div>`; return; }
+    if (!rows.length) { $("items").innerHTML = `<p class="muted">No submissions match.</p>`; return; }
+    $("items").innerHTML = `<div class="tablewrap"><table><thead><tr><th>Trial</th><th>Title and organisation</th><th>Type</th><th class="num">Listed</th><th></th></tr></thead><tbody>` +
+      rows.map(x => `<tr><td class="tid">${x.trial_id ? `<a href="trials.html?trial=${encodeURIComponent(x.trial_id)}">${esc(x.trial_id)}</a>` : `<span class="muted">Unregistered</span>`}</td>
+        <td class="trialtitle"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="small">${esc(x.org)}${x.country ? ` · ${esc(x.country)}` : ""}${x.condition ? ` · ${esc(x.condition)}` : ""}${x.participants ? ` · ${fmt(x.participants)} participants` : ""}</div>
+          <details><summary>Summary</summary><p class="small">${esc(x.summary)}</p></details></td>
+        <td><span class="tag ${x.type === "Unregistered trial" ? "v-part" : "v-ok"}">${x.type === "Unregistered trial" ? "Unregistered" : "Preprint / results"}</span><div class="small">Not peer reviewed</div></td>
+        <td class="num">${esc(x.accepted || "")}</td><td><a href="${esc(x.issue)}" target="_blank" rel="noopener">Review record</a></td></tr>`).join("") + "</tbody></table></div>";
+  }
+  $("lq").addEventListener("input", list); $("ltype").onchange = list; list();
+  const COLS = ["type", "trial_id", "title", "link", "doi", "org", "country", "condition", "participants", "completion", "summary", "relationship", "submitted", "accepted", "issue"];
+  $("lcsv").onclick = () => { const q = v => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    RO.download("results-owed_submissions.csv", [COLS.join(","), ...items.map(x => COLS.map(c => q(x[c])).join(","))].join("\r\n") + "\r\n"); };
+  $("ljson").onclick = () => RO.download("results-owed_submissions.json", JSON.stringify(S, null, 1), "application/json");
+
+  // ---------------------------------------------------------- form
+  const T = await RO.trials(), I = T.idx;
+  const byId = new Map(T.rows.map(r => [r[I.trial_id].toUpperCase(), r]));
+  const byNct = new Map(); T.rows.forEach(r => (r[I.nct] || "").split("; ").filter(Boolean).forEach(n => byNct.set(n, r)));
+  const type = () => document.querySelector('input[name="type"]:checked').value;
+  const val = id => $(id).value.trim();
+  const normId = s => s.toUpperCase().replace(/\s+/g, "");
+  const lookup = id => byId.get(id) || byNct.get(id);
+
+  function idInfo() {
+    const id = normId(val("trial_id"));
+    $("idreq").hidden = type() === "Unregistered trial";
+    if (!id) { $("idinfo").innerHTML = ""; return; }
+    const r = lookup(id);
+    $("idinfo").innerHTML = r ? `In the register: <b>${esc(r[I.title]).slice(0, 120)}</b> · ${esc(r[I.sponsor])} · <span class="tag ${CLS[r[I.tier]]}">${LABEL[r[I.tier]]}</span>`
+      : /^(ACTRN\d{14}|ISRCTN\d{8}|NCT\d{8})$/.test(id) ? "Valid format, but not a completed trial past its deadline in this register. You can still submit it."
+      : /^(ACTRN|ISRCTN|NCT)/.test(id) ? `<span class="c-bad">This doesn't look like a complete ${id.match(/^[A-Z]+/)[0]} number.</span>` : "Another registry's ID: the moderator will check it.";
+  }
+  $("trial_id").addEventListener("input", idInfo);
+  document.querySelectorAll('input[name="type"]').forEach(r => r.onchange = idInfo);
+  $("summary").addEventListener("input", () => $("sumn").textContent = `${$("summary").value.length} / 1500`);
+  idInfo();
+  // ?trial= prefill (from a trial record)
+  const pre = RO.params().get("trial"); if (pre) { $("trial_id").value = pre; idInfo(); }
+
+  function checks() {
+    const C = [], add = (pass, text, hard = true) => C.push({ pass, text, hard });
+    const id = normId(val("trial_id")), reg = type() === "Results for a registered trial";
+    if (reg) add(!!id, "Registration number given");
+    if (id) {
+      const wellFormed = !/^(ACTRN|ISRCTN|NCT)/.test(id) || /^(ACTRN\d{14}|ISRCTN\d{8}|NCT\d{8})$/.test(id);
+      add(wellFormed, wellFormed ? "Registration number is well formed" : "Registration number is incomplete or mistyped");
+      const r = lookup(id);
+      if (r) add(true, `Matches ${r[I.trial_id]} in the register (${LABEL[r[I.tier]]})`, false);
+      if (items.some(x => x.trial_id && normId(x.trial_id) === id)) add(false, "This trial already has a listed submission; the moderator will treat this as an addition", false);
+    }
+    add(val("title").length >= 10, "Title given (at least 10 characters)");
+    let url = null; try { url = new URL(val("link")); } catch {}
+    add(!!url && /^https?:$/.test(url.protocol), "Link is a web address (https://…)");
+    if (url && /(drive\.google|dropbox|onedrive|wetransfer|1drv)\./i.test(url.hostname)) add(false, "Personal file-sharing links can change or disappear; a preprint server or repository is preferred", false);
+    if (val("doi")) add(/^10\.\d{4,9}\/\S+$/.test(val("doi").replace(/^https?:\/\/(dx\.)?doi\.org\//, "")), "DOI is well formed (10.xxxx/…)");
+    add(val("org").length >= 2, "Lead organisation given");
+    if (val("participants")) add(/^\d{1,7}$/.test(val("participants").replace(/,/g, "")), "Participants is a whole number");
+    if (val("completion")) {
+      const ok = /^\d{4}-\d{2}(-\d{2})?$/.test(val("completion")) && new Date(val("completion")) <= new Date();
+      add(ok, "Completion date is YYYY-MM(-DD) and not in the future");
+    }
+    const s = val("summary");
+    add(s.length >= 50, "Summary of results given (at least 50 characters)");
+    const pii = /[\w.+-]+@[\w-]+\.[\w.]+|(\+?\d[\d\s().-]{8,}\d)|\b(date of birth|DOB|NHI|medicare number|patient name)\b/i.test(s);
+    add(!pii, pii ? "The summary seems to contain an email, phone number or personal identifier: please remove it" : "No email addresses, phone numbers or personal identifiers in the summary");
+    add(!!val("relationship"), "Relationship to the trial given");
+    add($("d1").checked && $("d2").checked && $("d3").checked, "All three declarations ticked");
+    return C;
+  }
+
+  function body() {
+    const f = (h, v) => `### ${h}\n\n${v || "_No response_"}\n`;
+    return [f("Submission type", type()), f("Trial registration number", normId(val("trial_id"))), f("Title", val("title")),
+      f("Link to the preprint or results", val("link")), f("DOI", val("doi")), f("Lead organisation", val("org")), f("Country", val("country")),
+      f("Condition", val("condition")), f("Number of participants", val("participants").replace(/,/g, "")), f("Completion date", val("completion")),
+      f("Summary of results", val("summary")), f("Your relationship to the trial", val("relationship")),
+      f("Declarations", "- [x] The link is publicly readable and reports this trial's results.\n- [x] This submission contains no participant-level data and no identifiable personal information.\n- [x] I understand the listing is public and is not peer review or trial registration.")].join("\n");
+  }
+
+  $("sf").onsubmit = e => {
+    e.preventDefault();
+    const C = checks(), blocking = C.filter(c => c.hard && !c.pass);
+    $("checklist").innerHTML = C.map(c => `<li><span class="mark ${c.pass ? "yes" : c.hard ? "bad" : "no"}">${c.pass ? "✓" : c.hard ? "✕" : "!"}</span><span>${esc(c.text)}</span></li>`).join("");
+    const title = `[Submission] ${normId(val("trial_id")) || "Unregistered"}: ${val("title")}`.slice(0, 200);
+    const url = `${RO.REPO}/issues/new?labels=submission&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body())}`;
+    $("sendrow").innerHTML = blocking.length ? `<span class="c-bad">Fix the ${blocking.length} item${blocking.length > 1 ? "s" : ""} marked ✕, then check again.</span>`
+      : `<a class="btn primary" id="send" href="${esc(url)}" target="_blank" rel="noopener">Open on GitHub to send</a>
+         <button type="button" class="btn" id="copyBody">Copy as text</button>
+         <span class="small">GitHub opens with everything filled in; press <b>Submit new issue</b> there.</span>`;
+    if (!blocking.length) $("copyBody").onclick = async () => { try { await navigator.clipboard.writeText(body()); $("copyBody").textContent = "Copied"; } catch { prompt("Copy", body()); } };
+    $("checks").hidden = false; $("checks").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+});
+</script>
+</body>
+</html>

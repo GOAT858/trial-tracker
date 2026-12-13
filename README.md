@@ -179,7 +179,7 @@ a live monitor and its history is kept in git.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Derived data in `docs/data/` and `data/`: CC BY 4.0, credit "Results Owed
+Code: MIT (see `LICENSE`). Data: see `DATA_LICENSE.md`. Derived data in `docs/data/` and `data/`: CC BY 4.0, credit "Results Owed
 (https://results-owed.pages.dev)". Registry text from ANZCTR and ISRCTN records stays under those registries'
 own terms.
 

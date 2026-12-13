@@ -188,8 +188,9 @@ own terms.
 - **Pre-kickoff work:** on 10 Dec 2026 a feasibility dry run checked that the ANZCTR export and the
   ISRCTN API were reachable, and produced provisional counts. No code or data from it is used here.
   Everything in this repository was written and downloaded after kickoff (12 Dec 2026, 1 PM Eastern).
-- **AI tools:** built with Claude Code (Anthropic's Claude), which did research, code and copy, with
-  human direction and review.
+- **AI tools:** I chose the problem, directed the project and made the decisions; Claude Code
+  (Anthropic's Claude) did much of the research, code and copy under that direction. Who did what is
+  set out in [AI_USAGE.md](AI_USAGE.md).
 - **Data:** ANZCTR and ISRCTN records, used for non-commercial research; literature metadata from NLM
   (PubMed, PMC) and Europe PMC; results status from ClinicalTrials.gov. This project is independent and
   not affiliated with any registry, the WHO, any funder or any sponsor.

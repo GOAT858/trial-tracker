@@ -144,3 +144,98 @@ ISRCTN13253795,41517613,no,Different study (title/abstract read).
 ISRCTN13253795,41276779,no,Different study (title/abstract read).
 ISRCTN13253795,40377793,no,Different study (title/abstract read).
 ISRCTN13253795,39031986,no,Different study (title/abstract read).
+ISRCTN26238431,42381496,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN26238431,24630545,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN70800019,42921052,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN70800019,42741468,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN70800019,41836963,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN70800019,37637634,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN70800019,37422652,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN44976471,40307729,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN44976471,40270841,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN44976471,38484378,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN44976471,36121725,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN86475012,25514252,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15446376,43169382,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15446376,43163353,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15446376,43155955,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15446376,43155668,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15446376,43154118,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN76445970,42130225,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN76445970,41258567,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN76445970,40238719,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN76445970,37310493,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN76445970,30095476,yes,"Same trial: randomized laparoscopic vs open bilateral inguinal hernia repair, HM Sanchinarro University Hospital, Madrid (Ann Surg 2018)."
+ISRCTN30356763,43012352,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN30356763,42240214,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN30356763,40137978,no,"Different study: re-treatment with 177Lu-octreotate, not the capecitabine comparison."
+ISRCTN30356763,39279310,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN30356763,38254841,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN24271997,40642648,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN24271997,33818033,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN24271997,30560073,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN24271997,30538533,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN34755197,23597235,yes,"Same study: Watch Me Grow garden pilot in four child care centres, Duke University; reports results (BMC Public Health 2013)."
+ISRCTN35075523,42322727,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN35075523,34334612,no,Different study: ZeroFive100 project in type 1 diabetes.
+ISRCTN82578069,38873391,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN38009074,42343527,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN38009074,40662074,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN38009074,40153809,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN38009074,37799620,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN38009074,36858409,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16446449,41492122,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16446449,40781597,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16446449,40672749,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16446449,39824147,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16446449,35285074,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN80135736,42411067,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN80135736,41116088,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN80135736,39700232,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN80135736,34638847,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16719506,42978871,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16719506,41716820,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16719506,39318497,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16719506,30900032,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16719506,30167587,no,"Different trial: ACS vs betamethasone and placebo in a different condition, not hip osteoarthritis vs triamcinolone."
+ISRCTN23732000,19239608,yes,"Same trial, and its title carries ISRCTN23732000. Missed because the Europe PMC harvest scanned abstracts only for IDs. Fixed in this build (titles are now scanned); counted here as a miss so the estimate stays conservative."
+ISRCTN23732000,17623394,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN63094649,27409075,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN11928453,42978274,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN11928453,42730706,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN11928453,42719907,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN11928453,41671927,no,"Different study: nursing students, 2026, not the NutsOhra-funded Dutch student trial."
+ISRCTN11928453,41519910,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN16918129,41088575,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN58479805,42557594,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN58479805,42118134,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN58479805,41342112,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN58479805,39613155,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN54741248,42576032,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN54741248,32447430,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN54741248,26716042,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN54741248,22048442,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN13802038,43170629,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN13802038,43167234,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN13802038,43163131,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN13802038,43139180,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN13802038,43138211,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN10111467,17995993,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15674911,38841801,yes,"Same study: psychoeducational intervention on willingness to seek help for depression in African American young adults, UT Austin (2024). Its protocol is 32044756."
+ISRCTN15674911,32044756,no,"Protocol for the same study, not results."
+ISRCTN26202234,42774391,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN26202234,42512589,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN26202234,42505230,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN26202234,42122173,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN26202234,41812037,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN12295348,43176351,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN12295348,43161898,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN12295348,43022838,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN12295348,42877450,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN12295348,42788443,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15319297,42774701,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15319297,42491887,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15319297,40330160,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15319297,38841005,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN15319297,34367856,no,Different study (title read; abstract read where topic overlapped).
+ISRCTN94041896,22540417,no,"Protocol for the same trial (SCOP), not results."

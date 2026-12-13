@@ -8,7 +8,7 @@
 <meta property="og:title" content="Method — Results Owed">
 <meta property="og:description" content="How Results Owed classifies trials, where its data comes from, how often it is wrong, and what it cannot tell you.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +79,7 @@
     <ol class="steps">
       <li><b>PubMed's secondary-ID field.</b> Journals and the National Library of Medicine attach registration numbers to article records.
         Every PubMed record with an ANZCTR or ISRCTN number is harvested.</li>
-      <li><b>Europe PMC abstracts.</b> Every article whose text mentions the registry's ID prefix is harvested and IDs are read from its abstract.</li>
+      <li><b>Europe PMC abstracts.</b> Every article whose text mentions the registry's ID prefix is harvested and IDs are read from its title and abstract.</li>
       <li><b>PubMed Central full text.</b> For every due trial still without evidence, its exact registration number is searched
         in the full text of all PubMed Central articles (NCBI), where registration numbers usually sit in the methods section.
         Trials are searched again after 90 days, because papers keep appearing.</li>

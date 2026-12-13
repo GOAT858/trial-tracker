@@ -131,7 +131,7 @@ class Linker:
                 "pageSize": 1000, "cursorMark": cursor}))
             res = d["resultList"]["result"]
             for r in res:
-                rows.append(self._epmc_row(r, self.ids_in(r.get("abstractText", "")), "epmc_abstract"))
+                rows.append(self._epmc_row(r, self.ids_in(r.get("title", "") + " " + r.get("abstractText", "")), "epmc_abstract"))
             n += len(res)
             print(f"  [{self.reg}] Europe PMC: {n}/{d['hitCount']}", end="\r", flush=True)
             nxt = d.get("nextCursorMark")
@@ -300,7 +300,8 @@ class Linker:
                 for line in p.read_text().splitlines():
                     if line.strip():
                         r = json.loads(line)
-                        for i in r["ids"]:
+                        # IDs in the title count too (older caches only scanned abstracts).
+                        for i in sorted(set(r["ids"]) | set(self.ids_in(r.get("title", "")))):
                             out.append((i, r))
         return out
 

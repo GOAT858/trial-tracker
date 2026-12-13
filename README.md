@@ -4,7 +4,7 @@
 major registries that had none: the Australian New Zealand Clinical Trials Registry (ANZCTR) and the
 international ISRCTN registry.**
 
-**Live site:** _add the GitHub Pages URL here_
+**Live site:** https://goat858.github.io/trial-tracker/
 
 ## After the headlines
 
@@ -31,8 +31,8 @@ completed trials whose primary completion was more than 12 months before the sna
 | Completed trials past the 12-month deadline | 11,142 | 23,904 | **35,046** |
 | Results in a registry | 22.2% | 66.2% | 52.2% |
 | No registry results, but a paper carrying the trial ID | 44.8% | 1.9% | 15.6% |
-| **Nothing found anywhere** | **3,672 (33.0%)** | **7,621 (31.9%)** | **11,293 (32.2%)** |
-| Volunteers in interventional trials with nothing found | 342,739 | 1,273,247 | **1,615,986** |
+| **Nothing found anywhere** | **3,672 (33.0%)** | **7,620 (31.9%)** | **11,292 (32.2%)** |
+| Volunteers in interventional trials with nothing found | 342,739 | 1,273,007 | **1,615,746** |
 | Completed 2018 on (after the pledge): nothing found | 2,121 (34.8%) | 3,315 (34.8%) | **5,436 (34.8%)** |
 | Stopped early: nothing found | 52.5% | 82.5% | 64.1% |
 
@@ -47,12 +47,13 @@ completed trials whose primary completion was more than 12 months before the sna
   - **UK MRC:** 68.2% of 261.
   - **Gates Foundation:** 62.5% of 64.
   - **Health Research Council of New Zealand:** 33.8% of 74, with 23 trials having nothing found anywhere.
-- **Our own search mattered.** 1,284 trials moved out of "nothing found" only because of the PubMed, Europe PMC
+- **Our own search mattered.** 1,285 trials moved out of "nothing found" only because of the PubMed, Europe PMC
   and PubMed Central full-text search; the registries showed nothing for them. Another 29 had results only
   on ClinicalTrials.gov.
-- **How often "nothing found" is wrong.** A random sample of 60 "nothing found" trials per registry was
-  searched by title instead of ID. A paper that reports the trial turned up for 4 of 60 on each registry
-  (6.7%, 95% CI 2.6–15.9%). So roughly 30% of due trials have no public results at all, and every one of
+- **How often "nothing found" is wrong.** A random sample of 100 "nothing found" trials per registry was
+  searched by title instead of ID. A paper that reports the trial turned up for 5 of 100 on ANZCTR (5.0%,
+  95% CI 2.2–11.2%) and 8 of 100 on ISRCTN (8.0%, 95% CI 4.1–15.0%). One ISRCTN miss carried its ID in its
+  title, which exposed a bug (titles weren't scanned for IDs); it is fixed, and the miss is still counted. So roughly 30% of due trials have no public results at all, and every one of
   them still has no results in its registry. The review was done by the AI assistant that built the
   site, not by independent humans. All decisions are in `data/validation/`.
 
@@ -94,7 +95,7 @@ These definitions, the outcomes and the validation protocol are fixed for future
 `scripts/link_literature.py` looks for each trial's registration number in four places:
 
 1. PubMed's secondary-ID field: every record tagged with an ANZCTR or ISRCTN number.
-2. Europe PMC abstracts: every article mentioning the ID prefix, with IDs read from the abstract.
+2. Europe PMC: every article mentioning the ID prefix, with IDs read from its title and abstract.
 3. PubMed Central full text (NCBI): an exact-ID search for every due trial still without evidence.
    Registration numbers usually sit in a paper's methods section, where abstract searches can't see them.
    Trials are searched again after 90 days.

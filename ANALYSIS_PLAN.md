@@ -58,7 +58,7 @@ non-disclosure, not an estimate of it.
 ## 5. Literature matches
 
 An article is matched to a trial when its PubMed secondary-ID field, its
-Europe PMC abstract, or its PubMed Central full text contains the trial's
+Europe PMC title or abstract, or its PubMed Central full text contains the trial's
 registration number (digits matched exactly). An article counts as a
 **result** only if all of these hold:
 

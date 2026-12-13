@@ -55,19 +55,24 @@ const RO = (() => {
 
   // ---------------------------------------------------------- chrome
   const PAGES = [
-    ["index.html", "Search"], ["findings.html", "Findings"], ["sponsors.html", "Sponsors"],
-    ["funders.html", "Funders"], ["method.html", "How it works"],
+    ["trials.html", "Search trials"], ["data.html", "Data & downloads"], ["findings.html", "Findings"],
+    ["sponsors.html", "Sponsors"], ["funders.html", "Funders"], ["method.html", "Method"],
   ];
+  const REPO = "https://github.com/GOAT858/trial-tracker";
   function chrome(summary) {
-    const page = location.pathname.split("/").pop() || "index.html";
-    const here = page === "trials.html" ? "index.html" : page === "act.html" ? "" : page;
+    const here = location.pathname.split("/").pop() || "index.html";
+    const snap = summary ? Object.values(summary.registries).map(m => m.snapshot_date).sort().pop() : "";
     const hdr = document.createElement("header");
     hdr.className = "site";
-    hdr.innerHTML = `<a class="skip" href="#main">Skip to content</a><div class="wrap">
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Results Owed</a>
-      <nav class="main" aria-label="Main">${PAGES.map(([h, l]) =>
-        `<a href="${h}${location.search}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
-    </div>`;
+    hdr.innerHTML = `<a class="skip" href="#main">Skip to content</a>
+    <div class="topbar"><div class="wrap"><span>Independent register of overdue clinical trial results · ANZCTR and ISRCTN</span>
+      <span>${snap ? `Data snapshot ${esc(snap)} · ` : ""}<a href="data.html">Download data</a></span></div></div>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">RO</span><span><b>Results Owed</b><small>Overdue Results Register</small></span></a>
+      ${here === "index.html" ? "" : `<form class="hsearch" action="trials.html" role="search"><label class="visually-hidden" for="hq">Search trials</label><input id="hq" name="q" type="search" placeholder="Search trials by ID, title, sponsor"><button type="submit">Search</button></form>`}
+    </div>
+    <nav class="main" aria-label="Main"><div class="wrap">${PAGES.map(([h, l]) =>
+        `<a href="${h}${location.search.includes("r=") ? location.search.replace(/.*?(r=[A-Z]+).*/, "?$1") : ""}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div></nav>`;
     document.body.prepend(hdr);
     // keep ?r= when navigating
     document.addEventListener("ro:registry", () => {
@@ -80,11 +85,14 @@ const RO = (() => {
     const ftr = document.createElement("footer");
     ftr.className = "site";
     const regs = summary ? Object.values(summary.registries) : [];
-    ftr.innerHTML = `<div class="wrap">
-      <p><b>Results Owed</b> is an independent tracker of clinical trials whose results are overdue under the WHO's 2017 joint
-        statement. Not affiliated with any registry, the WHO or any funder.</p>
-      <p>${regs.map(m => `${esc(m.name)} snapshot ${esc(m.snapshot_date)}`).join(" · ")} · Rebuilt weekly ·
-        <a href="act.html">Take action</a> · <a href="method.html#downloads">Download the data</a> · <a href="method.html#validation">How often we're wrong</a></p>
+    ftr.innerHTML = `<div class="wrap cols">
+      <div><b>Results Owed</b><p>An independent register of clinical trials whose results are overdue under the WHO's 2017 joint
+        statement on public disclosure of results. Not affiliated with any registry, the WHO or any funder.</p></div>
+      <div><b>Data</b><p>${regs.map(m => `${esc(m.name)} snapshot ${esc(m.snapshot_date)}`).join("<br>")}<br>
+        <a href="data.html">Downloads and data dictionary</a><br><a href="data.html#cite">How to cite</a></p></div>
+      <div><b>Help</b><p><a href="act.html">If you took part in a trial</a><br><a href="act.html#sponsors">If you run trials</a><br>
+        <a href="method.html">Method</a> · <a href="method.html#validation">Validation</a> · <a href="method.html#limits">Limitations</a></p></div>
+      <div><b>Source</b><p><a href="${REPO}">Code and history on GitHub</a><br>Rebuilt weekly from public data.</p></div>
     </div>`;
     document.body.append(ftr);
     if (!$("tip")) { const t = document.createElement("div"); t.className = "tip"; t.id = "tip"; document.body.append(t); }
@@ -258,36 +266,80 @@ const RO = (() => {
       document.body.append(dlg);
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
     }
-    const id = row[idx.trial_id], ev = row[idx.ev], tier = row[idx.tier];
-    const t = TIERS.find(x => x.key === tier);
-    const WHERE = { pubmed_si: "ID in PubMed's registry field", epmc_abstract: "ID in the abstract",
+    const id = row[idx.trial_id], ev = row[idx.ev], tier = row[idx.tier], reg = row[idx.registry];
+    const WHERE = { pubmed_si: "ID in PubMed's registry field", epmc_abstract: "ID in the title or abstract",
       epmc_search: "ID found by Europe PMC", pmc_fulltext: "ID in the full text (may be only a citation)" };
     const papers = (await load("papers").catch(() => ({})))[id] || [];
-    const reg = row[idx.registry];
+    const v = verdict(row, idx);
+    const rec = recordObject(row, idx);
+    const cite = `Results Owed. Trial record ${id}: ${v.head.toLowerCase()}. Data snapshot ${rec.snapshot || ""}. ${location.origin}${location.pathname.replace(/[^/]*$/, "")}trials.html?trial=${id}`;
     dlg.innerHTML = `<div class="inner">
-      <button class="close" type="button" aria-label="Close">Close</button>
-      <p class="kicker">${esc(reg)} · <span class="tid">${esc(id)}</span></p>
-      <h2 style="margin-right:70px">${esc(row[idx.title])}</h2>
-      ${(v => `<div class="verdict ${v.cls}"><b>${v.head}</b><span>${esc(v.text)}</span></div>`)(verdict(row, idx))}
-      <dl class="facts">
-        <dt>Sponsor</dt><dd>${esc(row[idx.sponsor])}</dd>
-        <dt>Status</dt><dd>${esc(row[idx.status])}</dd>
-        <dt>Completed</dt><dd>${esc(row[idx.completion])} · ${fmt(row[idx.months_since])} months ago</dd>
-        <dt>Phase · type</dt><dd>${esc(row[idx.phase])} · ${esc(row[idx.study_type])}</dd>
-        <dt>Participants</dt><dd>${row[idx.participants] > 0 ? fmt(row[idx.participants]) : "Not stated"}</dd>
-        ${row[idx.nct] ? `<dt>Also registered</dt><dd>${row[idx.nct].split("; ").map(n => `<a href="https://clinicaltrials.gov/study/${esc(n)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</dd>` : ""}
-        ${row[idx.conditions] ? `<dt>Condition area</dt><dd>${esc(row[idx.conditions])}</dd>` : ""}
-      </dl>
-      <h3>What we checked</h3>
+      <div class="rechead"><span class="recid">${esc(id)}</span><span class="tag ${v.cls}">${v.head}</span>
+        <button class="close" type="button" aria-label="Close">Close</button></div>
+      <h2>${esc(row[idx.title])}</h2>
+      <div class="verdict ${v.cls}"><b>${v.head}</b><span>${esc(v.text)}</span></div>
+      <h3>Trial details</h3>
+      <table class="kv"><tbody>
+        <tr><th>Registry</th><td>${esc(reg)} · <a href="${esc(row[idx.url])}" target="_blank" rel="noopener">view the registry record</a></td></tr>
+        <tr><th>Sponsor</th><td>${esc(row[idx.sponsor])}${row[idx.sponsor_type] ? ` <span class="muted">(${esc(row[idx.sponsor_type])})</span>` : ""}</td></tr>
+        <tr><th>Status</th><td>${esc(row[idx.status])}</td></tr>
+        <tr><th>Completed</th><td>${esc(row[idx.completion])} · ${fmt(row[idx.months_since])} months before the snapshot</td></tr>
+        <tr><th>Phase</th><td>${esc(row[idx.phase])}</td></tr>
+        <tr><th>Study type</th><td>${esc(row[idx.study_type])}</td></tr>
+        <tr><th>Participants</th><td>${row[idx.participants] > 0 ? fmt(row[idx.participants]) : "Not stated"}</td></tr>
+        ${row[idx.conditions] ? `<tr><th>Condition area</th><td>${esc(row[idx.conditions])}</td></tr>` : ""}
+        ${row[idx.nct] ? `<tr><th>Also registered</th><td>${row[idx.nct].split("; ").map(n => `<a href="https://clinicaltrials.gov/study/${esc(n)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</td></tr>` : ""}
+      </tbody></table>
+      <h3>What was checked</h3>
       <ul class="evlist">${EV.filter(([bit]) => bit !== 16 || row[idx.nct]).map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
       ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}${WHERE[p[5]] ? ` · ${WHERE[p[5]]}` : ""}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
-      <p style="margin-top:18px">${tier !== "registry" ? `<a class="btn primary" href="act.html?trial=${encodeURIComponent(id)}#participants">Ask for the results</a> ` : ""}<a class="btn" href="${esc(row[idx.url])}" target="_blank" rel="noopener">Open the registry record</a></p>
-      <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove results were withheld. If you know of results we missed, the sponsor can add them to the registry record.</p>
+      <div class="actions">
+        ${tier !== "registry" ? `<a class="btn primary" href="act.html?trial=${encodeURIComponent(id)}#participants">Ask for the results</a>` : ""}
+        <button type="button" class="btn" data-act="json">Download record (JSON)</button>
+        <button type="button" class="btn" data-act="cite">Copy citation</button>
+        <button type="button" class="btn" data-act="link">Copy link</button>
+      </div>
+      <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove
+        results were withheld. If results exist that we missed, the sponsor can add them to the registry record and the next weekly rebuild will pick them up.</p>
     </div>`;
     dlg.querySelector(".close").onclick = () => dlg.close();
+    const link = `${location.origin}${location.pathname.replace(/[^/]*$/, "")}trials.html?trial=${id}`;
+    dlg.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
+      if (b.dataset.act === "json") return download(`${id}.json`, JSON.stringify({ ...rec, articles: papers.map(p => ({ pmid: p[0], doi: p[1], title: p[2], year: p[3], counted_as_results: !!p[4], found_via: p[5] })) }, null, 2), "application/json");
+      const text = b.dataset.act === "cite" ? cite : link;
+      try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { prompt("Copy this", text); }
+    });
     if (!dlg.open) dlg.showModal();
     const u = new URL(location.href); u.searchParams.set("trial", id); history.replaceState(null, "", u);
-    dlg.addEventListener("close", () => { const v = new URL(location.href); v.searchParams.delete("trial"); history.replaceState(null, "", v); }, { once: true });
+    dlg.addEventListener("close", () => { const w = new URL(location.href); w.searchParams.delete("trial"); history.replaceState(null, "", w); }, { once: true });
+  }
+
+  // ---------------------------------------------------------- exports
+  // One trial as a flat record with the same columns as trials.csv (completion_source aside).
+  const EVCOLS = [["registry_results", 4], ["linked_paper", 2], ["legacy_citation", 1], ["literature_match", 8], ["ctgov_results", 16]];
+  const CSVCOLS = ["registry", "trial_id", "title", "sponsor", "sponsor_type", "status", "phase", "study_type", "completion",
+    "months_since", "participants", "conditions", "tier", ...EVCOLS.map(c => c[0]), "nct", "url"];
+  let SNAP = "";
+  function recordObject(row, idx) {
+    const o = {};
+    CSVCOLS.forEach(c => {
+      const ec = EVCOLS.find(x => x[0] === c);
+      o[c] = ec ? !!(row[idx.ev] & ec[1]) : row[idx[c]] ?? "";
+    });
+    o.snapshot = SNAP;
+    return o;
+  }
+  function toCSV(rows, idx) {
+    const q = v => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const lines = [CSVCOLS.join(",")];
+    rows.forEach(r => { const o = recordObject(r, idx); lines.push(CSVCOLS.map(c => q(o[c])).join(",")); });
+    return lines.join("\r\n") + "\r\n";
+  }
+  function download(name, text, type = "text/csv") {
+    const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
   // Fade sections' cards in as they scroll into view (skipped for reduced motion).
@@ -302,6 +354,7 @@ const RO = (() => {
   async function boot(fn) {
     let summary = null;
     try { summary = await load("summary"); } catch (e) { console.error(e); }
+    if (summary) SNAP = Object.values(summary.registries).map(m => m.snapshot_date).sort().pop();
     chrome(summary);
     if (!summary) {
       document.querySelector("main").insertAdjacentHTML("afterbegin",
@@ -316,5 +369,5 @@ const RO = (() => {
 
   return { TIERS, fmt, pct, esc, $, get, params, registry, setRegistry, load, trials, block, regNames,
            regSwitch, fill, showTip, hideTip, tierTip, segBar, legend, hbars, yearChart, yearTable,
-           trialPanel, verdict, boot };
+           trialPanel, verdict, recordObject, toCSV, download, CSVCOLS, REPO, boot };
 })();

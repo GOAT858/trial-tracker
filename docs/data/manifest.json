@@ -1,0 +1,65 @@
+{
+ "built": "2026-12-12T21:17:54",
+ "snapshots": {
+  "ANZCTR": "2026-12-12",
+  "ISRCTN": "2026-12-12"
+ },
+ "files": [
+  {
+   "file": "trials.csv",
+   "description": "Every due trial (completed or stopped early, 12+ months past completion), one row each.",
+   "bytes": 13735358,
+   "rows": 37174,
+   "sha256": "4408b7faa30771688634a256f0a081d64e267a071d554f608321cd11d415a99c"
+  },
+  {
+   "file": "trials_nothing_found.csv",
+   "description": "Subset: completed trials with nothing found.",
+   "bytes": 4153888,
+   "rows": 11292,
+   "sha256": "527e5c9234d0c78b3f430ec5217495d03f39624248653da4a1245197c0e9542e"
+  },
+  {
+   "file": "sponsors.csv",
+   "description": "Sponsors with 10+ completed due trials, with tier counts for all years and for 2018 on.",
+   "bytes": 95678,
+   "rows": 388,
+   "sha256": "b48f8b71cb774d7f2a93ebc7b5c559fbb60a27217057518a7cc6aa66cb697b55"
+  },
+  {
+   "file": "pledge_signatories.csv",
+   "description": "Signatories of the 2017 WHO joint statement, measured before and after their policy deadline.",
+   "bytes": 2692,
+   "rows": 21,
+   "sha256": "14121ea52fafa5fef0b47accd47e289d8185cac77d63e34f1d285f169bf0e07e"
+  },
+  {
+   "file": "data_dictionary.csv",
+   "description": "Column definitions for trials.csv.",
+   "bytes": 1910,
+   "rows": 21,
+   "sha256": "d3016ab43d54a41846fe46294a37f5db2d8b97072ffbffc155996e84beaf01a5"
+  },
+  {
+   "file": "summary.json",
+   "description": "All aggregate figures shown on the site, per registry and combined.",
+   "bytes": 179911,
+   "rows": null,
+   "sha256": "af70f4f828fb70728c126d12af39538e7899a549fd8ae458b7700406c7b84910"
+  },
+  {
+   "file": "papers.json",
+   "description": "Articles linked to each trial ID, with PMID, DOI, title, year and whether counted as results.",
+   "bytes": 5562544,
+   "rows": null,
+   "sha256": "bbb5f694c47644e7c83e5a448459d1dcc0c65d80b86485187d75f906b6df87e0"
+  },
+  {
+   "file": "validation.json",
+   "description": "Validation sample results: how often 'nothing found' missed a paper.",
+   "bytes": 3948,
+   "rows": null,
+   "sha256": "34e443de46af5a945601c4afe37993c9deb93018788df0e63af85283b9c0c374"
+  }
+ ]
+}

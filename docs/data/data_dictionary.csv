@@ -1,0 +1,22 @@
+column,type,description
+registry,text,Registry the trial is listed on: ANZCTR or ISRCTN.
+trial_id,text,"Registration number, e.g. ACTRN12612000966897 or ISRCTN23732000."
+title,text,Public or scientific title as registered.
+sponsor,text,"Primary sponsor, with spelling variants merged by rule (see sponsor normalisation in the method)."
+sponsor_type,text,"Sponsor category as recorded by the registry (University, Hospital, Industry, Government, ...)."
+status,text,"Completed, or Stopped early (terminated, suspended or withdrawn after recruitment started)."
+phase,text,Trial phase as registered; ISRCTN roman numerals are mapped to ANZCTR's arabic labels.
+study_type,text,"Interventional, Observational or Other."
+completion,date,"Primary completion date (ANZCTR) or overall end date (ISRCTN), YYYY-MM-DD."
+completion_source,text,Which registry field the completion date came from.
+months_since,integer,Whole months between completion and the registry snapshot date.
+participants,integer,"Final enrolment where recorded, otherwise target sample size. Blank if neither is stated."
+conditions,text,"Registry condition categories, separated by '; '. Each registry has its own vocabulary."
+tier,text,"Outcome: registry (results posted), paper_only (a paper but no registry results) or none (nothing found)."
+registry_results,boolean,Results are posted in the registry record.
+linked_paper,boolean,The registry links a publication to the trial.
+legacy_citation,boolean,The registry's free-text publication field cites a results article (protocols excluded).
+literature_match,boolean,Our search found an article carrying the trial ID that plausibly reports results.
+ctgov_results,boolean,The trial names an NCT number and ClinicalTrials.gov has results posted for it.
+nct,text,"ClinicalTrials.gov NCT numbers named in the record, separated by '; '."
+url,url,Public registry page for the trial.

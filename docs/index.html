@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Results Owed — overdue clinical trial results</title>
+<title>Results Owed — Overdue Results Register</title>
 <meta name="description" content="A public tracker of completed clinical trials whose results are overdue under the WHO's 2017 joint statement, for two registries no one else was monitoring: ANZCTR and ISRCTN.">
 <meta property="og:title" content="Results Owed">
 <meta property="og:description" content="In 2017 the world's biggest health research funders promised every trial's results within 12 months, and public monitoring. This is that monitoring.">
@@ -15,86 +15,66 @@
 </head>
 <body>
 <main id="main">
+<div class="homehero"><div class="wrap">
+  <h1>Overdue clinical trial results register</h1>
+  <p class="sub">Completed clinical trials on the ANZCTR and ISRCTN registries, checked against the WHO's 12-month deadline for
+    publishing results. Search any trial, or download the data.</p>
+  <form class="bigsearch" action="trials.html" role="search">
+    <label class="visually-hidden" for="q">Search trials</label>
+    <input id="q" name="q" type="search" placeholder="Trial ID (ACTRN…, ISRCTN…), title, condition or sponsor" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <p class="try">Examples: <a href="trials.html?q=ACTRN12612000966897">ACTRN12612000966897</a> · <a href="trials.html?q=asthma">asthma</a> ·
+    <a href="trials.html?sponsor=University+of+Sydney">University of Sydney</a> · <a href="trials.html?tier=none&status=Completed&from=2018">nothing found since 2018</a></p>
+</div></div>
 
-<section class="home">
-  <div class="wrap">
-    <h1>Did your clinical trial ever share its results?</h1>
-    <p class="lede">Search <b data-k="headline.due">–</b> completed trials from the Australian New Zealand (ANZCTR) and ISRCTN registries.
-      Funders promised results within 12 months. For <b class="c-bad" data-k="headline.none">–</b> of them, we found nothing.</p>
-    <form class="bigsearch" action="trials.html" role="search" id="searchForm">
-      <label class="visually-hidden" for="q">Search trials</label>
-      <input id="q" name="q" type="search" placeholder="Trial number, title, condition or sponsor" autocomplete="off" spellcheck="false">
-      <button type="submit">Search</button>
-    </form>
-    <p class="try">Try <a href="#" data-q="ACTRN12612000966897">ACTRN12612000966897</a> <a href="#" data-q="asthma">asthma</a>
-      <a href="#" data-q="University of Sydney">University of Sydney</a> <a href="#" data-q="ISRCTN23732000">ISRCTN23732000</a></p>
-    <div id="results" aria-live="polite"></div>
+<section class="stats"><div class="wrap">
+  <div class="statrow">
+    <a href="trials.html?status=Completed"><b data-k="headline.due">–</b><span>Completed trials past the deadline</span></a>
+    <a href="trials.html?tier=registry&status=Completed" class="s-ok"><b data-k="headline.registry">–</b><span>Results posted · <i data-k="headline.pct_registry">–</i>%</span></a>
+    <a href="trials.html?tier=paper_only&status=Completed" class="s-part"><b data-k="headline.paper_only">–</b><span>Paper only · <i data-k="headline.pct_paper_only">–</i>%</span></a>
+    <a href="trials.html?tier=none&status=Completed" class="s-bad"><b data-k="headline.none">–</b><span>Nothing found · <i data-k="headline.pct_none">–</i>%</span></a>
   </div>
-</section>
+  <div id="bar"></div>
+  <p class="small"><span data-k="participants.none">–</span> people volunteered for the trials with nothing found. "Nothing found" means no results in a
+    registry or on ClinicalTrials.gov and no paper carrying the trial's ID; it is a floor, not proof results were hidden.
+    <a href="method.html">How the check works</a>.</p>
+</div></section>
 
-<section class="glance">
-  <div class="wrap">
-    <div class="tally">
-      <div class="t-ok"><b data-k="headline.registry">–</b><span>Results posted</span><small><span data-k="headline.pct_registry">–</span>%</small></div>
-      <div class="t-part"><b data-k="headline.paper_only">–</b><span>Paper only</span><small><span data-k="headline.pct_paper_only">–</span>%</small></div>
-      <div class="t-bad"><b data-k="headline.none">–</b><span>Nothing found</span><small><span data-k="headline.pct_none">–</span>%</small></div>
-    </div>
-    <div id="bar"></div>
-    <p class="small">Every trial here finished more than a year ago. "Paper only" trials still broke the pledge, which asked for results in
-      a registry. "Nothing found" means no registry results and no paper carrying the trial's ID, so it is a floor, not proof results were hidden.
-      <a href="findings.html">Full findings</a> · <a href="method.html">How it works</a></p>
+<section><div class="wrap">
+  <div class="entry">
+    <a href="trials.html"><b>Search trials</b><span>Filter 37,000 trial records by outcome, registry, year, sponsor, phase and condition. Download any selection as CSV or JSON.</span></a>
+    <a href="data.html"><b>Data &amp; downloads</b><span>Full dataset, the nothing-found subset, data dictionary, checksums, R and Python code, and citation.</span></a>
+    <a href="findings.html"><b>Findings</b><span>Key results, change since the 2017 pledge, disease areas, sponsor types, phases and validation.</span></a>
+    <a href="sponsors.html"><b>Sponsors</b><span>Every sponsor with 10 or more due trials, with a report card and a letter you can send.</span></a>
+    <a href="funders.html"><b>Funders</b><span>Each signatory of the 2017 statement, measured against its own deadline.</span></a>
+    <a href="act.html"><b>Took part in a trial?</b><span>How to ask the team for the results, with a message ready to send.</span></a>
   </div>
-</section>
+</div></section>
 
-<section class="paths">
-  <div class="wrap">
-    <a href="act.html#participants"><b>I took part in a trial</b><span>Find it above, then ask the team for the results. We draft the message.</span></a>
-    <a href="sponsors.html"><b>I run or fund trials</b><span>See which sponsors and funders owe results, and how to post them.</span></a>
-    <a href="findings.html"><b>I report or research</b><span>Charts, method, validation and every number as downloadable data.</span></a>
+<section class="about"><div class="wrap grid2">
+  <div>
+    <h2>About this register</h2>
+    <p>In May 2017 the world's largest health research funders signed the WHO joint statement on public disclosure of results from clinical
+      trials: results within 12 months of completion, in a registry, with public monitoring. The US and EU have public trackers. ANZCTR and
+      ISRCTN had none we could find. This register fills that gap and is rebuilt every week from public data.</p>
   </div>
-</section>
-
+  <div>
+    <h2>Coverage</h2>
+    <table class="kv"><tbody id="coverage"></tbody></table>
+  </div>
+</div></section>
 </main>
 <script src="core.js"></script>
 <script>
 RO.boot(async summary => {
   const { $, fmt, esc } = RO;
-  const h = summary.combined.headline;
   RO.fill(document, summary.combined);
-  const bar = RO.segBar(h, { labels: false, title: "Completed trials past the deadline" });
-  $("bar").replaceChildren(bar);
-
-  // Live search: the trial list (12 MB) loads only once someone starts searching.
-  const q = $("q"), out = $("results");
-  let T = null, timer = 0;
-  const ready = () => T ? Promise.resolve(T) : RO.trials().then(t => (T = t));
-  q.addEventListener("focus", () => { ready(); }, { once: true });
-  async function run() {
-    const v = q.value.trim().toLowerCase();
-    if (v.length < 2) { out.innerHTML = ""; return; }
-    if (!T) out.innerHTML = `<p class="loading">Loading 35,000 trials…</p>`;
-    await ready();
-    if (q.value.trim().toLowerCase() !== v) return;
-    const I = T.idx, terms = v.split(/\s+/);
-    const hits = T.rows.filter(x => terms.every(t => x._s.includes(t) || (x[I.conditions] || "").toLowerCase().includes(t)));
-    hits.sort((a, b) => (b[I.trial_id].toLowerCase() === v) - (a[I.trial_id].toLowerCase() === v) || a[I.months_since] - b[I.months_since]);
-    if (!hits.length) { out.innerHTML = `<p class="none">No completed trial matches "${esc(q.value.trim())}". Only trials more than a year past completion are listed.</p>`; return; }
-    const top = hits.slice(0, 8);
-    out.innerHTML = `<ol class="hits">${top.map((x, i) => {
-      const vd = RO.verdict(x, I);
-      return `<li><button type="button" data-i="${i}"><span class="stamp ${vd.cls}">${vd.head}</span>
-        <span class="h-title">${esc(x[I.title])}</span>
-        <span class="h-meta"><span class="tid">${esc(x[I.trial_id])}</span> · ${esc(x[I.sponsor])} · ended ${esc(x[I.completion].slice(0, 4))}</span></button></li>`;
-    }).join("")}</ol>
-    ${hits.length > top.length ? `<p class="allhits"><a href="trials.html?q=${encodeURIComponent(q.value.trim())}">See all ${fmt(hits.length)} matching trials, with filters →</a></p>` : ""}`;
-    out.querySelectorAll(".hits button").forEach(b => b.onclick = () => RO.trialPanel(top[+b.dataset.i], I));
-  }
-  q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 150); });
-  $("searchForm").addEventListener("submit", e => { e.preventDefault(); run(); });
-  document.querySelectorAll(".try a").forEach(a => a.onclick = e => { e.preventDefault(); q.value = a.dataset.q; q.focus(); run(); });
-  const pre = RO.params().get("q"); if (pre) { q.value = pre; run(); }
+  $("bar").replaceChildren(RO.segBar(summary.combined.headline, { labels: false, title: "Completed trials past the deadline" }));
+  $("coverage").innerHTML = Object.values(summary.registries).map(r => `<tr><th>${esc(r.name)}</th><td>${fmt(r.quality.records)} records · ${fmt(r.headline.due)} due · snapshot ${esc(r.snapshot_date)}</td></tr>`).join("") +
+    `<tr><th>Literature</th><td>PubMed, Europe PMC and PubMed Central full text</td></tr><tr><th>Also checked</th><td>ClinicalTrials.gov results for dual-registered trials</td></tr>`;
   const want = RO.params().get("trial");
-  if (want) { const t = await ready(); const row = t.rows.find(x => x[t.idx.trial_id].toUpperCase() === want.toUpperCase()); if (row) RO.trialPanel(row, t.idx); }
+  if (want) location.replace("trials.html?trial=" + encodeURIComponent(want));
 });
 </script>
 </body>

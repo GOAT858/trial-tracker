@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; downloads — Results Owed</title>
+<meta name="description" content="Look up any completed clinical trial in ANZCTR or ISRCTN and see whether its results have been reported.">
+<meta property="og:title" content="Data and downloads — Results Owed">
+<meta property="og:description" content="Look up any completed clinical trial in ANZCTR or ISRCTN and see whether its results have been reported.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<div class="pagehead"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Data &amp; downloads</p>
+  <h1>Data &amp; downloads</h1>
+  <p class="sub">Everything on this site is built from these files. Download the full dataset, a ready-made subset, or build your own
+    selection on the <a href="trials.html">search page</a> and download exactly that.</p>
+  <p class="toc"><a href="#files">Files</a><a href="#build">Build a dataset</a><a href="#dictionary">Data dictionary</a><a href="#code">Load it in R or Python</a><a href="#cite">Cite</a><a href="#reuse">Sources and reuse</a></p>
+</div></div>
+
+<section id="files"><div class="wrap">
+  <h2>Files</h2>
+  <p class="small" id="builtLine">Loading the file list…</p>
+  <div class="tablewrap"><table id="files"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+  <p class="small">Each file has a stable address, so scripts can download it directly, e.g. <code id="exampleUrl"></code>. The SHA-256 checksum
+    lets you confirm you analysed exactly this release.</p>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <h2>Build a dataset</h2>
+  <p>Filter by outcome, registry, status, completion year, sponsor type, phase, study type, condition area or sponsor, then use
+    <b>Download CSV</b> or <b>JSON</b>. The download contains every trial matching the filters, not just the page you can see. Common starting points:</p>
+  <ul class="presetlist">
+    <li><a href="trials.html?tier=none&status=Completed">All completed trials with nothing found</a></li>
+    <li><a href="trials.html?tier=none&status=Completed&from=2018">Nothing found, completed 2018 on (after the pledge)</a></li>
+    <li><a href="trials.html?tier=none&status=Completed&study_type=Interventional&r=ANZCTR">Nothing found, interventional, ANZCTR</a></li>
+    <li><a href="trials.html?tier=none&status=Completed&study_type=Interventional&r=ISRCTN">Nothing found, interventional, ISRCTN</a></li>
+    <li><a href="trials.html?tier=none&status=Stopped+early">Stopped early with nothing found</a></li>
+    <li><a href="trials.html?tier=paper_only&status=Completed">Paper only: published, but no registry results</a></li>
+    <li><a href="trials.html?tier=none&status=Completed&sponsor_type=Industry">Industry-sponsored, nothing found</a></li>
+  </ul>
+</div></section>
+
+<section id="dictionary"><div class="wrap">
+  <h2>Data dictionary</h2>
+  <p class="small">Columns of <code>trials.csv</code>, <code>trials_nothing_found.csv</code> and downloads from the search page. Full definitions of
+    the outcome rule are in the <a href="method.html#rule">method</a> and the fixed <a id="planLink" href="#">analysis plan</a>.</p>
+  <div class="tablewrap"><table id="dict"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Load it in R or Python</h2>
+  <div class="grid2">
+    <div><h3>R</h3><pre class="code" id="rcode"></pre><button type="button" class="btn" data-copy="rcode">Copy</button></div>
+    <div><h3>Python (pandas)</h3><pre class="code" id="pycode"></pre><button type="button" class="btn" data-copy="pycode">Copy</button></div>
+  </div>
+  <p class="small">Both compute the share of completed trials with nothing found by registry and completion year: the series shown on the
+    <a href="findings.html#s3">findings page</a>.</p>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <h2>Cite</h2>
+  <pre class="code" id="citeText"></pre>
+  <p><button type="button" class="btn" data-copy="citeText">Copy citation</button> <button type="button" class="btn" id="dlBib">Download BibTeX</button></p>
+  <p class="small">Cite the snapshot date and, ideally, the SHA-256 of the file you used. Each weekly rebuild is kept in the repository's
+    history, so any past release can be recovered.</p>
+</div></section>
+
+<section id="reuse"><div class="wrap">
+  <h2>Sources and reuse</h2>
+  <p>The data are derived from public records: the ANZCTR and ISRCTN registries, ClinicalTrials.gov, PubMed and PubMed Central (US National
+    Library of Medicine) and Europe PMC. Their terms apply to the underlying records; see the <a href="method.html#declarations">data credits</a>.
+    The code that builds every file is <a id="repoLink" href="#">on GitHub</a>, and the full pipeline can be rerun from public data.</p>
+  <p>"Nothing found" is a floor on non-disclosure, not proof of concealment. A validation sample estimates how often a paper exists that the
+    method could not link: see <a href="method.html#validation">validation</a> before drawing conclusions about any one trial or sponsor.</p>
+</div></section>
+</main>
+<script src="core.js"></script>
+<script>
+RO.boot(async summary => {
+  const { $, fmt, esc } = RO;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "") + "data/";
+  const m = await RO.load("manifest");
+  const size = b => b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`;
+  $("builtLine").textContent = `Release built ${m.built.slice(0, 10)} from registry snapshots ${Object.entries(m.snapshots).map(([k, v]) => `${k} ${v}`).join(", ")}.`;
+  $("files").innerHTML = `<thead><tr><th>File</th><th>Contents</th><th class="num">Rows</th><th class="num">Size</th><th class="hide-sm">SHA-256</th><th></th></tr></thead><tbody>` +
+    m.files.map(f => `<tr><td class="tid">${esc(f.file)}</td><td>${esc(f.description)}</td><td class="num">${f.rows == null ? "–" : fmt(f.rows)}</td>
+      <td class="num">${size(f.bytes)}</td><td class="hide-sm"><code class="hash" title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</code></td>
+      <td><a class="btn${f.file === "trials_nothing_found.csv" || f.file === "trials.csv" ? " primary" : ""}" href="data/${esc(f.file)}" download>Download</a></td></tr>`).join("") + "</tbody>";
+  $("exampleUrl").textContent = base + "trials_nothing_found.csv";
+
+  const csv = await fetch("data/data_dictionary.csv").then(r => r.text());
+  const parse = t => { const rows = [], re = /("([^"]|"")*"|[^,\r\n]*)(,|\r?\n|$)/g; let row = [], m2;
+    while ((m2 = re.exec(t)) && m2[0] !== "") { let v = m2[1]; if (v.startsWith('"')) v = v.slice(1, -1).replace(/""/g, '"'); row.push(v); if (m2[3] !== ",") { rows.push(row); row = []; } } return rows; };
+  const d = parse(csv).filter(r => r.length === 3);
+  $("dict").innerHTML = `<thead><tr><th>Column</th><th>Type</th><th>Meaning</th></tr></thead><tbody>` +
+    d.slice(1).map(([c, t, s]) => `<tr><td class="tid">${esc(c)}</td><td>${esc(t)}</td><td>${esc(s)}</td></tr>`).join("") + "</tbody>";
+
+  $("rcode").textContent = `library(readr); library(dplyr)
+trials <- read_csv("${base}trials.csv")
+trials |>
+  filter(status == "Completed") |>
+  mutate(year = as.integer(substr(completion, 1, 4))) |>
+  group_by(registry, year) |>
+  summarise(due = n(), nothing_found = mean(tier == "none")) |>
+  print(n = Inf)`;
+  $("pycode").textContent = `import pandas as pd
+trials = pd.read_csv("${base}trials.csv")
+done = trials[trials.status == "Completed"].copy()
+done["year"] = done.completion.str[:4].astype(int)
+print(done.groupby(["registry", "year"])
+          .tier.agg(due="size", nothing_found=lambda t: (t == "none").mean()))`;
+  const snap = Object.values(m.snapshots).sort().pop(), year = snap.slice(0, 4);
+  const url = location.origin + location.pathname.replace(/[^/]*$/, "");
+  $("citeText").textContent = `Results Owed (${year}). Overdue clinical trial results register: ANZCTR and ISRCTN [dataset]. Data snapshot ${snap}. ${url}`;
+  $("dlBib").onclick = () => RO.download("results-owed.bib", `@misc{resultsowed${year},
+  title  = {Results Owed: overdue clinical trial results register (ANZCTR and ISRCTN)},
+  year   = {${year}},
+  note   = {Dataset. Data snapshot ${snap}},
+  url    = {${url}},
+  howpublished = {\\url{${url}}}
+}\n`, "text/plain");
+  $("repoLink").href = RO.REPO; $("planLink").href = RO.REPO + "/blob/main/ANALYSIS_PLAN.md";
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const t = $(b.dataset.copy).textContent; try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy", t); }
+  });
+});
+</script>
+</body>
+</html>

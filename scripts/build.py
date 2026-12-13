@@ -431,6 +431,7 @@ def write_manifest(summary):
     """Every downloadable file with its size, row count and SHA-256, so a
     researcher can cite and verify exactly what they used."""
     import hashlib
+    import io
     files = [
         ("trials.csv", "Every due trial (completed or stopped early, 12+ months past completion), one row each."),
         ("trials_nothing_found.csv", "Subset: completed trials with nothing found."),
@@ -447,7 +448,7 @@ def write_manifest(summary):
         if not p.exists():
             continue
         b = p.read_bytes()
-        rows = b.count(b"\n") - 1 if name.endswith(".csv") else None
+        rows = sum(1 for _ in csv.reader(io.StringIO(b.decode("utf-8")))) - 1 if name.endswith(".csv") else None
         out.append({"file": name, "description": desc, "bytes": len(b), "rows": rows,
                     "sha256": hashlib.sha256(b).hexdigest()})
     snaps = {n: r["snapshot_date"] for n, r in summary["registries"].items()}

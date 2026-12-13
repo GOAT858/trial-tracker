@@ -211,7 +211,7 @@ class Linker:
 
     # ---------------------------------------------------------- PMC full text
     def pmc(self):
-        """Exact-ID search of PubMed Central full text (NCBI), one ID at a time.
+        """Exact-ID search of PubMed Central full text (NCBI), in groups of four.
 
         Same idea as search(), on NCBI's PMC index, which covers the full text
         of every PMC article and answers in a fraction of a second. Sequential,
@@ -255,10 +255,17 @@ class Linker:
             return (d, r["idlist"]) if int(r["count"]) else None
 
         def resolve(ids):
-            # One query per ID: at the ~10% hit rate seen here, group testing
-            # costs more requests than it saves.
-            with ThreadPoolExecutor(1) as ex:  # NCBI answers parallel keyless clients with 429s
-                return [h for h in ex.map(one, ids) if h]
+            # Dorfman group testing: one query per group of 4, and each ID
+            # alone only when its group hits. At the ~7% hit rate seen here
+            # that halves the requests. NCBI answers parallel keyless
+            # clients with 429s, so everything is sequential.
+            out = []
+            for i in range(0, len(ids), 4):
+                group = ids[i:i + 4]
+                if len(group) > 1 and int(esearch(group)["count"]) == 0:
+                    continue
+                out += [h for h in map(one, group) if h]
+            return out
 
         def summarise(pmcids):
             pace()

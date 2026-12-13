@@ -61,16 +61,18 @@ completed trials whose primary completion was more than 12 months before the sna
 
 | Page | What it does |
 |---|---|
-| **Search** (home) | One search box over all 35,000+ due trials. Results appear as you type, each with a plain verdict: green *Results posted*, amber *Paper only*, red *Nothing found*. Click one to see exactly what was checked, and ask the team for results |
+| **Home** | A registry front page: one search box, the four headline counts (each a link to that set of trials), and entry points to every tool |
+| **Search trials** | All 37,174 due trial records with registry-style filters: outcome, registry, status, completion year, sponsor type, phase, study type, condition area and sponsor, each with live counts. Sort, page, and download the whole filtered set as CSV, JSON or a summary table (counts by registry, year and outcome). Click a trial for its record: verdict, details, what was checked, linked articles, and buttons to download the record, copy a citation or ask for the results |
+| **Data & downloads** | Every data file with row counts, sizes and SHA-256 checksums; ready-made subsets (e.g. completed trials with nothing found); the data dictionary; R and Python code that loads the data; a methods paragraph for papers; citation text and BibTeX |
 | **Findings** | The full analysis: key findings, the pledge and its signatories, change since 2017, the people affected, disease areas, sponsor types, phases, the two registries compared, the literature search |
-| **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card, and a button that drafts a factual letter to the sponsor listing its trials with nothing found (the site never sends anything) |
+| **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card, a link to all its trials in the search, and a button that drafts a factual letter to the sponsor listing its trials with nothing found (the site never sends anything) |
 | **Funders** | Every signatory of the 2017 statement named in the registries' funding fields, each measured only on trials ending after its own policy deadline, plus every other named funder |
-| **Full search** | The same trials with filters (outcome, status, sort) and paging; reached from "See all matching trials" |
 | **Take action** | For participants (a message to send), sponsors (how to post results on each registry), funders and journalists |
 | **Method** | The rule, the registries, the literature search, validation, limitations, who else does this, downloads, how to reproduce it |
 
-Every view is linkable (`?r=ANZCTR`, `?trial=ACTRN…`, `?sponsor=…`). All data is downloadable as CSV and JSON
-from `docs/data/`.
+Every view is linkable: search filters live in the address (`trials.html?tier=none&status=Completed&from=2018&r=ANZCTR`),
+as do single records (`?trial=ACTRN…`) and sponsor cards (`sponsors.html?sponsor=…`). All data is downloadable as CSV and JSON
+from `docs/data/`, described in `docs/data/manifest.json` and `docs/data/data_dictionary.csv`.
 
 ## The rule
 

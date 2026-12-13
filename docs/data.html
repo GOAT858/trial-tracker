@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%230b3d6e'/><rect x='4' y='4' width='8' height='8' fill='%23c8372d'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,13 +20,13 @@
   <h1>Data &amp; downloads</h1>
   <p class="sub">Everything on this site is built from these files. Download the full dataset, a ready-made subset, or build your own
     selection on the <a href="trials.html">search page</a> and download exactly that.</p>
-  <p class="toc"><a href="#files">Files</a><a href="#build">Build a dataset</a><a href="#dictionary">Data dictionary</a><a href="#code">Load it in R or Python</a><a href="#cite">Cite</a><a href="#reuse">Sources and reuse</a></p>
+  <p class="toc"><a href="#files">Files</a><a href="#build">Build a dataset</a><a href="#dictionary">Data dictionary</a><a href="#code">Load it in R or Python</a><a href="#methods">Methods text</a><a href="#cite">Cite</a><a href="#reuse">Sources and reuse</a></p>
 </div></div>
 
 <section id="files"><div class="wrap">
   <h2>Files</h2>
   <p class="small" id="builtLine">Loading the file list…</p>
-  <div class="tablewrap"><table id="files"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+  <div class="tablewrap"><table id="filesTbl"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
   <p class="small">Each file has a stable address, so scripts can download it directly, e.g. <code id="exampleUrl"></code>. The SHA-256 checksum
     lets you confirm you analysed exactly this release.</p>
 </div></section>
@@ -63,6 +63,13 @@
     <a href="findings.html#s3">findings page</a>.</p>
 </div></section>
 
+<section id="methods"><div class="wrap">
+  <h2>Methods text for your paper</h2>
+  <p class="small">A neutral description of how the data were produced, with this release's figures filled in. Edit it to fit your study.</p>
+  <pre class="code" id="methodsText"></pre>
+  <p><button type="button" class="btn" data-copy="methodsText">Copy methods text</button></p>
+</div></section>
+
 <section id="cite"><div class="wrap">
   <h2>Cite</h2>
   <pre class="code" id="citeText"></pre>
@@ -88,8 +95,8 @@ RO.boot(async summary => {
   const m = await RO.load("manifest");
   const size = b => b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`;
   $("builtLine").textContent = `Release built ${m.built.slice(0, 10)} from registry snapshots ${Object.entries(m.snapshots).map(([k, v]) => `${k} ${v}`).join(", ")}.`;
-  $("files").innerHTML = `<thead><tr><th>File</th><th>Contents</th><th class="num">Rows</th><th class="num">Size</th><th class="hide-sm">SHA-256</th><th></th></tr></thead><tbody>` +
-    m.files.map(f => `<tr><td class="tid">${esc(f.file)}</td><td>${esc(f.description)}</td><td class="num">${f.rows == null ? "–" : fmt(f.rows)}</td>
+  $("filesTbl").innerHTML = `<thead><tr><th>File</th><th class="num">Rows</th><th class="num">Size</th><th class="hide-sm">SHA-256</th><th></th></tr></thead><tbody>` +
+    m.files.map(f => `<tr><td><span class="tid"><b>${esc(f.file)}</b></span><div class="small">${esc(f.description)}</div></td><td class="num">${f.rows == null ? "–" : fmt(f.rows)}</td>
       <td class="num">${size(f.bytes)}</td><td class="hide-sm"><code class="hash" title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</code></td>
       <td><a class="btn${f.file === "trials_nothing_found.csv" || f.file === "trials.csv" ? " primary" : ""}" href="data/${esc(f.file)}" download>Download</a></td></tr>`).join("") + "</tbody>";
   $("exampleUrl").textContent = base + "trials_nothing_found.csv";
@@ -125,6 +132,19 @@ print(done.groupby(["registry", "year"])
   url    = {${url}},
   howpublished = {\\url{${url}}}
 }\n`, "text/plain");
+  const v = await RO.load("validation").catch(() => null);
+  const vtxt = v ? Object.entries(v.registries || {}).filter(([, x]) => x && x.sample).map(([k, x]) => ` ${x.missed} of ${x.sample} (${x.pct}%, 95% CI ${x.ci95[0]}–${x.ci95[1]}%) for ${k}`).join(" and") : "";
+  const C = summary.combined.headline;
+  $("methodsText").textContent = `Trial records were taken from the Results Owed register (snapshot ${snap}; ${url}), which covers all trials on the
+Australian New Zealand Clinical Trials Registry (ANZCTR) and the ISRCTN registry with status completed or stopped early and a
+primary completion date at least 12 months before the snapshot, the deadline set by the 2017 WHO joint statement on public
+disclosure of results from clinical trials. Each trial was classed as having results posted (results in the registry record or,
+for dual-registered trials, on ClinicalTrials.gov), paper only (a publication reporting results, linked by the registry or found
+by searching PubMed, Europe PMC and PubMed Central full text for the trial's registration number, but no registry results), or
+nothing found. Of ${RO.fmt(C.due)} completed trials past the deadline, ${RO.fmt(C.registry)} (${C.pct_registry}%) had results posted,
+${RO.fmt(C.paper_only)} (${C.pct_paper_only}%) a paper only and ${RO.fmt(C.none)} (${C.pct_none}%) nothing found. A manual check of
+random samples of nothing-found trials found an unlinked results paper in${vtxt || " a minority of cases"}, so "nothing found" is a lower
+bound on non-disclosure rather than proof of it. The pre-specified analysis plan is at ${RO.REPO}/blob/main/ANALYSIS_PLAN.md.`;
   $("repoLink").href = RO.REPO; $("planLink").href = RO.REPO + "/blob/main/ANALYSIS_PLAN.md";
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
     const t = $(b.dataset.copy).textContent; try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy", t); }

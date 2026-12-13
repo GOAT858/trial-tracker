@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%230b3d6e'/><rect x='4' y='4' width='8' height='8' fill='%23c8372d'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,6 +24,7 @@
 
 <div class="wrap search-layout">
   <aside class="facets" aria-label="Filters">
+    <button type="button" class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="ff">Filters <span id="nact"></span></button>
     <form id="ff" onsubmit="return false">
       <div class="fgroup"><label for="q" class="flabel">Keywords</label>
         <input id="q" type="search" placeholder="ID, title, sponsor, condition" autocomplete="off"></div>
@@ -53,6 +54,7 @@
         </select>
         <button type="button" class="btn primary" id="dlCsv">Download CSV</button>
         <button type="button" class="btn" id="dlJson">JSON</button>
+        <button type="button" class="btn" id="dlSum" title="Counts by registry, completion year and outcome for the current selection">Summary table</button>
         <button type="button" class="btn" id="copyQ">Copy link</button>
       </div>
     </div>
@@ -108,12 +110,17 @@ RO.boot(async () => {
     return true;
   }
 
+  const MORE = 6, open = new Set();
   function renderFacets() {
     FACETS.forEach(f => {
       const c = {}; ROWS.forEach(r => { if (pass(r, f)) { const v = r[I[f]] || "Not stated"; c[v] = (c[v] || 0) + 1; } });
-      $("f_" + f).innerHTML = opts[f].map(v => `<label class="fopt"><input type="checkbox" value="${esc(v)}"${state[f].has(v) ? " checked" : ""}>
+      const long = opts[f].length > MORE + 1, shown = long && !open.has(f) ? opts[f].filter((v, i) => i < MORE || state[f].has(v)) : opts[f];
+      $("f_" + f).innerHTML = shown.map(v => `<label class="fopt"><input type="checkbox" value="${esc(v)}"${state[f].has(v) ? " checked" : ""}>
         ${f === "tier" ? `<span class="tag ${({ registry: "v-ok", paper_only: "v-part", none: "v-bad" })[v]}">${LABEL[v]}</span>` : `<span>${esc(v)}</span>`}
-        <span class="fcount">${fmt(c[v] || 0)}</span></label>`).join("");
+        <span class="fcount">${fmt(c[v] || 0)}</span></label>`).join("") +
+        (long ? `<button type="button" class="linkish more" data-f="${f}">${open.has(f) ? "Show fewer" : `Show all ${opts[f].length}`}</button>` : "");
+      const mb = $("f_" + f).querySelector(".more");
+      if (mb) mb.onclick = () => { open.has(f) ? open.delete(f) : open.add(f); renderFacets(); };
       $("f_" + f).querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked ? state[f].add(cb.value) : state[f].delete(cb.value); state.page = 0; update(); });
     });
   }
@@ -123,7 +130,7 @@ RO.boot(async () => {
   function sortRows(a) {
     const s = state.sort;
     return a.sort(s === "old" ? (x, y) => y[I.months_since] - x[I.months_since] : s === "size" ? (x, y) => (y[I.participants] || 0) - (x[I.participants] || 0)
-      : s === "id" ? (x, y) => x[I.trial_id].localeCompare(y[I.trial_id]) : (x, y) => x[I.months_since] - y[I.months_since]);
+      : s === "id" ? (x, y) => x[I.trial_id].localeCompare(y[I.trial_id]) : (x, y) => y[I.completion].localeCompare(x[I.completion]));
   }
   function update(push = true) {
     out = sortRows(ROWS.filter(r => pass(r)));
@@ -133,21 +140,20 @@ RO.boot(async () => {
     $("count").textContent = fmt(n);
     $("countNote").textContent = n === 1 ? "trial matches" : "trials match";
     const p = k => n ? `${(100 * c[k] / n).toFixed(1)}%` : "–";
-    $("selsum").innerHTML = n ? `<span class="tag v-ok">Results posted ${fmt(c.registry)} · ${p("registry")}</span>
-      <span class="tag v-part">Paper only ${fmt(c.paper_only)} · ${p("paper_only")}</span>
-      <span class="tag v-bad">Nothing found ${fmt(c.none)} · ${p("none")}</span>
+    $("selsum").innerHTML = n ? [["registry", "v-ok"], ["paper_only", "v-part"], ["none", "v-bad"]].filter(([k]) => c[k])
+      .map(([k, cl]) => `<span class="tag ${cl}">${LABEL[k]} ${fmt(c[k])} · ${p(k)}</span>`).join("") + `
       <span class="muted">${fmt(vol)} volunteers in the interventional trials with nothing found</span>` : "";
     const pages = Math.max(1, Math.ceil(n / PAGE));
     state.page = Math.min(state.page, pages - 1);
     const slice = out.slice(state.page * PAGE, state.page * PAGE + PAGE);
-    $("tbl").innerHTML = `<thead><tr><th>Trial ID</th><th>Title</th><th class="hide-sm">Sponsor</th><th class="num">Completed</th><th class="num hide-sm">Participants</th><th>Outcome</th></tr></thead><tbody></tbody>`;
+    $("tbl").innerHTML = `<thead><tr><th>Trial ID</th><th>Title and sponsor</th><th class="num">Completed</th><th class="num hide-sm">Participants</th><th>Outcome</th></tr></thead><tbody></tbody>`;
     const tb = $("tbl").querySelector("tbody");
-    if (!n) tb.innerHTML = `<tr><td colspan="6" class="empty">No trials match these filters. <button type="button" class="btn" id="reset2">Clear all filters</button></td></tr>`;
+    if (!n) tb.innerHTML = `<tr><td colspan="5" class="empty">No trials match these filters. <button type="button" class="btn" id="reset2">Clear all filters</button></td></tr>`;
     slice.forEach(x => {
       const v = RO.verdict(x, I), tr = document.createElement("tr");
       tr.className = "clickable"; tr.tabIndex = 0;
-      tr.innerHTML = `<td class="tid">${esc(x[I.trial_id])}<div class="small">${esc(x[I.registry])}</div></td><td class="trialtitle">${esc(x[I.title])}</td>
-        <td class="hide-sm">${esc(x[I.sponsor])}</td><td class="num">${esc(x[I.completion])}</td>
+      tr.innerHTML = `<td class="tid">${esc(x[I.trial_id])}<div class="small">${esc(x[I.registry])}</div></td><td class="trialtitle"><span class="tt">${esc(x[I.title])}</span><div class="small">${esc(x[I.sponsor])}</div></td>
+        <td class="num comp">${esc(x[I.completion])}</td>
         <td class="num hide-sm">${x[I.participants] > 0 ? fmt(x[I.participants]) : "–"}</td><td><span class="tag ${v.cls}">${v.head}</span></td>`;
       tr.onclick = () => RO.trialPanel(x, I);
       tr.onkeydown = e => { if (e.key === "Enter") RO.trialPanel(x, I); };
@@ -157,6 +163,8 @@ RO.boot(async () => {
     $("pager").innerHTML = n ? `<span>Showing ${fmt(state.page * PAGE + 1)}–${fmt(Math.min(n, state.page * PAGE + PAGE))} of ${fmt(n)}</span>
       <button type="button" id="prev"${state.page ? "" : " disabled"}>Previous</button><button type="button" id="next"${state.page < pages - 1 ? "" : " disabled"}>Next</button>` : "";
     if (n) { $("prev").onclick = () => { state.page--; update(); scrollTo(0, $("tbl").offsetTop - 140); }; $("next").onclick = () => { state.page++; update(); scrollTo(0, $("tbl").offsetTop - 140); }; }
+    const act = FACETS.reduce((a, k) => a + state[k].size, 0) + !!state.q + !!state.y0 + !!state.y1 + !!state.cond + !!state.sponsor;
+    $("nact").textContent = act ? `(${act} active)` : "";
     if (push) writeURL();
   }
   function query() {
@@ -183,11 +191,20 @@ RO.boot(async () => {
     const [a, z] = b.dataset.years.split("-"); state.y0 = a; state.y1 = z; $("y0").value = a; $("y1").value = z; state.page = 0; update();
   });
   $("reset").onclick = reset;
+  $("ftoggle").onclick = () => { const o = document.querySelector(".facets").classList.toggle("open"); $("ftoggle").setAttribute("aria-expanded", o); };
 
   const fname = ext => `results-owed_${query().toString().replace(/[^a-z0-9=,_-]+/gi, "_").slice(0, 80) || "all"}.${ext}`;
   $("dlCsv").onclick = () => RO.download(fname("csv"), RO.toCSV(out, I));
   $("dlJson").onclick = () => RO.download(fname("json"), JSON.stringify({ source: "Results Owed", query: Object.fromEntries(query()), n: out.length,
     retrieved: new Date().toISOString(), rows: out.map(r => RO.recordObject(r, I)) }, null, 1), "application/json");
+  $("dlSum").onclick = () => {
+    const g = {};
+    out.forEach(r => { const k = r[I.registry] + "," + r[I.completion].slice(0, 4); (g[k] ||= { registry: 0, paper_only: 0, none: 0 })[r[I.tier]]++; });
+    const lines = ["registry,completion_year,due,results_posted,paper_only,nothing_found,pct_nothing_found"];
+    Object.keys(g).sort().forEach(k => { const c = g[k], n = c.registry + c.paper_only + c.none;
+      lines.push(`${k},${n},${c.registry},${c.paper_only},${c.none},${(100 * c.none / n).toFixed(1)}`); });
+    RO.download(fname("csv").replace(/\.csv$/, "_summary.csv"), `# Results Owed, snapshot ${RO.SNAP()}, filters: ${query().toString() || "none"}\r\n` + lines.join("\r\n") + "\r\n");
+  };
   $("copyQ").onclick = async () => { const u = location.href; try { await navigator.clipboard.writeText(u); $("copyQ").textContent = "Copied"; setTimeout(() => $("copyQ").textContent = "Copy link", 1500); } catch { prompt("Copy this link", u); } };
 
   update(false);

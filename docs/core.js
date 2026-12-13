@@ -369,5 +369,5 @@ const RO = (() => {
 
   return { TIERS, fmt, pct, esc, $, get, params, registry, setRegistry, load, trials, block, regNames,
            regSwitch, fill, showTip, hideTip, tierTip, segBar, legend, hbars, yearChart, yearTable,
-           trialPanel, verdict, recordObject, toCSV, download, CSVCOLS, REPO, boot };
+           trialPanel, verdict, recordObject, toCSV, download, CSVCOLS, REPO, boot, SNAP: () => SNAP };
 })();

@@ -16,87 +16,182 @@
 <body>
 <main id="main">
 
-<section class="intro">
+<header class="titleblock">
   <div class="wrap">
-    <p class="kicker">ANZCTR and ISRCTN registries · rebuilt weekly</p>
-    <h1><span class="red" data-k="headline.none">–</span> completed clinical trials have no results anywhere.</h1>
-    <p class="lede">That is <span data-k="headline.pct_none">–</span>% of the <span data-k="headline.due">–</span> trials more than a year past
-      completion. In 2017 the world's largest health research funders promised results within 12 months.
-      <span data-k="participants.none">–</span> people volunteered for these trials.</p>
-    <form class="search" action="trials.html" role="search">
-      <label class="visually-hidden" for="heroQ">Search trials</label>
-      <input id="heroQ" name="q" type="search" placeholder="Search a trial by ID, title or sponsor" autocomplete="off">
-      <button type="submit">Search</button>
-    </form>
+    <p class="kicker">Report · Data snapshot <span id="snapDate">–</span> · Updated weekly</p>
+    <h1><span class="red" data-k="headline.none">–</span> completed clinical trials have no results anywhere</h1>
+    <p class="standfirst">In 2017 the world's largest health research funders promised that every trial they fund would publish results
+      within 12 months, and that reporting would be monitored publicly. The US and EU have public trackers. The Australian New Zealand
+      Clinical Trials Registry (ANZCTR) and the international ISRCTN registry had no live, trial-by-trial tracker we could find. This is one.</p>
+    <p class="meta"><a href="method.html">Method</a><a href="method.html#validation">Validation</a><a href="method.html#downloads">Download the data</a><a href="#cite">Cite</a></p>
     <div id="regbar"></div>
   </div>
-</section>
+</header>
 
-<section>
+<section class="summary">
   <div class="wrap">
-    <h2>What we found</h2>
-    <div id="heroSeg"></div>
-    <p class="small"><span id="noRegPct">–</span> (<span id="noRegN">–</span> trials) have no results in a registry, where funders pledged
-      results would go. "Nothing found" means no registry results and no paper carrying the trial's ID in PubMed, Europe PMC or
-      PubMed Central. It does not prove results were hidden, so the figure is a floor. <a href="method.html">Method</a> ·
-      <a href="method.html#validation">How often it's wrong</a></p>
+    <div class="keyfigs">
+      <div><div class="v" data-k="headline.due">–</div><div class="l">completed trials more than 12 months past their end, the WHO deadline</div></div>
+      <div><div class="v" id="noRegPct">–</div><div class="l"><span id="noRegN">–</span> trials with no results posted in a registry, where funders pledged results would go</div></div>
+      <div class="hl"><div class="v" data-k="headline.none">–</div><div class="l"><span data-k="headline.pct_none">–</span>% with no results found anywhere: not in the registry, on ClinicalTrials.gov, or in any paper carrying the trial's ID</div></div>
+      <div class="hl"><div class="v" data-k="participants.none">–</div><div class="l">people enrolled in <span data-k="participants.none_trials">–</span> interventional trials with nothing found</div></div>
+    </div>
+    <div class="findings">
+      <h2>Key findings</h2>
+      <ul id="findings"><li class="loading">Loading…</li></ul>
+    </div>
+    <form class="search" action="trials.html" role="search">
+      <label for="heroQ">Took part in a trial? Look it up.</label>
+      <div><input id="heroQ" name="q" type="search" placeholder="Registration number (ACTRN…, ISRCTN…), title or sponsor" autocomplete="off"><button type="submit">Search</button></div>
+    </form>
+    <nav class="contents" aria-label="Contents"><b>Contents</b>
+      <a href="#s1">1. What we found</a><a href="#s2">2. The pledge</a><a href="#s3">3. Change since 2017</a><a href="#s4">4. The people</a>
+      <a href="#s5">5. Disease areas</a><a href="#s6">6. Sponsor types and phases</a><a href="#compare">7. The two registries</a><a href="#s8">8. The literature search</a></nav>
   </div>
 </section>
 
-<section id="trend">
+<section id="s1">
   <div class="wrap">
-    <h2>Has it improved since 2017?</h2>
-    <p class="small">Of <span data-k="since_pledge.due">–</span> trials completed from 2018 on, <span data-k="since_pledge.pct_registry">–</span>%
-      posted results in a registry and <b><span data-k="since_pledge.none">–</span> (<span data-k="since_pledge.pct_none">–</span>%)</b> have nothing found.</p>
-    <div id="trendLegend"></div>
-    <div class="chart" id="trendChart"></div>
-    <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
-    <p class="small" id="trendNote"></p>
+    <h2><span class="n">1</span>What we found</h2>
+    <figure class="fig">
+      <figcaption><b>Figure 1.</b> All <span data-k="headline.due">–</span> completed trials past the 12-month deadline, by what we found.</figcaption>
+      <div id="heroSeg"></div>
+    </figure>
+    <div class="note">
+      <p><b>What "nothing found" means.</b> Nothing in the registry (or on ClinicalTrials.gov, if the trial is registered there too), and no
+        article we could link to the trial through its registration number, after searching the registry's own links, PubMed, Europe PMC
+        and the full text of PubMed Central. It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is
+        invisible to this method. Every judgement call is made in the trial's favour, so these figures are floors.
+        <a href="method.html">How it works</a> · <a href="method.html#validation">How often we're wrong</a>.</p>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap links">
-    <a href="trials.html"><b>Look up a trial</b><span>Took part in one? See what was found.</span></a>
-    <a href="sponsors.html"><b>Sponsors</b><span>Who owes the most results.</span></a>
-    <a href="funders.html"><b>Funders</b><span>Each signatory against its own promise.</span></a>
-    <a href="act.html"><b>Take action</b><span>How to get results posted.</span></a>
-  </div>
-</section>
-
-<section class="more">
+<section id="s2">
   <div class="wrap">
-    <details id="moreDetail">
-      <summary>More detail</summary>
-
-      <h3>The pledge</h3>
-      <blockquote class="pledge" id="pledgeQuote">…</blockquote>
+    <h2><span class="n">2</span>The pledge</h2>
+    <p>On 18 May 2017 the WHO said about half of all clinical trials go unreported. Funders signed this:</p>
+    <blockquote class="pledge" id="pledgeQuote">…</blockquote>
+    <p>The Gates Foundation, Wellcome, the UK Medical Research Council and NIHR, the Indian Council of Medical Research, Médecins Sans
+      Frontières and others signed that day. New Zealand's Health Research Council joined in 2020. Then the story left the news. The
+      statement's last line asked for public monitoring of results reporting; for the registries on this site, no public, trial-by-trial
+      monitor existed until now.</p>
+    <figure class="fig">
+      <figcaption><b>Figure 2.</b> The two largest signatories in these registries, on trials that ended after their own policy deadline.</figcaption>
       <div class="grid2" id="pledgeCards"></div>
-      <p class="small">Signatories had 12 months from signing to put a policy in place, so these count only trials that ended after that
-        deadline. <a href="funders.html">All signatories</a>.</p>
+    </figure>
+    <p class="source">Signatories had 12 months from signing to put a disclosure policy in place, so "after" counts only trials that ended
+      after that policy deadline. <a href="funders.html">Every signatory, measured against its own promise</a>.</p>
+  </div>
+</section>
 
-      <h3>Trials stopped early</h3>
-      <p class="small"><span data-k="stopped_early.pct_none">–</span>% have nothing found (<span data-k="stopped_early.none">–</span> of
-        <span data-k="stopped_early.due">–</span>), against <span data-k="headline.pct_none">–</span>% of trials that ran to completion.</p>
-      <div id="stoppedSeg"></div>
+<section id="s3">
+  <div class="wrap">
+    <h2><span class="n">3</span>Change since 2017</h2>
+    <div class="keyfigs three">
+      <div><div class="v" data-k="since_pledge.due">–</div><div class="l">trials completed from 2018 on, after the pledge, now past the deadline</div></div>
+      <div><div class="v"><span data-k="since_pledge.pct_registry">–</span>%</div><div class="l">of them posted results in a registry (<span data-k="since_pledge.registry">–</span> trials)</div></div>
+      <div class="hl"><div class="v" data-k="since_pledge.none">–</div><div class="l"><span data-k="since_pledge.pct_none">–</span>% with nothing found, with <span data-k="participants_since_pledge.none">–</span> volunteers in the interventional ones</div></div>
+    </div>
+    <figure class="fig">
+      <figcaption><b>Figure 3.</b> Completed trials by year of completion, share in each category. Years with fewer than 20 trials are left out.</figcaption>
+      <div id="trendLegend"></div>
+      <div class="chart" id="trendChart"></div>
+      <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
+    </figure>
+    <p class="source">The most recent years have had the least time for a journal paper, so their "nothing found" share will fall a little;
+      the registry deadline has passed for all of them. <span id="trendNote"></span></p>
+  </div>
+</section>
 
-      <h3>By disease area</h3>
-      <p class="small">Share with nothing found, by the registry's condition category. The line marks the overall rate.</p>
+<section id="s4">
+  <div class="wrap">
+    <h2><span class="n">4</span>The people</h2>
+    <p>Each unreported trial asked people to accept risk for knowledge that never reached anyone.</p>
+    <div class="grid2">
+      <div>
+        <div class="bigfig" data-k="participants.none">–</div>
+        <p class="small">volunteers in completed interventional trials with nothing found, across <span data-k="participants.none_trials">–</span>
+          trials. Uses final enrolment where the registry has it (<span data-k="participants.final_share">–</span>% of trials counted), otherwise
+          the target. <span data-k="participants.trials_over_cap">–</span> trials with more than 5,000 participants, mostly population
+          campaigns, are left out, so this is a floor.</p>
+      </div>
+      <div>
+        <div class="bigfig"><span data-k="stopped_early.pct_none">–</span>%</div>
+        <p class="small">of trials that were stopped early have nothing found (<span data-k="stopped_early.none">–</span> of
+          <span data-k="stopped_early.due">–</span>), against <span data-k="headline.pct_none">–</span>% of trials that ran to completion.
+          Trials stop early for futility, harm or slow recruitment, and each reason is something the next trial needs to know.</p>
+        <figure class="fig"><figcaption><b>Figure 4.</b> Trials stopped early, by what we found.</figcaption><div id="stoppedSeg"></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <h2><span class="n">5</span>Disease areas</h2>
+    <p>Where the missing results are. Each registry uses its own condition categories, so they are shown separately.</p>
+    <figure class="fig">
+      <figcaption><b>Figure 5.</b> Share of completed trials with nothing found, by condition category (a trial can sit in more than one).
+        The vertical line marks the registry's overall rate. Categories with fewer than 20 trials are left out; the 15 highest are shown.</figcaption>
       <div id="condBars"></div>
+    </figure>
+  </div>
+</section>
 
-      <div class="grid2">
-        <div><h3>By sponsor type</h3><div id="typeBars"></div></div>
-        <div><h3>By phase</h3><div id="phaseBars"></div></div>
-      </div>
+<section id="s6">
+  <div class="wrap">
+    <h2><span class="n">6</span>Sponsor types and phases</h2>
+    <div class="grid2">
+      <figure class="fig">
+        <figcaption><b>Figure 6.</b> Share with nothing found, by sponsor type. Industry sponsors here are often contract research
+          organisations running early-phase studies for overseas companies.</figcaption>
+        <div id="typeBars"></div>
+      </figure>
+      <figure class="fig">
+        <figcaption><b>Figure 7.</b> Share with nothing found, by trial phase. Early-phase trials report least: phase 1 trials have weaker
+          reporting norms, but the WHO statement covers every trial.</figcaption>
+        <div id="phaseBars"></div>
+      </figure>
+    </div>
+  </div>
+</section>
 
-      <div id="compare" hidden>
-        <h3>The two registries</h3>
-        <div class="tablewrap"><table id="compareTable"></table></div>
-      </div>
+<section id="compare" hidden>
+  <div class="wrap">
+    <h2><span class="n">7</span>The two registries</h2>
+    <p>Each registry is measured with the same 12-month rule. Their reporting tools differ, so compare with care: see
+      <a href="method.html#registries">how each registry records results</a>.</p>
+    <div class="tablewrap"><table id="compareTable"></table></div>
+  </div>
+</section>
 
-      <h3>The literature search</h3>
-      <div class="grid3" id="searchCards"></div>
-    </details>
+<section id="s8">
+  <div class="wrap">
+    <h2><span class="n">8</span>The literature search</h2>
+    <p>Before calling any trial "nothing found", we searched the literature for every trial's registration number.</p>
+    <div class="keyfigs three" id="searchCards"></div>
+    <p class="source">Articles count as a trial's results only if they are not a review or protocol and were published no earlier than the
+      year the trial ended. <a href="method.html#literature">Details</a>.</p>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <h2>Explore the data</h2>
+    <div class="links">
+      <a href="trials.html"><b>Look up a trial</b><span>Search any of the 35,000+ due trials and see exactly what was checked.</span></a>
+      <a href="sponsors.html"><b>Sponsors</b><span>Every sponsor with 10 or more due trials, with a report card for each.</span></a>
+      <a href="funders.html"><b>Funders</b><span>Each signatory of the 2017 statement, measured against its own promise.</span></a>
+      <a href="act.html"><b>Take action</b><span>What participants, sponsors, funders and journalists can do.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <h2>Cite this</h2>
+    <p class="citeline" id="citeLine">Results Owed: completed clinical trials without public results on ANZCTR and ISRCTN.</p>
   </div>
 </section>
 
@@ -112,12 +207,39 @@ RO.boot(async summary => {
   $("pledgeQuote").innerHTML = esc(pledge).replace(esc(last), `<mark>${esc(last)}</mark>`) +
     `<footer>Joint statement on public disclosure of results from clinical trials, 18 May 2017. <a href="${esc(summary.funders.source)}">WHO</a></footer>`;
 
+  const snap = Object.values(summary.registries).map(x => x.snapshot_date).sort().pop();
+  $("snapDate").textContent = new Date(snap + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  $("citeLine").textContent = `Results Owed. Completed clinical trials without public results on ANZCTR and ISRCTN. Data snapshot ${snap}. ${location.origin}${location.pathname.replace(/index\.html$/, "")}`;
+  let val = null;
+  try { val = await RO.load("validation"); } catch (e) {}
+
+  function findings(r, b) {
+    const h = b.headline, sp = b.since_pledge, se = b.stopped_early;
+    const items = [
+      `<b>${fmt(h.none)} of ${fmt(h.due)}</b> completed trials (${pct(h.pct_none)}) have no results in a registry and no paper we could find.`,
+      `<b>${pct(Math.round((100 - h.pct_registry) * 10) / 10)}</b> have no results posted in a registry, which is what the 2017 pledge asked for.`,
+      `Since the pledge, <b>${fmt(sp.none)}</b> trials completed from 2018 on have nothing found (${pct(sp.pct_none)}), against ${pct(h.pct_none)} across all years.`,
+      `<b>${fmt(b.participants.none)}</b> people volunteered for the trials with nothing found.`,
+      `Trials stopped early are the least reported: <b>${pct(se.pct_none)}</b> have nothing found.`,
+    ];
+    if (val) {
+      const regs = r === "all" ? Object.keys(val.registries) : [r];
+      const v = regs.map(n => val.registries[n]).filter(Boolean);
+      if (v.length) {
+        const lo = Math.min(...v.map(x => x.pct)), hi = Math.max(...v.map(x => x.pct));
+        items.push(`A validation sample of ${v[0].sample} trials per registry found a paper we had missed for <b>${lo === hi ? pct(lo) : `${pct(lo)}–${pct(hi)}`}</b> of "nothing found" trials. <a href="method.html#validation">Details</a>.`);
+      }
+    }
+    $("findings").innerHTML = items.map(x => `<li>${x}</li>`).join("");
+  }
+
   function draw() {
     const r = RO.registry(), b = RO.block(summary, r);
     RO.fill(document, b);
     const h = b.headline;
     $("noRegPct").textContent = pct(Math.round((100 - h.pct_registry) * 10) / 10);
     $("noRegN").textContent = fmt(h.due - h.registry);
+    findings(r, b);
     $("heroSeg").replaceChildren(RO.segBar(h, { title: "Completed trials past the deadline" }));
     $("stoppedSeg").replaceChildren(RO.segBar(b.stopped_early, { title: "Trials stopped early" }));
 
@@ -178,7 +300,7 @@ RO.boot(async summary => {
       [fmt(e.lit_results), "completed trials have an article carrying their ID that plausibly reports results"],
       [fmt(e.rescued_by_search), "of those were found only by our search: the registry showed nothing for them"],
       [fmt(e.lit_other_only), "more had only reviews, protocols or earlier papers mentioning them, which we did not count as results"],
-    ].map(([v, l]) => `<div class="stat"><div class="value">${v}</div><div class="note">${l}</div></div>`).join("");
+    ].map(([v, l]) => `<div><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   }
   draw();
   document.addEventListener("ro:registry", draw);

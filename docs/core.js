@@ -63,10 +63,9 @@ const RO = (() => {
     const hdr = document.createElement("header");
     hdr.className = "site";
     hdr.innerHTML = `<a class="skip" href="#main">Skip to content</a><div class="wrap">
-      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Results Owed<small>Clinical trial results tracker</small></a>
+      <a class="brand" href="index.html">Results Owed</a>
       <nav class="main" aria-label="Main">${PAGES.map(([h, l]) =>
         `<a href="${h}${location.search}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
-      ${here === "trials.html" ? "" : `<a class="navcta" href="trials.html">Look up your trial</a>`}
     </div>`;
     document.body.prepend(hdr);
     // keep ?r= when navigating
@@ -81,7 +80,7 @@ const RO = (() => {
     ftr.className = "site";
     const regs = summary ? Object.values(summary.registries) : [];
     ftr.innerHTML = `<div class="wrap"><div class="cols">
-      <div><b class="fbrand"><i></i>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
+      <div><b>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
         WHO's 2017 joint statement. Not affiliated with any registry, the WHO or any funder.</div>
       <div><b>Data</b><br>${regs.map(m => `${esc(m.long_name)}: snapshot ${esc(m.snapshot_date)}`).join("<br>")}
         <br>Literature: PubMed, Europe PMC and PubMed Central.<br><a href="method.html#downloads">Download the data</a></div>
@@ -304,7 +303,7 @@ const RO = (() => {
         `<div class="wrap callout warn">Couldn't load the data files. If you opened this page from disk, serve the folder instead: <code>python3 -m http.server -d docs</code>.</div>`);
       return;
     }
-    try { await fn(summary); reveal(); } catch (e) {
+    try { await fn(summary); } catch (e) {
       console.error(e);
       document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="wrap callout warn">Something went wrong drawing this page: ${esc(e.message)}</div>`);
     }

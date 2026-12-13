@@ -11,208 +11,92 @@
 <meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ec4647'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,650;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="main">
 
-<section class="hero">
+<section class="intro">
   <div class="wrap">
-    <p class="eyebrow"><span class="live"><i></i>Live tracker</span> After the headlines · ANZCTR + ISRCTN</p>
-    <h1>In 2017, the world's biggest health research funders promised every trial's results within a year, and public monitoring to prove it.<span class="h1-tail"> Here is that monitoring.</span></h1>
-    <div class="hero-stat">
-      <div class="bignum num" id="bigNone" data-k="headline.none">–</div>
-      <p class="bigcap">completed clinical trials with <em>no results found anywhere</em>, more than a year after they ended.
-        Out of <b data-k="headline.due">–</b> past the deadline, with <b data-k="participants.none">–</b> volunteers enrolled in them.</p>
-    </div>
-    <figure class="dotfield" aria-label="Every completed trial past the deadline, one dot per ten trials, coloured by what we found">
-      <canvas id="dots" role="img"></canvas>
-      <figcaption>
-        <span><i class="sw bg-registry"></i>Results in a registry <b id="dRegistry">–</b></span>
-        <span><i class="sw bg-paper"></i>Paper only <b id="dPaper">–</b></span>
-        <span><i class="sw bg-none"></i>Nothing found <b id="dNone">–</b></span>
-        <span class="muted">Each dot is 10 trials</span>
-      </figcaption>
-    </figure>
-    <div class="hero-actions">
-      <form class="herosearch" action="trials.html" role="search">
-        <label class="visually-hidden" for="heroQ">Search trials</label>
-        <input id="heroQ" name="q" type="search" placeholder="Took part in a trial? Search its ID (ACTRN…, ISRCTN…), title or sponsor" autocomplete="off">
-        <button type="submit">Look it up</button>
-      </form>
-      <div id="regbar"></div>
-    </div>
+    <p class="kicker">ANZCTR and ISRCTN registries · rebuilt weekly</p>
+    <h1><span class="red" data-k="headline.none">–</span> completed clinical trials have no results anywhere.</h1>
+    <p class="lede">That is <span data-k="headline.pct_none">–</span>% of the <span data-k="headline.due">–</span> trials more than a year past
+      completion. In 2017 the world's largest health research funders promised results within 12 months.
+      <span data-k="participants.none">–</span> people volunteered for these trials.</p>
+    <form class="search" action="trials.html" role="search">
+      <label class="visually-hidden" for="heroQ">Search trials</label>
+      <input id="heroQ" name="q" type="search" placeholder="Search a trial by ID, title or sponsor" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div id="regbar"></div>
   </div>
 </section>
 
-<section class="after-hero">
+<section>
   <div class="wrap">
-    <p class="lede">
-      Trials that finish and never report their results distort the evidence doctors rely on, and break a promise to
-      the people who volunteered for them. The US and EU have public trackers for this. Two other major registries,
-      the <b>Australian New Zealand Clinical Trials Registry</b> and the international <b>ISRCTN</b> registry, had no
-      live, trial-by-trial tracker we could find. This is one.
-    </p>
-    <div class="tiles">
-      <div class="card tile">
-        <div class="label">Completed trials more than a year past their end</div>
-        <div class="value" data-k="headline.due">–</div>
-        <div class="note">The WHO statement's 12-month deadline has passed for every one</div>
-      </div>
-      <div class="card tile">
-        <div class="label">Have no results posted in a registry</div>
-        <div class="value"><span id="noRegPct">–</span></div>
-        <div class="note"><span id="noRegN">–</span> trials, the registry being where funders pledged results would go</div>
-      </div>
-      <div class="card tile alert">
-        <div class="label">Have no results we could find anywhere</div>
-        <div class="value"><span data-k="headline.none">–</span></div>
-        <div class="note"><span data-k="headline.pct_none">–</span>% of completed trials: nothing in the registry or on ClinicalTrials.gov, and no paper carrying the trial's ID in PubMed, Europe PMC or PubMed Central full text</div>
-      </div>
-      <div class="card tile alert">
-        <div class="label">People who volunteered for those trials</div>
-        <div class="value" data-k="participants.none">–</div>
-        <div class="note">Enrolled in <span data-k="participants.none_trials">–</span> interventional trials with nothing found (trials of over 5,000 left out)</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="small" style="margin-bottom:8px">All <span data-k="headline.due">–</span> completed trials past the deadline</div>
-      <div id="heroSeg"></div>
-    </div>
-    <div class="callout">
-      <b>What "nothing found" means.</b> Nothing in the registry (or on ClinicalTrials.gov, if the trial is registered there too), and no article we could link to the trial through its
-      registration number, after searching the registry's own links, PubMed, Europe PMC and the full text of PubMed Central. It does <b>not</b> prove results were hidden: a paper that never prints its trial ID is invisible to this
-      method. Every judgement call is made in the trial's favour, so these figures are floors.
-      <a href="method.html">How it works</a> · <a href="method.html#validation">How often we're wrong</a>.
-    </div>
-  </div>
-</section>
-
-<section id="promise">
-  <div class="wrap">
-    <p class="kicker"><span class="secnum">01</span>The promise</p>
-    <h2>On 18 May 2017, the WHO said about half of all clinical trials go unreported. Funders signed this:</h2>
-    <blockquote class="pledge" id="pledgeQuote">…</blockquote>
-    <p>
-      The Gates Foundation, Wellcome, the UK Medical Research Council and NIHR, the Indian Council of Medical Research,
-      Médecins Sans Frontières and others signed that day. New Zealand's Health Research Council joined in 2020.
-      Then the story left the news. The statement's last line asked for public monitoring of results reporting; for the
-      registries on this site, no public, trial-by-trial monitor existed until now.
-    </p>
-    <div class="grid2" id="pledgeCards"></div>
-    <p class="small">Signatories had 12 months from signing to put a disclosure policy in place, so "after" counts only trials that
-      ended after that policy deadline. <a href="funders.html">Every signatory, measured against its own promise</a>.</p>
-  </div>
-</section>
-
-<section id="people">
-  <div class="wrap">
-    <p class="kicker"><span class="secnum">02</span>The people</p>
-    <h2>Each unreported trial asked people to accept risk for knowledge that never reached anyone</h2>
-    <div class="grid2">
-      <div class="card">
-        <div class="small">Volunteers in completed interventional trials with nothing found</div>
-        <div class="serif" style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0" data-k="participants.none">–</div>
-        <p class="small" style="margin:0">Across <span data-k="participants.none_trials">–</span> trials. Uses final enrolment where the registry has it
-          (<span data-k="participants.final_share">–</span>% of trials counted), otherwise the target. <span data-k="participants.trials_over_cap">–</span>
-          trials with more than 5,000 participants, mostly population campaigns, are left out, so this is a floor.</p>
-      </div>
-      <div class="card">
-        <div class="small">Trials that were stopped early</div>
-        <div class="serif" style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0"><span data-k="stopped_early.pct_none">–</span>%</div>
-        <p class="small" style="margin:0">have nothing found (<span data-k="stopped_early.none">–</span> of <span data-k="stopped_early.due">–</span>), against
-          <span data-k="headline.pct_none">–</span>% of trials that ran to completion. Trials stop early for futility, harm, or slow
-          recruitment, and each reason is something the next trial needs to know.</p>
-        <div id="stoppedSeg" style="margin-top:12px"></div>
-      </div>
-    </div>
+    <h2>What we found</h2>
+    <div id="heroSeg"></div>
+    <p class="small"><span id="noRegPct">–</span> (<span id="noRegN">–</span> trials) have no results in a registry, where funders pledged
+      results would go. "Nothing found" means no registry results and no paper carrying the trial's ID in PubMed, Europe PMC or
+      PubMed Central. It does not prove results were hidden, so the figure is a floor. <a href="method.html">Method</a> ·
+      <a href="method.html#validation">How often it's wrong</a></p>
   </div>
 </section>
 
 <section id="trend">
   <div class="wrap">
-    <p class="kicker"><span class="secnum">03</span>Over time</p>
-    <h2>Has anything changed since the headlines?</h2>
-    <p class="sub">Completed trials by year of completion, share in each tier. Years with fewer than 20 trials are left out. The most
-      recent years have had the least time for a journal paper, so their "nothing found" share will fall a little; the registry deadline
-      has passed for all of them.</p>
-    <div class="tiles" style="margin-bottom:16px">
-      <div class="card tile"><div class="label">Trials completed 2018 on, now past the deadline</div>
-        <div class="value" data-k="since_pledge.due">–</div><div class="note">every one finished after the funders' pledge</div></div>
-      <div class="card tile"><div class="label">Of those, posted results in a registry</div>
-        <div class="value"><span data-k="since_pledge.pct_registry">–</span>%</div><div class="note"><span data-k="since_pledge.registry">–</span> trials</div></div>
-      <div class="card tile alert"><div class="label">Of those, nothing found anywhere</div>
-        <div class="value" data-k="since_pledge.none">–</div><div class="note"><span data-k="since_pledge.pct_none">–</span>% of them, with
-        <span data-k="participants_since_pledge.none">–</span> volunteers in the interventional ones</div></div>
-    </div>
-    <div class="card">
-      <div id="trendLegend"></div>
-      <div class="chart" id="trendChart"></div>
-      <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
-    </div>
+    <h2>Has it improved since 2017?</h2>
+    <p class="small">Of <span data-k="since_pledge.due">–</span> trials completed from 2018 on, <span data-k="since_pledge.pct_registry">–</span>%
+      posted results in a registry and <b><span data-k="since_pledge.none">–</span> (<span data-k="since_pledge.pct_none">–</span>%)</b> have nothing found.</p>
+    <div id="trendLegend"></div>
+    <div class="chart" id="trendChart"></div>
+    <details><summary>Show as a table</summary><div class="tablewrap" id="trendTable"></div></details>
     <p class="small" id="trendNote"></p>
   </div>
 </section>
 
-<section id="conditions">
-  <div class="wrap">
-    <p class="kicker"><span class="secnum">04</span>By disease area</p>
-    <h2>Where the missing results are</h2>
-    <p class="sub">Share of completed trials with nothing found, by the registry's condition category (a trial can sit in more than one).
-      The vertical line marks the overall rate. Categories with fewer than 20 trials are left out; the 15 worst are shown.</p>
-    <div id="condBars"></div>
+<section>
+  <div class="wrap links">
+    <a href="trials.html"><b>Look up a trial</b><span>Took part in one? See what was found.</span></a>
+    <a href="sponsors.html"><b>Sponsors</b><span>Who owes the most results.</span></a>
+    <a href="funders.html"><b>Funders</b><span>Each signatory against its own promise.</span></a>
+    <a href="act.html"><b>Take action</b><span>How to get results posted.</span></a>
   </div>
 </section>
 
-<section id="sponsortypes">
+<section class="more">
   <div class="wrap">
-    <div class="grid2">
-      <div>
-        <p class="kicker">By sponsor type</p>
-        <h2>Who sponsors the trials with nothing found</h2>
-        <p class="sub">Share with nothing found. Industry sponsors here are often contract research organisations running early-phase
-          studies for overseas companies.</p>
-        <div class="card"><div id="typeBars"></div></div>
+    <details id="moreDetail">
+      <summary>More detail</summary>
+
+      <h3>The pledge</h3>
+      <blockquote class="pledge" id="pledgeQuote">…</blockquote>
+      <div class="grid2" id="pledgeCards"></div>
+      <p class="small">Signatories had 12 months from signing to put a policy in place, so these count only trials that ended after that
+        deadline. <a href="funders.html">All signatories</a>.</p>
+
+      <h3>Trials stopped early</h3>
+      <p class="small"><span data-k="stopped_early.pct_none">–</span>% have nothing found (<span data-k="stopped_early.none">–</span> of
+        <span data-k="stopped_early.due">–</span>), against <span data-k="headline.pct_none">–</span>% of trials that ran to completion.</p>
+      <div id="stoppedSeg"></div>
+
+      <h3>By disease area</h3>
+      <p class="small">Share with nothing found, by the registry's condition category. The line marks the overall rate.</p>
+      <div id="condBars"></div>
+
+      <div class="grid2">
+        <div><h3>By sponsor type</h3><div id="typeBars"></div></div>
+        <div><h3>By phase</h3><div id="phaseBars"></div></div>
       </div>
-      <div>
-        <p class="kicker">By phase</p>
-        <h2>Early-phase trials report least</h2>
-        <p class="sub">Share with nothing found, by trial phase. Phase 1 trials have weaker reporting norms, but the WHO statement covers
-          every trial.</p>
-        <div class="card"><div id="phaseBars"></div></div>
+
+      <div id="compare" hidden>
+        <h3>The two registries</h3>
+        <div class="tablewrap"><table id="compareTable"></table></div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section id="compare" hidden>
-  <div class="wrap">
-    <p class="kicker">Registries compared</p>
-    <h2>Two registries, same rule</h2>
-    <p class="sub">Each registry is measured with the same 12-month rule. Their reporting tools differ, so compare with care: see
-      <a href="method.html#registries">how each registry records results</a>.</p>
-    <div class="tablewrap"><table id="compareTable"></table></div>
-  </div>
-</section>
-
-<section id="search">
-  <div class="wrap">
-    <p class="kicker">Before we called anything "nothing found"</p>
-    <h2>We searched the literature for every trial ID</h2>
-    <div class="grid3" id="searchCards"></div>
-    <p class="small">Articles are only counted as a trial's results if they are not a review or protocol and were published no earlier than the
-      year the trial ended. <a href="method.html#literature">Details</a>.</p>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap grid3">
-    <a class="card" href="sponsors.html" style="text-decoration:none;color:inherit"><p class="kicker">Sponsors</p><b>Which organisations owe the most results</b><p class="small">Ranked tables and a report card for every sponsor with 10 or more due trials.</p></a>
-    <a class="card" href="trials.html" style="text-decoration:none;color:inherit"><p class="kicker">Took part in a trial?</p><b>Look up any trial by ID, title or sponsor</b><p class="small">See what we found, and what you can ask for.</p></a>
-    <a class="card" href="act.html" style="text-decoration:none;color:inherit"><p class="kicker">Take action</p><b>Sponsors can fix their record in minutes</b><p class="small">Step-by-step guides, and what participants, funders and journalists can do.</p></a>
+      <h3>The literature search</h3>
+      <div class="grid3" id="searchCards"></div>
+    </details>
   </div>
 </section>
 
@@ -228,48 +112,6 @@ RO.boot(async summary => {
   $("pledgeQuote").innerHTML = esc(pledge).replace(esc(last), `<mark>${esc(last)}</mark>`) +
     `<footer>Joint statement on public disclosure of results from clinical trials, 18 May 2017. <a href="${esc(summary.funders.source)}">WHO</a></footer>`;
 
-  // ---- hero dot field: one dot per 10 trials, filled column by column so each tier forms a block
-  const cv = $("dots"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let dotsH = null, anim = 0;
-  function drawDots(h, still = false) {
-    dotsH = h; lastW = cv.clientWidth;
-    $("dRegistry").textContent = fmt(h.registry); $("dPaper").textContent = fmt(h.paper_only); $("dNone").textContent = fmt(h.none);
-    cancelAnimationFrame(anim);
-    const css = getComputedStyle(document.documentElement);
-    const col = { registry: css.getPropertyValue("--t-registry").trim(), paper_only: css.getPropertyValue("--t-paper").trim(), none: css.getPropertyValue("--t-none").trim() };
-    const w = cv.clientWidth, dpr = window.devicePixelRatio || 1;
-    const n = Math.round(h.due / 10);
-    let rows = w < 560 ? 14 : 22, cols = Math.ceil(n / rows);
-    if (w / cols < 3.4) { cols = Math.floor(w / 3.4); rows = Math.ceil(n / cols); }  // narrow screens: more rows, never crop
-    const pitch = Math.min(9, w / cols), r = Math.max(1, pitch * 0.36);
-    const H = Math.ceil(rows * pitch);
-    cv.width = w * dpr; cv.height = H * dpr; cv.style.height = H + "px";
-    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cuts = [["registry", Math.round(h.registry / 10)], ["paper_only", Math.round(h.paper_only / 10)]];
-    const tierOf = i => i < cuts[0][1] ? "registry" : i < cuts[0][1] + cuts[1][1] ? "paper_only" : "none";
-    const x0 = (w - cols * pitch) / 2;
-    const paint = upto => {
-      ctx.clearRect(0, 0, w, H);
-      for (let i = 0; i < Math.min(n, upto); i++) {
-        const c = Math.floor(i / rows), rr = i % rows;
-        ctx.fillStyle = col[tierOf(i)];
-        ctx.beginPath(); ctx.arc(x0 + c * pitch + pitch / 2, rr * pitch + pitch / 2, r, 0, 6.283); ctx.fill();
-      }
-    };
-    if (reduce || still) { paint(n); return; }
-    const t0 = performance.now(), dur = 1400;
-    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); paint(Math.ceil(n * e)); if (k < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
-    countUp($("bigNone"), h.none, dur);
-  }
-  function countUp(el, to, dur) {
-    if (reduce) return;
-    const t0 = performance.now(), tok = el._tok = {};
-    const step = t => { if (el._tok !== tok) return; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }
-  let rz, lastW = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (dotsH && cv.clientWidth !== lastW) drawDots(dotsH, true); }, 150); });
-
   function draw() {
     const r = RO.registry(), b = RO.block(summary, r);
     RO.fill(document, b);
@@ -277,7 +119,6 @@ RO.boot(async summary => {
     $("noRegPct").textContent = pct(Math.round((100 - h.pct_registry) * 10) / 10);
     $("noRegN").textContent = fmt(h.due - h.registry);
     $("heroSeg").replaceChildren(RO.segBar(h, { title: "Completed trials past the deadline" }));
-    drawDots(h);
     $("stoppedSeg").replaceChildren(RO.segBar(b.stopped_early, { title: "Trials stopped early" }));
 
     // pledge cards: biggest signatories present in this registry selection
@@ -286,8 +127,8 @@ RO.boot(async summary => {
     $("pledgeCards").innerHTML = "";
     cards.forEach(s => {
       const c = document.createElement("div");
-      c.className = "card";
-      c.innerHTML = `<p class="kicker">${esc(s.funder)}</p>
+      c.className = "block";
+      c.innerHTML = `<p><b>${esc(s.funder)}</b></p>
         <p style="margin:0 0 10px">Signed ${esc(s.joined)}. Of <b>${fmt(s.after.due)}</b> trials it funded that ended after its
         policy deadline (${esc(s.policy_deadline)}), <b>${fmt(s.after.registry)} (${pct(s.after.pct_registry)})</b> posted results in the
         registry, and <b>${fmt(s.after.none)}</b> have nothing found anywhere.</p>`;
@@ -311,8 +152,8 @@ RO.boot(async summary => {
     regs.forEach(n => {
       const x = summary.registries[n]; if (!x) return;
       const card = document.createElement("div");
-      card.className = "card"; card.style.marginBottom = "16px";
-      if (regs.length > 1) card.innerHTML = `<p class="kicker" style="margin-top:0">${esc(n)} · line at ${pct(x.headline.pct_none)}</p>`;
+      card.className = "block";
+      if (regs.length > 1) card.innerHTML = `<p class="small"><b>${esc(n)}</b> · line at ${pct(x.headline.pct_none)}</p>`;
       const box = document.createElement("div"); card.appendChild(box);
       $("condBars").appendChild(card);
       RO.hbars(box, [...x.by_condition].sort((a, c) => c.pct_none - a.pct_none).slice(0, 15), { ref: x.headline.pct_none });
@@ -337,7 +178,7 @@ RO.boot(async summary => {
       [fmt(e.lit_results), "completed trials have an article carrying their ID that plausibly reports results"],
       [fmt(e.rescued_by_search), "of those were found only by our search: the registry showed nothing for them"],
       [fmt(e.lit_other_only), "more had only reviews, protocols or earlier papers mentioning them, which we did not count as results"],
-    ].map(([v, l]) => `<div class="card tile"><div class="value">${v}</div><div class="note">${l}</div></div>`).join("");
+    ].map(([v, l]) => `<div class="stat"><div class="value">${v}</div><div class="note">${l}</div></div>`).join("");
   }
   draw();
   document.addEventListener("ro:registry", draw);

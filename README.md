@@ -177,6 +177,12 @@ a live monitor and its history is kept in git.
 | Commercial disclosure vendors | Many registries | Private and paid, sold to the sponsors being measured |
 | WHO ICTRP | Aggregates registries | A search portal, not a compliance tracker |
 
+## Licence
+
+Code: MIT (see `LICENSE`). Derived data in `docs/data/` and `data/`: CC BY 4.0, credit "Results Owed
+(https://results-owed.pages.dev)". Registry text from ANZCTR and ISRCTN records stays under those registries'
+own terms.
+
 ## Declarations
 
 - **Pre-kickoff work:** on 10 Dec 2026 a feasibility dry run checked that the ANZCTR export and the

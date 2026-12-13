@@ -152,7 +152,15 @@ RO.boot(async summary => {
       <tbody id="owedBody"></tbody></table></div>
       <p style="margin-top:16px"><button type="button" id="copyLink">Copy link to this report card</button>
       <a class="btn" href="act.html#sponsors">How this sponsor can fix it</a>
-      <a class="btn" href="trials.html?sponsor=${encodeURIComponent(s.sponsor)}${multi ? `&r=${s.reg}` : ""}">All this sponsor's trials</a></p>`;
+      <a class="btn" href="trials.html?sponsor=${encodeURIComponent(s.sponsor)}${multi ? `&r=${s.reg}` : ""}">All this sponsor's trials</a>
+      <button type="button" id="draftLetter">Draft a letter to this sponsor</button></p>
+      <div id="letterBox" hidden>
+        <p class="small">A neutral, factual letter listing this sponsor's trials with nothing found, newest first. Nothing is sent from
+          this site: copy it, check the list, and send it yourself. Give the sponsor a fair chance to reply: some trials may have
+          results we could not find.</p>
+        <textarea id="letterText" rows="16" style="width:100%;font:13px/1.5 ui-monospace,Menlo,monospace" readonly></textarea>
+        <p><button type="button" id="copyLetter">Copy letter</button></p>
+      </div>`;
     $("cardSeg").appendChild(RO.segBar(s, { title: s.sponsor }));
     if (yr.length > 2) { RO.legend($("cardLegend")); RO.yearChart($("cardChart"), yr); }
     const body = $("owedBody");
@@ -163,6 +171,29 @@ RO.boot(async summary => {
       body.appendChild(tr);
     });
     if (owed.length > 200) body.insertAdjacentHTML("beforeend", `<tr><td colspan="4" class="small">…and ${owed.length - 200} more in the full list.</td></tr>`);
+    $("draftLetter").onclick = () => {
+      const recent = [...owed].sort((a, b) => a[I.months_since] - b[I.months_since]);
+      const shown = recent.slice(0, 40);
+      const since = s.recent && s.recent.due ? `Of the ${fmt(s.recent.due)} completed since the start of 2018, after the joint statement, ${fmt(s.recent.none)} (${pct(s.recent.pct_none)}) have nothing found.` : "";
+      $("letterText").value = [
+        `To: ${s.sponsor}`, `Re: results of completed clinical trials registered on ${s.reg}`, "",
+        "Dear colleagues,", "",
+        `I am writing about clinical trials that list your organisation as the primary sponsor on the ${s.reg} registry.`,
+        `For ${fmt(s.none)} of your ${fmt(s.due)} trials that finished more than 12 months ago, I could not find results: none are posted in the registry (or on ClinicalTrials.gov where the trial is also registered there), and no published article carrying the trial's registration number turned up in PubMed, Europe PMC or the full text of PubMed Central. ${since}`,
+        "",
+        "The World Health Organization's 2017 joint statement on public disclosure of results from clinical trials, signed by many of the world's largest research funders, expects results within 12 months of a trial's primary completion. A short results summary in the registry record meets that expectation and does not prevent later journal publication.",
+        "",
+        `The trials, most recently completed first${owed.length > shown.length ? ` (the ${shown.length} most recent of ${fmt(owed.length)})` : ""}:`, "",
+        ...shown.map(r => `- ${r[I.trial_id]} (completed ${r[I.completion]}): ${r[I.title]}\n  ${r[I.url]}`),
+        "",
+        "Could you let me know whether results for these trials are available anywhere, and if not, whether you plan to post them? If results exist that I have missed, adding the publication or a results summary to the registry record would help everyone who looks for them.",
+        "",
+        `The full list and method are public: ${link.href}`,
+        "", "Yours sincerely,", "[Your name]",
+      ].join("\n");
+      $("letterBox").hidden = false;
+    };
+    $("copyLetter").onclick = async () => { try { await navigator.clipboard.writeText($("letterText").value); $("copyLetter").textContent = "Copied"; } catch { $("letterText").select(); } };
     $("cardInner").querySelector(".close").onclick = () => $("card").close();
     $("copyLink").onclick = async () => { try { await navigator.clipboard.writeText(link.href); $("copyLink").textContent = "Link copied"; } catch { prompt("Copy this link", link.href); } };
     history.replaceState(null, "", link);

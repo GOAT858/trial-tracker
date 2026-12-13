@@ -96,7 +96,11 @@ def load():
         "sponsor_country": "",
         "status": status,
         "due_status": due_status,
-        "phase": r["phase"].replace({"": "Not stated", "Not Specified": "Not stated"}).fillna("Not stated"),
+        # ANZCTR's labels, so the two registries share one phase vocabulary.
+        "phase": r["phase"].replace({"": "Not stated", "Not Specified": "Not stated", "Not Applicable": "Not Applicable",
+                                     "Phase I": "Phase 1", "Phase II": "Phase 2", "Phase III": "Phase 3", "Phase IV": "Phase 4",
+                                     "Phase I/II": "Phase 1 / Phase 2", "Phase II/III": "Phase 2 / Phase 3",
+                                     "Phase III/IV": "Phase 3 / Phase 4"}).fillna("Not stated"),
         "study_type": design.where(design != "", "Not stated"),
         "pc": end,
         "pc_source": "overall end date",

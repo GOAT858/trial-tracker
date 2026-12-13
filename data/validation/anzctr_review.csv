@@ -1,0 +1,55 @@
+trial_id,pmid,match,note
+ACTRN12615000309583,43108369,no,Different study (title/abstract read).
+ACTRN12615000309583,41546609,no,Different study (title/abstract read).
+ACTRN12615000309583,40329845,no,Different study (title/abstract read).
+ACTRN12615000309583,39937834,no,Different study (title/abstract read).
+ACTRN12615000309583,39476476,no,Different study (title/abstract read).
+ACTRN12615000062527,42096377,no,Different study (title/abstract read).
+ACTRN12610000881033,37979594,no,Different study (title/abstract read).
+ACTRN12610000881033,33211712,no,Different study (title/abstract read).
+ACTRN12610000881033,30587297,no,Different study (title/abstract read).
+ACTRN12610000881033,30290825,no,"Different trial: Papua New Guinea, not Myanmar."
+ACTRN12610000881033,28480232,no,Different study (title/abstract read).
+ACTRN12616000030471,32143634,no,Different study (title/abstract read).
+ACTRN12617001150336,30045043,yes,"Same study and site (simethicone in rinse water, polyp detection); reported as a cohort study."
+ACTRN12619000682145,39634033,no,Different study (title/abstract read).
+ACTRN12619000682145,36205225,no,Different study (title/abstract read).
+ACTRN12618001663246,42639814,no,Different study (title/abstract read).
+ACTRN12619001645145,40054598,no,Different study (title/abstract read).
+ACTRN12619001645145,36369781,yes,"Same title and design (genicular nerve block, placebo-controlled)."
+ACTRN12622000750785,40033694,no,Different study (title/abstract read).
+ACTRN12614001084673,43067361,no,Different study (title/abstract read).
+ACTRN12618000134224,34974414,no,Different study (title/abstract read).
+ACTRN12618000134224,33451328,no,Different study (title/abstract read).
+ACTRN12618001355268,41744146,no,Different study (title/abstract read).
+ACTRN12618001355268,40222585,no,Different study (title/abstract read).
+ACTRN12618001355268,37960306,no,Different study (title/abstract read).
+ACTRN12607000643471,37831150,no,Different study (title/abstract read).
+ACTRN12616001674426,41430613,no,Different study (title/abstract read).
+ACTRN12616001674426,31931825,no,Different study (title/abstract read).
+ACTRN12616001674426,29369954,no,Different study (title/abstract read).
+ACTRN12615001102561,30401663,no,Different study (title/abstract read).
+ACTRN12619001721190,35276812,no,Different study (title/abstract read).
+ACTRN12616000171415,36555959,no,Different study (title/abstract read).
+ACTRN12615001042538,28259039,yes,"Same title, same design; Australian step-training RCT."
+ACTRN12620000536965,43161860,no,Different study (title/abstract read).
+ACTRN12620000536965,43136089,no,Different drug (AJA001).
+ACTRN12620000536965,43004512,no,Different study (title/abstract read).
+ACTRN12620000536965,42638560,no,Different study (title/abstract read).
+ACTRN12620000536965,42594347,no,Different study (title/abstract read).
+ACTRN12621001083886,42985359,no,Different study (title/abstract read).
+ACTRN12621001083886,41958148,no,Different study (title/abstract read).
+ACTRN12621001083886,40523782,no,Different study (title/abstract read).
+ACTRN12621001083886,37228903,no,Different study (title/abstract read).
+ACTRN12621001083886,36449416,no,Different study (title/abstract read).
+ACTRN12622001067763,41532789,no,Different study (title/abstract read).
+ACTRN12622001067763,41422501,no,Different study (title/abstract read).
+ACTRN12622001067763,40952374,no,Different drug (xeruborbactam).
+ACTRN12622001067763,40304706,no,Different study (title/abstract read).
+ACTRN12622001067763,39960838,no,Different study (title/abstract read).
+ACTRN12615000474550,31285874,yes,Same title; paramedic-initiated helivac for primary PCI.
+ACTRN12607000170426,28427554,no,Different study (ATHENA-1).
+ACTRN12617000459325,36104702,no,Different study (title/abstract read).
+ACTRN12622001564741,42961310,no,Different study (title/abstract read).
+ACTRN12615000509561,40272843,no,Different study (title/abstract read).
+ACTRN12615000509561,35380488,no,Different study (title/abstract read).

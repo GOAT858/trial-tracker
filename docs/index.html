@@ -256,10 +256,10 @@ RO.boot(async summary => {
     $("compare").hidden = names.length < 2;
     if (names.length > 1) {
       $("compareTable").innerHTML = `<thead><tr><th>Registry</th><th class="num">Snapshot</th><th class="num">Trials due</th>
-        <th class="num">Registry results</th><th class="num">Paper only</th><th class="num">Nothing found</th><th class="num hide-sm">Volunteers, nothing found</th></tr></thead><tbody>` +
+        <th class="num">Registry results</th><th class="num">Paper only</th><th class="num">Nothing found</th><th class="num hide-sm">Nothing found, completed 2018 on</th><th class="num hide-sm">Volunteers, nothing found</th></tr></thead><tbody>` +
         names.map(n => { const x = summary.registries[n], hh = x.headline;
-          return `<tr><td><b>${esc(n)}</b><div class="small">${esc(x.long_name)}</div></td><td class="num">${esc(x.snapshot_date)}</td><td class="num">${fmt(hh.due)}</td>
-            <td class="num">${pct(hh.pct_registry)}</td><td class="num">${pct(hh.pct_paper_only)}</td><td class="num"><b>${pct(hh.pct_none)}</b> (${fmt(hh.none)})</td><td class="num hide-sm">${fmt(x.participants.none)}</td></tr>`; }).join("") +
+          return `<tr><td title="${esc(x.long_name)}"><b>${esc(n)}</b></td><td class="num">${esc(x.snapshot_date)}</td><td class="num">${fmt(hh.due)}</td>
+            <td class="num">${pct(hh.pct_registry)}</td><td class="num">${pct(hh.pct_paper_only)}</td><td class="num"><b>${pct(hh.pct_none)}</b> (${fmt(hh.none)})</td><td class="num hide-sm">${pct(x.since_pledge.pct_none)} (${fmt(x.since_pledge.none)})</td><td class="num hide-sm">${fmt(x.participants.none)}</td></tr>`; }).join("") +
         "</tbody>";
     }
 

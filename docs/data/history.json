@@ -23,18 +23,18 @@
    "ANZCTR": {
     "due": 11142,
     "registry": 2473,
-    "paper_only": 4694,
-    "none": 3975,
+    "paper_only": 4997,
+    "none": 3672,
     "pct_registry": 22.2,
-    "pct_none": 35.7
+    "pct_none": 33.0
    },
    "ISRCTN": {
     "due": 23904,
     "registry": 15823,
-    "paper_only": 140,
-    "none": 7941,
+    "paper_only": 460,
+    "none": 7621,
     "pct_registry": 66.2,
-    "pct_none": 33.2
+    "pct_none": 31.9
    }
   }
  }

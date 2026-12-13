@@ -23,7 +23,38 @@ that names trials. This project is that monitor, rebuilt from public data by scr
 
 ## What it found
 
-<!-- FIGURES -->
+Snapshots of 12 Dec 2026: every record on both registries (58,332 trials). The figures below cover
+completed trials whose primary completion was more than 12 months before the snapshot.
+
+| | ANZCTR | ISRCTN | Both |
+|---|---:|---:|---:|
+| Completed trials past the 12-month deadline | 11,142 | 23,904 | **35,046** |
+| Results in a registry | 22.2% | 66.2% | 52.2% |
+| No registry results, but a paper carrying the trial ID | 44.8% | 1.9% | 15.6% |
+| **Nothing found anywhere** | **3,672 (33.0%)** | **7,621 (31.9%)** | **11,293 (32.2%)** |
+| Volunteers in interventional trials with nothing found | 342,739 | 1,273,247 | **1,615,986** |
+| Completed 2018 on (after the pledge): nothing found | 2,121 (34.8%) | 3,315 (34.8%) | **5,436 (34.8%)** |
+| Stopped early: nothing found | 52.5% | 82.5% | 64.1% |
+
+- **After the headlines, nothing improved.** Trials completed since the pledge do no better than the
+  historical record: 34.8% have nothing found, against 32.2% across all years. On ANZCTR, registry
+  disclosure rose after the registry added a results section in late 2018, peaking at 36% for trials
+  completed in 2021. It has fallen every year since, to 23% for trials completed in 2024.
+- **The signatories, on their own terms.** Each is measured only on trials that ended after its policy
+  deadline (12 months after signing):
+  - **NIHR:** 77.6% of 1,685 trials have registry results.
+  - **Wellcome:** 68.6% of 159.
+  - **UK MRC:** 68.2% of 261.
+  - **Gates Foundation:** 62.5% of 64.
+  - **Health Research Council of New Zealand:** 33.8% of 74, with 23 trials having nothing found anywhere.
+- **Our own search mattered.** 1,284 trials moved out of "nothing found" only because of the PubMed, Europe PMC
+  and PubMed Central full-text search; the registries showed nothing for them. Another 29 had results only
+  on ClinicalTrials.gov.
+- **How often "nothing found" is wrong.** A random sample of 60 "nothing found" trials per registry was
+  searched by title instead of ID. A paper that reports the trial turned up for 4 of 60 on each registry
+  (6.7%, 95% CI 2.6–15.9%). So roughly 30% of due trials have no public results at all, and every one of
+  them still has no results in its registry. The review was done by the AI assistant that built the
+  site, not by independent humans. All decisions are in `data/validation/`.
 
 ## The site
 

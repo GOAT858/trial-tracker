@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T16:47:53",
+ "built": "2026-12-12T17:52:19",
  "registries": {
   "ANZCTR": {
    "name": "ANZCTR",
@@ -25,8 +25,8 @@
     "completed_no_date": 1819,
     "completed_not_yet_due": 277,
     "completed_date_in_future": 0,
-    "literature_links": 10973,
-    "literature_trials": 7119,
+    "literature_links": 11630,
+    "literature_trials": 7649,
     "names_nct": 102
    },
    "cutoff_date": "2025-12-12",
@@ -34,37 +34,37 @@
     "due": 11142,
     "registry": 2473,
     "pct_registry": 22.2,
-    "paper_only": 4694,
-    "pct_paper_only": 42.1,
-    "none": 3975,
-    "pct_none": 35.7
+    "paper_only": 4997,
+    "pct_paper_only": 44.8,
+    "none": 3672,
+    "pct_none": 33.0
    },
    "headline_24m": {
     "due": 10531,
     "registry": 2365,
     "pct_registry": 22.5,
-    "paper_only": 4530,
-    "pct_paper_only": 43.0,
-    "none": 3636,
-    "pct_none": 34.5
+    "paper_only": 4812,
+    "pct_paper_only": 45.7,
+    "none": 3354,
+    "pct_none": 31.8
    },
    "stopped_early": {
     "due": 1300,
     "registry": 190,
     "pct_registry": 14.6,
-    "paper_only": 395,
-    "pct_paper_only": 30.4,
-    "none": 715,
-    "pct_none": 55.0
+    "paper_only": 428,
+    "pct_paper_only": 32.9,
+    "none": 682,
+    "pct_none": 52.5
    },
    "since_pledge": {
     "due": 6089,
     "registry": 1792,
     "pct_registry": 29.4,
-    "paper_only": 1949,
-    "pct_paper_only": 32.0,
-    "none": 2348,
-    "pct_none": 38.6
+    "paper_only": 2176,
+    "pct_paper_only": 35.7,
+    "none": 2121,
+    "pct_none": 34.8
    },
    "participants_since_pledge": {
     "max_per_trial": 5000,
@@ -74,10 +74,10 @@
     "trials_unknown": 0,
     "registry": 318859,
     "registry_trials": 1530,
-    "paper_only": 398260,
-    "paper_only_trials": 1728,
-    "none": 228737,
-    "none_trials": 2015,
+    "paper_only": 426005,
+    "paper_only_trials": 1930,
+    "none": 200992,
+    "none_trials": 1813,
     "total": 945856,
     "final_share": 100.0
    },
@@ -89,10 +89,10 @@
     "trials_unknown": 0,
     "registry": 431169,
     "registry_trials": 2112,
-    "paper_only": 912697,
-    "paper_only_trials": 4178,
-    "none": 379678,
-    "none_trials": 3362,
+    "paper_only": 949636,
+    "paper_only_trials": 4447,
+    "none": 342739,
+    "none_trials": 3093,
     "total": 1723544,
     "final_share": 90.7
    },
@@ -104,10 +104,10 @@
     "trials_unknown": 0,
     "registry": 16209,
     "registry_trials": 172,
-    "paper_only": 56068,
-    "paper_only_trials": 367,
-    "none": 42611,
-    "none_trials": 651,
+    "paper_only": 59819,
+    "paper_only_trials": 398,
+    "none": 38860,
+    "none_trials": 620,
     "total": 114888,
     "final_share": 98.4
    },
@@ -118,9 +118,9 @@
     "ctgov_results": 24,
     "ctgov_only": 14,
     "names_nct": 86,
-    "lit_results": 3411,
-    "lit_other_only": 587,
-    "rescued_by_search": 521
+    "lit_results": 3714,
+    "lit_other_only": 741,
+    "rescued_by_search": 824
    },
    "by_year": [
     {
@@ -178,160 +178,160 @@
      "due": 226,
      "registry": 19,
      "pct_registry": 8.4,
-     "paper_only": 165,
-     "pct_paper_only": 73.0,
-     "none": 42,
-     "pct_none": 18.6
+     "paper_only": 167,
+     "pct_paper_only": 73.9,
+     "none": 40,
+     "pct_none": 17.7
     },
     {
      "year": 2011,
      "due": 282,
      "registry": 26,
      "pct_registry": 9.2,
-     "paper_only": 181,
-     "pct_paper_only": 64.2,
-     "none": 75,
-     "pct_none": 26.6
+     "paper_only": 185,
+     "pct_paper_only": 65.6,
+     "none": 71,
+     "pct_none": 25.2
     },
     {
      "year": 2012,
      "due": 465,
      "registry": 41,
      "pct_registry": 8.8,
-     "paper_only": 284,
-     "pct_paper_only": 61.1,
-     "none": 140,
-     "pct_none": 30.1
+     "paper_only": 290,
+     "pct_paper_only": 62.4,
+     "none": 134,
+     "pct_none": 28.8
     },
     {
      "year": 2013,
      "due": 553,
      "registry": 60,
      "pct_registry": 10.8,
-     "paper_only": 318,
-     "pct_paper_only": 57.5,
-     "none": 175,
-     "pct_none": 31.6
+     "paper_only": 325,
+     "pct_paper_only": 58.8,
+     "none": 168,
+     "pct_none": 30.4
     },
     {
      "year": 2014,
      "due": 626,
      "registry": 73,
      "pct_registry": 11.7,
-     "paper_only": 364,
-     "pct_paper_only": 58.1,
-     "none": 189,
-     "pct_none": 30.2
+     "paper_only": 372,
+     "pct_paper_only": 59.4,
+     "none": 181,
+     "pct_none": 28.9
     },
     {
      "year": 2015,
      "due": 647,
      "registry": 100,
      "pct_registry": 15.5,
-     "paper_only": 323,
-     "pct_paper_only": 49.9,
-     "none": 224,
-     "pct_none": 34.6
+     "paper_only": 334,
+     "pct_paper_only": 51.6,
+     "none": 213,
+     "pct_none": 32.9
     },
     {
      "year": 2016,
      "due": 877,
      "registry": 132,
      "pct_registry": 15.1,
-     "paper_only": 429,
-     "pct_paper_only": 48.9,
-     "none": 316,
-     "pct_none": 36.0
+     "paper_only": 444,
+     "pct_paper_only": 50.6,
+     "none": 301,
+     "pct_none": 34.3
     },
     {
      "year": 2017,
      "due": 912,
      "registry": 182,
      "pct_registry": 20.0,
-     "paper_only": 376,
-     "pct_paper_only": 41.2,
-     "none": 354,
-     "pct_none": 38.8
+     "paper_only": 399,
+     "pct_paper_only": 43.8,
+     "none": 331,
+     "pct_none": 36.3
     },
     {
      "year": 2018,
      "due": 950,
      "registry": 296,
      "pct_registry": 31.2,
-     "paper_only": 296,
-     "pct_paper_only": 31.2,
-     "none": 358,
-     "pct_none": 37.7
+     "paper_only": 328,
+     "pct_paper_only": 34.5,
+     "none": 326,
+     "pct_none": 34.3
     },
     {
      "year": 2019,
      "due": 952,
      "registry": 322,
      "pct_registry": 33.8,
-     "paper_only": 328,
-     "pct_paper_only": 34.5,
-     "none": 302,
-     "pct_none": 31.7
+     "paper_only": 355,
+     "pct_paper_only": 37.3,
+     "none": 275,
+     "pct_none": 28.9
     },
     {
      "year": 2020,
      "due": 746,
      "registry": 259,
      "pct_registry": 34.7,
-     "paper_only": 264,
-     "pct_paper_only": 35.4,
-     "none": 223,
-     "pct_none": 29.9
+     "paper_only": 282,
+     "pct_paper_only": 37.8,
+     "none": 205,
+     "pct_none": 27.5
     },
     {
      "year": 2021,
      "due": 657,
      "registry": 237,
      "pct_registry": 36.1,
-     "paper_only": 219,
-     "pct_paper_only": 33.3,
-     "none": 201,
-     "pct_none": 30.6
+     "paper_only": 242,
+     "pct_paper_only": 36.8,
+     "none": 178,
+     "pct_none": 27.1
     },
     {
      "year": 2022,
      "due": 735,
      "registry": 217,
      "pct_registry": 29.5,
-     "paper_only": 237,
-     "pct_paper_only": 32.2,
-     "none": 281,
-     "pct_none": 38.2
+     "paper_only": 265,
+     "pct_paper_only": 36.1,
+     "none": 253,
+     "pct_none": 34.4
     },
     {
      "year": 2023,
      "due": 753,
      "registry": 193,
      "pct_registry": 25.6,
-     "paper_only": 252,
-     "pct_paper_only": 33.5,
-     "none": 308,
-     "pct_none": 40.9
+     "paper_only": 287,
+     "pct_paper_only": 38.1,
+     "none": 273,
+     "pct_none": 36.3
     },
     {
      "year": 2024,
      "due": 759,
      "registry": 175,
      "pct_registry": 23.1,
-     "paper_only": 217,
-     "pct_paper_only": 28.6,
-     "none": 367,
-     "pct_none": 48.4
+     "paper_only": 262,
+     "pct_paper_only": 34.5,
+     "none": 322,
+     "pct_none": 42.4
     },
     {
      "year": 2025,
      "due": 537,
      "registry": 93,
      "pct_registry": 17.3,
-     "paper_only": 136,
-     "pct_paper_only": 25.3,
-     "none": 308,
-     "pct_none": 57.4
+     "paper_only": 155,
+     "pct_paper_only": 28.9,
+     "none": 289,
+     "pct_none": 53.8
     }
    ],
    "by_sponsor_type": [
@@ -340,80 +340,80 @@
      "due": 3967,
      "registry": 906,
      "pct_registry": 22.8,
-     "paper_only": 1798,
-     "pct_paper_only": 45.3,
-     "none": 1263,
-     "pct_none": 31.8
+     "paper_only": 1931,
+     "pct_paper_only": 48.7,
+     "none": 1130,
+     "pct_none": 28.5
     },
     {
      "group": "Individual",
      "due": 2548,
      "registry": 583,
      "pct_registry": 22.9,
-     "paper_only": 1122,
-     "pct_paper_only": 44.0,
-     "none": 843,
-     "pct_none": 33.1
+     "paper_only": 1180,
+     "pct_paper_only": 46.3,
+     "none": 785,
+     "pct_none": 30.8
     },
     {
      "group": "Hospital",
      "due": 1668,
      "registry": 413,
      "pct_registry": 24.8,
-     "paper_only": 725,
-     "pct_paper_only": 43.5,
-     "none": 530,
-     "pct_none": 31.8
+     "paper_only": 771,
+     "pct_paper_only": 46.2,
+     "none": 484,
+     "pct_none": 29.0
     },
     {
      "group": "Industry",
      "due": 1394,
      "registry": 200,
      "pct_registry": 14.3,
-     "paper_only": 332,
-     "pct_paper_only": 23.8,
-     "none": 862,
-     "pct_none": 61.8
+     "paper_only": 363,
+     "pct_paper_only": 26.0,
+     "none": 831,
+     "pct_none": 59.6
     },
     {
      "group": "Government",
      "due": 510,
      "registry": 94,
      "pct_registry": 18.4,
-     "paper_only": 238,
-     "pct_paper_only": 46.7,
-     "none": 178,
-     "pct_none": 34.9
+     "paper_only": 251,
+     "pct_paper_only": 49.2,
+     "none": 165,
+     "pct_none": 32.4
     },
     {
      "group": "Other",
      "due": 371,
      "registry": 102,
      "pct_registry": 27.5,
-     "paper_only": 164,
-     "pct_paper_only": 44.2,
-     "none": 105,
-     "pct_none": 28.3
+     "paper_only": 172,
+     "pct_paper_only": 46.4,
+     "none": 97,
+     "pct_none": 26.1
     },
     {
      "group": "Charity / foundation",
      "due": 346,
      "registry": 73,
      "pct_registry": 21.1,
-     "paper_only": 171,
-     "pct_paper_only": 49.4,
-     "none": 102,
-     "pct_none": 29.5
+     "paper_only": 174,
+     "pct_paper_only": 50.3,
+     "none": 99,
+     "pct_none": 28.6
     },
     {
      "group": "Collaborative group",
      "due": 338,
      "registry": 102,
      "pct_registry": 30.2,
-     "paper_only": 144,
-     "pct_paper_only": 42.6,
-     "none": 92,
-     "pct_none": 27.2
+     "paper_only": 155,
+     "pct_paper_only": 45.9,
+     "none": 81,
+     "pct_none": 24.0
     }
    ],
    "by_phase": [
@@ -422,60 +422,60 @@
      "due": 7674,
      "registry": 1869,
      "pct_registry": 24.4,
-     "paper_only": 3184,
-     "pct_paper_only": 41.5,
-     "none": 2621,
-     "pct_none": 34.2
+     "paper_only": 3406,
+     "pct_paper_only": 44.4,
+     "none": 2399,
+     "pct_none": 31.3
     },
     {
      "group": "Phase 1",
      "due": 902,
      "registry": 104,
      "pct_registry": 11.5,
-     "paper_only": 221,
-     "pct_paper_only": 24.5,
-     "none": 577,
-     "pct_none": 64.0
+     "paper_only": 241,
+     "pct_paper_only": 26.7,
+     "none": 557,
+     "pct_none": 61.8
     },
     {
      "group": "Not stated",
      "due": 635,
      "registry": 47,
      "pct_registry": 7.4,
-     "paper_only": 341,
-     "pct_paper_only": 53.7,
-     "none": 247,
-     "pct_none": 38.9
+     "paper_only": 363,
+     "pct_paper_only": 57.2,
+     "none": 225,
+     "pct_none": 35.4
     },
     {
      "group": "Phase 4",
      "due": 625,
      "registry": 129,
      "pct_registry": 20.6,
-     "paper_only": 311,
-     "pct_paper_only": 49.8,
-     "none": 185,
-     "pct_none": 29.6
+     "paper_only": 325,
+     "pct_paper_only": 52.0,
+     "none": 171,
+     "pct_none": 27.4
     },
     {
      "group": "Phase 2",
      "due": 551,
      "registry": 136,
      "pct_registry": 24.7,
-     "paper_only": 264,
-     "pct_paper_only": 47.9,
-     "none": 151,
-     "pct_none": 27.4
+     "paper_only": 276,
+     "pct_paper_only": 50.1,
+     "none": 139,
+     "pct_none": 25.2
     },
     {
      "group": "Phase 3",
      "due": 399,
      "registry": 98,
      "pct_registry": 24.6,
-     "paper_only": 208,
-     "pct_paper_only": 52.1,
-     "none": 93,
-     "pct_none": 23.3
+     "paper_only": 215,
+     "pct_paper_only": 53.9,
+     "none": 86,
+     "pct_none": 21.6
     },
     {
      "group": "Phase 1 / Phase 2",
@@ -492,30 +492,30 @@
      "due": 103,
      "registry": 22,
      "pct_registry": 21.4,
-     "paper_only": 46,
-     "pct_paper_only": 44.7,
-     "none": 35,
-     "pct_none": 34.0
+     "paper_only": 49,
+     "pct_paper_only": 47.6,
+     "none": 32,
+     "pct_none": 31.1
     },
     {
      "group": "Phase 2 / Phase 3",
      "due": 95,
      "registry": 32,
      "pct_registry": 33.7,
-     "paper_only": 43,
-     "pct_paper_only": 45.3,
-     "none": 20,
-     "pct_none": 21.1
+     "paper_only": 45,
+     "pct_paper_only": 47.4,
+     "none": 18,
+     "pct_none": 18.9
     },
     {
      "group": "Phase 0",
      "due": 28,
      "registry": 2,
      "pct_registry": 7.1,
-     "paper_only": 17,
-     "pct_paper_only": 60.7,
-     "none": 9,
-     "pct_none": 32.1
+     "paper_only": 18,
+     "pct_paper_only": 64.3,
+     "none": 8,
+     "pct_none": 28.6
     }
    ],
    "by_study_type": [
@@ -524,20 +524,20 @@
      "due": 9758,
      "registry": 2150,
      "pct_registry": 22.0,
-     "paper_only": 4234,
-     "pct_paper_only": 43.4,
-     "none": 3374,
-     "pct_none": 34.6
+     "paper_only": 4505,
+     "pct_paper_only": 46.2,
+     "none": 3103,
+     "pct_none": 31.8
     },
     {
      "group": "Observational",
      "due": 1384,
      "registry": 323,
      "pct_registry": 23.3,
-     "paper_only": 460,
-     "pct_paper_only": 33.2,
-     "none": 601,
-     "pct_none": 43.4
+     "paper_only": 492,
+     "pct_paper_only": 35.5,
+     "none": 569,
+     "pct_none": 41.1
     }
    ],
    "by_condition": [
@@ -546,230 +546,230 @@
      "due": 1835,
      "registry": 443,
      "pct_registry": 24.1,
-     "paper_only": 793,
-     "pct_paper_only": 43.2,
-     "none": 599,
-     "pct_none": 32.6
+     "paper_only": 845,
+     "pct_paper_only": 46.0,
+     "none": 547,
+     "pct_none": 29.8
     },
     {
      "group": "Public Health",
      "due": 1422,
      "registry": 321,
      "pct_registry": 22.6,
-     "paper_only": 694,
-     "pct_paper_only": 48.8,
-     "none": 407,
-     "pct_none": 28.6
+     "paper_only": 726,
+     "pct_paper_only": 51.1,
+     "none": 375,
+     "pct_none": 26.4
     },
     {
      "group": "Musculoskeletal",
      "due": 1170,
      "registry": 252,
      "pct_registry": 21.5,
-     "paper_only": 492,
-     "pct_paper_only": 42.1,
-     "none": 426,
-     "pct_none": 36.4
+     "paper_only": 532,
+     "pct_paper_only": 45.5,
+     "none": 386,
+     "pct_none": 33.0
     },
     {
      "group": "Cancer",
      "due": 1069,
      "registry": 270,
      "pct_registry": 25.3,
-     "paper_only": 446,
-     "pct_paper_only": 41.7,
-     "none": 353,
-     "pct_none": 33.0
+     "paper_only": 472,
+     "pct_paper_only": 44.2,
+     "none": 327,
+     "pct_none": 30.6
     },
     {
      "group": "Neurological",
      "due": 1068,
      "registry": 259,
      "pct_registry": 24.3,
-     "paper_only": 399,
-     "pct_paper_only": 37.4,
-     "none": 410,
-     "pct_none": 38.4
+     "paper_only": 434,
+     "pct_paper_only": 40.6,
+     "none": 375,
+     "pct_none": 35.1
     },
     {
      "group": "Diet and Nutrition",
      "due": 1041,
      "registry": 219,
      "pct_registry": 21.0,
-     "paper_only": 510,
-     "pct_paper_only": 49.0,
-     "none": 312,
-     "pct_none": 30.0
+     "paper_only": 547,
+     "pct_paper_only": 52.5,
+     "none": 275,
+     "pct_none": 26.4
     },
     {
      "group": "Physical Medicine / Rehabilitation",
      "due": 991,
      "registry": 220,
      "pct_registry": 22.2,
-     "paper_only": 419,
-     "pct_paper_only": 42.3,
-     "none": 352,
-     "pct_none": 35.5
+     "paper_only": 458,
+     "pct_paper_only": 46.2,
+     "none": 313,
+     "pct_none": 31.6
     },
     {
      "group": "Cardiovascular",
      "due": 928,
      "registry": 204,
      "pct_registry": 22.0,
-     "paper_only": 428,
-     "pct_paper_only": 46.1,
-     "none": 296,
-     "pct_none": 31.9
+     "paper_only": 453,
+     "pct_paper_only": 48.8,
+     "none": 271,
+     "pct_none": 29.2
     },
     {
      "group": "Metabolic and Endocrine",
      "due": 882,
      "registry": 185,
      "pct_registry": 21.0,
-     "paper_only": 413,
-     "pct_paper_only": 46.8,
-     "none": 284,
-     "pct_none": 32.2
+     "paper_only": 442,
+     "pct_paper_only": 50.1,
+     "none": 255,
+     "pct_none": 28.9
     },
     {
      "group": "Anaesthesiology",
      "due": 878,
      "registry": 186,
      "pct_registry": 21.2,
-     "paper_only": 351,
-     "pct_paper_only": 40.0,
-     "none": 341,
-     "pct_none": 38.8
+     "paper_only": 386,
+     "pct_paper_only": 44.0,
+     "none": 306,
+     "pct_none": 34.9
     },
     {
      "group": "Respiratory",
      "due": 827,
      "registry": 225,
      "pct_registry": 27.2,
-     "paper_only": 329,
-     "pct_paper_only": 39.8,
-     "none": 273,
-     "pct_none": 33.0
+     "paper_only": 350,
+     "pct_paper_only": 42.3,
+     "none": 252,
+     "pct_none": 30.5
     },
     {
      "group": "Infection",
      "due": 678,
      "registry": 151,
      "pct_registry": 22.3,
-     "paper_only": 296,
-     "pct_paper_only": 43.7,
-     "none": 231,
-     "pct_none": 34.1
+     "paper_only": 311,
+     "pct_paper_only": 45.9,
+     "none": 216,
+     "pct_none": 31.9
     },
     {
      "group": "Oral and Gastrointestinal",
      "due": 674,
      "registry": 141,
      "pct_registry": 20.9,
-     "paper_only": 259,
-     "pct_paper_only": 38.4,
-     "none": 274,
-     "pct_none": 40.7
+     "paper_only": 286,
+     "pct_paper_only": 42.4,
+     "none": 247,
+     "pct_none": 36.6
     },
     {
      "group": "Reproductive Health and Childbirth",
      "due": 667,
      "registry": 156,
      "pct_registry": 23.4,
-     "paper_only": 291,
-     "pct_paper_only": 43.6,
-     "none": 220,
-     "pct_none": 33.0
+     "paper_only": 301,
+     "pct_paper_only": 45.1,
+     "none": 210,
+     "pct_none": 31.5
     },
     {
      "group": "Surgery",
      "due": 606,
      "registry": 149,
      "pct_registry": 24.6,
-     "paper_only": 237,
-     "pct_paper_only": 39.1,
-     "none": 220,
-     "pct_none": 36.3
+     "paper_only": 262,
+     "pct_paper_only": 43.2,
+     "none": 195,
+     "pct_none": 32.2
     },
     {
      "group": "Inflammatory and Immune System",
      "due": 415,
      "registry": 82,
      "pct_registry": 19.8,
-     "paper_only": 163,
-     "pct_paper_only": 39.3,
-     "none": 170,
-     "pct_none": 41.0
+     "paper_only": 176,
+     "pct_paper_only": 42.4,
+     "none": 157,
+     "pct_none": 37.8
     },
     {
      "group": "Injuries and Accidents",
      "due": 414,
      "registry": 96,
      "pct_registry": 23.2,
-     "paper_only": 181,
-     "pct_paper_only": 43.7,
-     "none": 137,
-     "pct_none": 33.1
+     "paper_only": 188,
+     "pct_paper_only": 45.4,
+     "none": 130,
+     "pct_none": 31.4
     },
     {
      "group": "Alternative and Complementary Medicine",
      "due": 319,
      "registry": 71,
      "pct_registry": 22.3,
-     "paper_only": 131,
-     "pct_paper_only": 41.1,
-     "none": 117,
-     "pct_none": 36.7
+     "paper_only": 141,
+     "pct_paper_only": 44.2,
+     "none": 107,
+     "pct_none": 33.5
     },
     {
      "group": "Renal and Urogenital",
      "due": 312,
      "registry": 72,
      "pct_registry": 23.1,
-     "paper_only": 118,
-     "pct_paper_only": 37.8,
-     "none": 122,
-     "pct_none": 39.1
+     "paper_only": 127,
+     "pct_paper_only": 40.7,
+     "none": 113,
+     "pct_none": 36.2
     },
     {
      "group": "Skin",
      "due": 286,
      "registry": 53,
      "pct_registry": 18.5,
-     "paper_only": 98,
-     "pct_paper_only": 34.3,
-     "none": 135,
-     "pct_none": 47.2
+     "paper_only": 107,
+     "pct_paper_only": 37.4,
+     "none": 126,
+     "pct_none": 44.1
     },
     {
      "group": "Stroke",
      "due": 242,
      "registry": 75,
      "pct_registry": 31.0,
-     "paper_only": 105,
-     "pct_paper_only": 43.4,
-     "none": 62,
-     "pct_none": 25.6
+     "paper_only": 113,
+     "pct_paper_only": 46.7,
+     "none": 54,
+     "pct_none": 22.3
     },
     {
      "group": "Eye",
      "due": 227,
      "registry": 35,
      "pct_registry": 15.4,
-     "paper_only": 83,
-     "pct_paper_only": 36.6,
-     "none": 109,
-     "pct_none": 48.0
+     "paper_only": 92,
+     "pct_paper_only": 40.5,
+     "none": 100,
+     "pct_none": 44.1
     },
     {
      "group": "Blood",
      "due": 191,
      "registry": 33,
      "pct_registry": 17.3,
-     "paper_only": 75,
-     "pct_paper_only": 39.3,
-     "none": 83,
-     "pct_none": 43.5
+     "paper_only": 81,
+     "pct_paper_only": 42.4,
+     "none": 77,
+     "pct_none": 40.3
     },
     {
      "group": "Other",
@@ -786,20 +786,20 @@
      "due": 143,
      "registry": 21,
      "pct_registry": 14.7,
-     "paper_only": 68,
-     "pct_paper_only": 47.6,
-     "none": 54,
-     "pct_none": 37.8
+     "paper_only": 70,
+     "pct_paper_only": 49.0,
+     "none": 52,
+     "pct_none": 36.4
     },
     {
      "group": "Emergency medicine",
      "due": 81,
      "registry": 24,
      "pct_registry": 29.6,
-     "paper_only": 32,
-     "pct_paper_only": 39.5,
-     "none": 25,
-     "pct_none": 30.9
+     "paper_only": 33,
+     "pct_paper_only": 40.7,
+     "none": 24,
+     "pct_none": 29.6
     },
     {
      "group": "Ear",
@@ -841,8 +841,8 @@
     "completed_no_date": 0,
     "completed_not_yet_due": 1411,
     "completed_date_in_future": 0,
-    "literature_links": 17564,
-    "literature_trials": 9545,
+    "literature_links": 19033,
+    "literature_trials": 10519,
     "names_nct": 1526
    },
    "cutoff_date": "2025-12-12",
@@ -850,37 +850,37 @@
     "due": 23904,
     "registry": 15823,
     "pct_registry": 66.2,
-    "paper_only": 140,
-    "pct_paper_only": 0.6,
-    "none": 7941,
-    "pct_none": 33.2
+    "paper_only": 460,
+    "pct_paper_only": 1.9,
+    "none": 7621,
+    "pct_none": 31.9
    },
    "headline_24m": {
     "due": 22502,
     "registry": 15276,
     "pct_registry": 67.9,
-    "paper_only": 109,
-    "pct_paper_only": 0.5,
-    "none": 7117,
-    "pct_none": 31.6
+    "paper_only": 384,
+    "pct_paper_only": 1.7,
+    "none": 6842,
+    "pct_none": 30.4
    },
    "stopped_early": {
     "due": 828,
     "registry": 123,
     "pct_registry": 14.9,
-    "paper_only": 8,
-    "pct_paper_only": 1.0,
-    "none": 697,
-    "pct_none": 84.2
+    "paper_only": 22,
+    "pct_paper_only": 2.7,
+    "none": 683,
+    "pct_none": 82.5
    },
    "since_pledge": {
     "due": 9524,
     "registry": 5994,
     "pct_registry": 62.9,
-    "paper_only": 90,
-    "pct_paper_only": 0.9,
-    "none": 3440,
-    "pct_none": 36.1
+    "paper_only": 215,
+    "pct_paper_only": 2.3,
+    "none": 3315,
+    "pct_none": 34.8
    },
    "participants_since_pledge": {
     "max_per_trial": 5000,
@@ -890,10 +890,10 @@
     "trials_unknown": 1,
     "registry": 1627728,
     "registry_trials": 4758,
-    "paper_only": 17683,
-    "paper_only_trials": 77,
-    "none": 605869,
-    "none_trials": 2561,
+    "paper_only": 35454,
+    "paper_only_trials": 169,
+    "none": 588098,
+    "none_trials": 2469,
     "total": 2251280,
     "final_share": 71.9
    },
@@ -905,10 +905,10 @@
     "trials_unknown": 900,
     "registry": 4724818,
     "registry_trials": 13304,
-    "paper_only": 39522,
-    "paper_only_trials": 121,
-    "none": 1347106,
-    "none_trials": 6177,
+    "paper_only": 113381,
+    "paper_only_trials": 390,
+    "none": 1273247,
+    "none_trials": 5908,
     "total": 6111446,
     "final_share": 37.9
    },
@@ -920,10 +920,10 @@
     "trials_unknown": 74,
     "registry": 32656,
     "registry_trials": 108,
-    "paper_only": 1930,
-    "paper_only_trials": 7,
-    "none": 124649,
-    "none_trials": 578,
+    "paper_only": 6309,
+    "paper_only_trials": 19,
+    "none": 120270,
+    "none_trials": 566,
     "total": 159235,
     "final_share": 14.0
    },
@@ -934,9 +934,9 @@
     "ctgov_results": 228,
     "ctgov_only": 15,
     "names_nct": 1444,
-    "lit_results": 7100,
-    "lit_other_only": 1517,
-    "rescued_by_search": 140
+    "lit_results": 7420,
+    "lit_other_only": 2084,
+    "rescued_by_search": 460
    },
    "by_year": [
     {
@@ -1024,230 +1024,230 @@
      "due": 501,
      "registry": 285,
      "pct_registry": 56.9,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 216,
-     "pct_none": 43.1
+     "paper_only": 2,
+     "pct_paper_only": 0.4,
+     "none": 214,
+     "pct_none": 42.7
     },
     {
      "year": 2004,
      "due": 666,
      "registry": 402,
      "pct_registry": 60.4,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 264,
-     "pct_none": 39.6
+     "paper_only": 3,
+     "pct_paper_only": 0.5,
+     "none": 261,
+     "pct_none": 39.2
     },
     {
      "year": 2005,
      "due": 808,
      "registry": 517,
      "pct_registry": 64.0,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 291,
-     "pct_none": 36.0
+     "paper_only": 8,
+     "pct_paper_only": 1.0,
+     "none": 283,
+     "pct_none": 35.0
     },
     {
      "year": 2006,
      "due": 993,
      "registry": 646,
      "pct_registry": 65.1,
-     "paper_only": 2,
-     "pct_paper_only": 0.2,
-     "none": 345,
-     "pct_none": 34.7
+     "paper_only": 12,
+     "pct_paper_only": 1.2,
+     "none": 335,
+     "pct_none": 33.7
     },
     {
      "year": 2007,
      "due": 1022,
      "registry": 646,
      "pct_registry": 63.2,
-     "paper_only": 2,
-     "pct_paper_only": 0.2,
-     "none": 374,
-     "pct_none": 36.6
+     "paper_only": 15,
+     "pct_paper_only": 1.5,
+     "none": 361,
+     "pct_none": 35.3
     },
     {
      "year": 2008,
      "due": 972,
      "registry": 631,
      "pct_registry": 64.9,
-     "paper_only": 5,
-     "pct_paper_only": 0.5,
-     "none": 336,
-     "pct_none": 34.6
+     "paper_only": 19,
+     "pct_paper_only": 2.0,
+     "none": 322,
+     "pct_none": 33.1
     },
     {
      "year": 2009,
      "due": 880,
      "registry": 567,
      "pct_registry": 64.4,
-     "paper_only": 6,
-     "pct_paper_only": 0.7,
-     "none": 307,
-     "pct_none": 34.9
+     "paper_only": 28,
+     "pct_paper_only": 3.2,
+     "none": 285,
+     "pct_none": 32.4
     },
     {
      "year": 2010,
      "due": 914,
      "registry": 587,
      "pct_registry": 64.2,
-     "paper_only": 6,
-     "pct_paper_only": 0.7,
-     "none": 321,
-     "pct_none": 35.1
+     "paper_only": 21,
+     "pct_paper_only": 2.3,
+     "none": 306,
+     "pct_none": 33.5
     },
     {
      "year": 2011,
      "due": 880,
      "registry": 566,
      "pct_registry": 64.3,
-     "paper_only": 7,
-     "pct_paper_only": 0.8,
-     "none": 307,
-     "pct_none": 34.9
+     "paper_only": 34,
+     "pct_paper_only": 3.9,
+     "none": 280,
+     "pct_none": 31.8
     },
     {
      "year": 2012,
      "due": 902,
      "registry": 623,
      "pct_registry": 69.1,
-     "paper_only": 2,
-     "pct_paper_only": 0.2,
-     "none": 277,
-     "pct_none": 30.7
+     "paper_only": 23,
+     "pct_paper_only": 2.5,
+     "none": 256,
+     "pct_none": 28.4
     },
     {
      "year": 2013,
      "due": 908,
      "registry": 674,
      "pct_registry": 74.2,
-     "paper_only": 6,
-     "pct_paper_only": 0.7,
-     "none": 228,
-     "pct_none": 25.1
+     "paper_only": 24,
+     "pct_paper_only": 2.6,
+     "none": 210,
+     "pct_none": 23.1
     },
     {
      "year": 2014,
      "due": 918,
      "registry": 681,
      "pct_registry": 74.2,
-     "paper_only": 4,
-     "pct_paper_only": 0.4,
-     "none": 233,
-     "pct_none": 25.4
+     "paper_only": 28,
+     "pct_paper_only": 3.1,
+     "none": 209,
+     "pct_none": 22.8
     },
     {
      "year": 2015,
      "due": 969,
      "registry": 729,
      "pct_registry": 75.2,
-     "paper_only": 3,
-     "pct_paper_only": 0.3,
-     "none": 237,
-     "pct_none": 24.5
+     "paper_only": 5,
+     "pct_paper_only": 0.5,
+     "none": 235,
+     "pct_none": 24.3
     },
     {
      "year": 2016,
      "due": 959,
      "registry": 702,
      "pct_registry": 73.2,
-     "paper_only": 5,
-     "pct_paper_only": 0.5,
-     "none": 252,
-     "pct_none": 26.3
+     "paper_only": 10,
+     "pct_paper_only": 1.0,
+     "none": 247,
+     "pct_none": 25.8
     },
     {
      "year": 2017,
      "due": 1096,
      "registry": 807,
      "pct_registry": 73.6,
-     "paper_only": 2,
-     "pct_paper_only": 0.2,
-     "none": 287,
-     "pct_none": 26.2
+     "paper_only": 13,
+     "pct_paper_only": 1.2,
+     "none": 276,
+     "pct_none": 25.2
     },
     {
      "year": 2018,
      "due": 1027,
      "registry": 761,
      "pct_registry": 74.1,
-     "paper_only": 6,
-     "pct_paper_only": 0.6,
-     "none": 260,
-     "pct_none": 25.3
+     "paper_only": 13,
+     "pct_paper_only": 1.3,
+     "none": 253,
+     "pct_none": 24.6
     },
     {
      "year": 2019,
      "due": 1166,
      "registry": 883,
      "pct_registry": 75.7,
-     "paper_only": 7,
-     "pct_paper_only": 0.6,
-     "none": 276,
-     "pct_none": 23.7
+     "paper_only": 15,
+     "pct_paper_only": 1.3,
+     "none": 268,
+     "pct_none": 23.0
     },
     {
      "year": 2020,
      "due": 1102,
      "registry": 827,
      "pct_registry": 75.0,
-     "paper_only": 6,
-     "pct_paper_only": 0.5,
-     "none": 269,
-     "pct_none": 24.4
+     "paper_only": 14,
+     "pct_paper_only": 1.3,
+     "none": 261,
+     "pct_none": 23.7
     },
     {
      "year": 2021,
      "due": 1029,
      "registry": 726,
      "pct_registry": 70.6,
-     "paper_only": 9,
-     "pct_paper_only": 0.9,
-     "none": 294,
-     "pct_none": 28.6
+     "paper_only": 15,
+     "pct_paper_only": 1.5,
+     "none": 288,
+     "pct_none": 28.0
     },
     {
      "year": 2022,
      "due": 1251,
      "registry": 797,
      "pct_registry": 63.7,
-     "paper_only": 10,
-     "pct_paper_only": 0.8,
-     "none": 444,
-     "pct_none": 35.5
+     "paper_only": 24,
+     "pct_paper_only": 1.9,
+     "none": 430,
+     "pct_none": 34.4
     },
     {
      "year": 2023,
      "due": 1396,
      "registry": 831,
      "pct_registry": 59.5,
-     "paper_only": 12,
-     "pct_paper_only": 0.9,
-     "none": 553,
-     "pct_none": 39.6
+     "paper_only": 30,
+     "pct_paper_only": 2.1,
+     "none": 535,
+     "pct_none": 38.3
     },
     {
      "year": 2024,
      "due": 1359,
      "registry": 715,
      "pct_registry": 52.6,
-     "paper_only": 16,
-     "pct_paper_only": 1.2,
-     "none": 628,
-     "pct_none": 46.2
+     "paper_only": 39,
+     "pct_paper_only": 2.9,
+     "none": 605,
+     "pct_none": 44.5
     },
     {
      "year": 2025,
      "due": 1194,
      "registry": 454,
      "pct_registry": 38.0,
-     "paper_only": 24,
-     "pct_paper_only": 2.0,
-     "none": 716,
-     "pct_none": 60.0
+     "paper_only": 65,
+     "pct_paper_only": 5.4,
+     "none": 675,
+     "pct_none": 56.5
     }
    ],
    "by_sponsor_type": [
@@ -1256,80 +1256,80 @@
      "due": 8308,
      "registry": 5916,
      "pct_registry": 71.2,
-     "paper_only": 63,
-     "pct_paper_only": 0.8,
-     "none": 2329,
-     "pct_none": 28.0
+     "paper_only": 170,
+     "pct_paper_only": 2.0,
+     "none": 2222,
+     "pct_none": 26.7
     },
     {
      "group": "Hospital",
      "due": 6264,
      "registry": 4246,
      "pct_registry": 67.8,
-     "paper_only": 31,
-     "pct_paper_only": 0.5,
-     "none": 1987,
-     "pct_none": 31.7
+     "paper_only": 106,
+     "pct_paper_only": 1.7,
+     "none": 1912,
+     "pct_none": 30.5
     },
     {
      "group": "Government",
      "due": 3830,
      "registry": 2338,
      "pct_registry": 61.0,
-     "paper_only": 14,
-     "pct_paper_only": 0.4,
-     "none": 1478,
-     "pct_none": 38.6
+     "paper_only": 35,
+     "pct_paper_only": 0.9,
+     "none": 1457,
+     "pct_none": 38.0
     },
     {
      "group": "Industry",
      "due": 2471,
      "registry": 1357,
      "pct_registry": 54.9,
-     "paper_only": 10,
-     "pct_paper_only": 0.4,
-     "none": 1104,
-     "pct_none": 44.7
+     "paper_only": 57,
+     "pct_paper_only": 2.3,
+     "none": 1057,
+     "pct_none": 42.8
     },
     {
      "group": "Research organisation",
      "due": 1508,
      "registry": 1035,
      "pct_registry": 68.6,
-     "paper_only": 7,
-     "pct_paper_only": 0.5,
-     "none": 466,
-     "pct_none": 30.9
+     "paper_only": 43,
+     "pct_paper_only": 2.9,
+     "none": 430,
+     "pct_none": 28.5
     },
     {
      "group": "Charity / foundation",
      "due": 669,
      "registry": 511,
      "pct_registry": 76.4,
-     "paper_only": 2,
-     "pct_paper_only": 0.3,
-     "none": 156,
-     "pct_none": 23.3
+     "paper_only": 7,
+     "pct_paper_only": 1.0,
+     "none": 151,
+     "pct_none": 22.6
     },
     {
      "group": "Not stated",
      "due": 559,
      "registry": 221,
      "pct_registry": 39.5,
-     "paper_only": 10,
-     "pct_paper_only": 1.8,
-     "none": 328,
-     "pct_none": 58.7
+     "paper_only": 37,
+     "pct_paper_only": 6.6,
+     "none": 301,
+     "pct_none": 53.8
     },
     {
      "group": "Other",
      "due": 295,
      "registry": 199,
      "pct_registry": 67.5,
-     "paper_only": 3,
-     "pct_paper_only": 1.0,
-     "none": 93,
-     "pct_none": 31.5
+     "paper_only": 5,
+     "pct_paper_only": 1.7,
+     "none": 91,
+     "pct_none": 30.8
     }
    ],
    "by_phase": [
@@ -1338,90 +1338,90 @@
      "due": 15064,
      "registry": 10027,
      "pct_registry": 66.6,
-     "paper_only": 84,
-     "pct_paper_only": 0.6,
-     "none": 4953,
-     "pct_none": 32.9
+     "paper_only": 251,
+     "pct_paper_only": 1.7,
+     "none": 4786,
+     "pct_none": 31.8
     },
     {
      "group": "Not Applicable",
      "due": 6251,
      "registry": 4054,
      "pct_registry": 64.9,
-     "paper_only": 46,
-     "pct_paper_only": 0.7,
-     "none": 2151,
-     "pct_none": 34.4
+     "paper_only": 164,
+     "pct_paper_only": 2.6,
+     "none": 2033,
+     "pct_none": 32.5
     },
     {
-     "group": "Phase II",
+     "group": "Phase 2",
      "due": 724,
      "registry": 540,
      "pct_registry": 74.6,
-     "paper_only": 2,
-     "pct_paper_only": 0.3,
-     "none": 182,
-     "pct_none": 25.1
+     "paper_only": 12,
+     "pct_paper_only": 1.7,
+     "none": 172,
+     "pct_none": 23.8
     },
     {
-     "group": "Phase III",
+     "group": "Phase 3",
      "due": 626,
      "registry": 480,
      "pct_registry": 76.7,
-     "paper_only": 3,
-     "pct_paper_only": 0.5,
-     "none": 143,
-     "pct_none": 22.8
+     "paper_only": 10,
+     "pct_paper_only": 1.6,
+     "none": 136,
+     "pct_none": 21.7
     },
     {
-     "group": "Phase I",
+     "group": "Phase 1",
      "due": 549,
      "registry": 259,
      "pct_registry": 47.2,
-     "paper_only": 4,
-     "pct_paper_only": 0.7,
-     "none": 286,
-     "pct_none": 52.1
+     "paper_only": 14,
+     "pct_paper_only": 2.6,
+     "none": 276,
+     "pct_none": 50.3
     },
     {
-     "group": "Phase IV",
+     "group": "Phase 4",
      "due": 415,
      "registry": 281,
      "pct_registry": 67.7,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 134,
-     "pct_none": 32.3
+     "paper_only": 3,
+     "pct_paper_only": 0.7,
+     "none": 131,
+     "pct_none": 31.6
     },
     {
-     "group": "Phase I/II",
+     "group": "Phase 1 / Phase 2",
      "due": 116,
      "registry": 80,
      "pct_registry": 69.0,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 36,
-     "pct_none": 31.0
+     "paper_only": 1,
+     "pct_paper_only": 0.9,
+     "none": 35,
+     "pct_none": 30.2
     },
     {
-     "group": "Phase II/III",
+     "group": "Phase 2 / Phase 3",
      "due": 101,
      "registry": 71,
      "pct_registry": 70.3,
-     "paper_only": 1,
-     "pct_paper_only": 1.0,
-     "none": 29,
-     "pct_none": 28.7
+     "paper_only": 3,
+     "pct_paper_only": 3.0,
+     "none": 27,
+     "pct_none": 26.7
     },
     {
-     "group": "Phase III/IV",
+     "group": "Phase 3 / Phase 4",
      "due": 48,
      "registry": 26,
      "pct_registry": 54.2,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 22,
-     "pct_none": 45.8
+     "paper_only": 2,
+     "pct_paper_only": 4.2,
+     "none": 20,
+     "pct_none": 41.7
     },
     {
      "group": "Phase 0",
@@ -1440,30 +1440,30 @@
      "due": 21033,
      "registry": 14132,
      "pct_registry": 67.2,
-     "paper_only": 123,
-     "pct_paper_only": 0.6,
-     "none": 6778,
-     "pct_none": 32.2
+     "paper_only": 397,
+     "pct_paper_only": 1.9,
+     "none": 6504,
+     "pct_none": 30.9
     },
     {
      "group": "Observational",
      "due": 2826,
      "registry": 1667,
      "pct_registry": 59.0,
-     "paper_only": 17,
-     "pct_paper_only": 0.6,
-     "none": 1142,
-     "pct_none": 40.4
+     "paper_only": 61,
+     "pct_paper_only": 2.2,
+     "none": 1098,
+     "pct_none": 38.9
     },
     {
      "group": "Other",
      "due": 45,
      "registry": 24,
      "pct_registry": 53.3,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 21,
-     "pct_none": 46.7
+     "paper_only": 2,
+     "pct_paper_only": 4.4,
+     "none": 19,
+     "pct_none": 42.2
     }
    ],
    "by_condition": [
@@ -1472,190 +1472,190 @@
      "due": 3120,
      "registry": 2217,
      "pct_registry": 71.1,
-     "paper_only": 33,
-     "pct_paper_only": 1.1,
-     "none": 870,
-     "pct_none": 27.9
+     "paper_only": 75,
+     "pct_paper_only": 2.4,
+     "none": 828,
+     "pct_none": 26.5
     },
     {
      "group": "Other",
      "due": 2314,
      "registry": 1509,
      "pct_registry": 65.2,
-     "paper_only": 16,
-     "pct_paper_only": 0.7,
-     "none": 789,
-     "pct_none": 34.1
+     "paper_only": 46,
+     "pct_paper_only": 2.0,
+     "none": 759,
+     "pct_none": 32.8
     },
     {
      "group": "Cancer",
      "due": 2305,
      "registry": 1631,
      "pct_registry": 70.8,
-     "paper_only": 6,
-     "pct_paper_only": 0.3,
-     "none": 668,
-     "pct_none": 29.0
+     "paper_only": 37,
+     "pct_paper_only": 1.6,
+     "none": 637,
+     "pct_none": 27.6
     },
     {
      "group": "Nutritional, Metabolic, Endocrine",
      "due": 2011,
      "registry": 1372,
      "pct_registry": 68.2,
-     "paper_only": 12,
-     "pct_paper_only": 0.6,
-     "none": 627,
-     "pct_none": 31.2
+     "paper_only": 46,
+     "pct_paper_only": 2.3,
+     "none": 593,
+     "pct_none": 29.5
     },
     {
      "group": "Circulatory System",
      "due": 1987,
      "registry": 1397,
      "pct_registry": 70.3,
-     "paper_only": 7,
-     "pct_paper_only": 0.4,
-     "none": 583,
-     "pct_none": 29.3
+     "paper_only": 28,
+     "pct_paper_only": 1.4,
+     "none": 562,
+     "pct_none": 28.3
     },
     {
      "group": "Musculoskeletal Diseases",
      "due": 1625,
      "registry": 1071,
      "pct_registry": 65.9,
-     "paper_only": 4,
-     "pct_paper_only": 0.2,
-     "none": 550,
-     "pct_none": 33.8
+     "paper_only": 26,
+     "pct_paper_only": 1.6,
+     "none": 528,
+     "pct_none": 32.5
     },
     {
      "group": "Infections and Infestations",
      "due": 1567,
      "registry": 1092,
      "pct_registry": 69.7,
-     "paper_only": 13,
-     "pct_paper_only": 0.8,
-     "none": 462,
-     "pct_none": 29.5
+     "paper_only": 46,
+     "pct_paper_only": 2.9,
+     "none": 429,
+     "pct_none": 27.4
     },
     {
      "group": "Surgery",
      "due": 1084,
      "registry": 569,
      "pct_registry": 52.5,
-     "paper_only": 5,
-     "pct_paper_only": 0.5,
-     "none": 510,
-     "pct_none": 47.0
+     "paper_only": 16,
+     "pct_paper_only": 1.5,
+     "none": 499,
+     "pct_none": 46.0
     },
     {
      "group": "Pregnancy and Childbirth",
      "due": 1043,
      "registry": 712,
      "pct_registry": 68.3,
-     "paper_only": 13,
-     "pct_paper_only": 1.2,
-     "none": 318,
-     "pct_none": 30.5
+     "paper_only": 25,
+     "pct_paper_only": 2.4,
+     "none": 306,
+     "pct_none": 29.3
     },
     {
      "group": "Respiratory",
      "due": 985,
      "registry": 665,
      "pct_registry": 67.5,
-     "paper_only": 3,
-     "pct_paper_only": 0.3,
-     "none": 317,
-     "pct_none": 32.2
+     "paper_only": 11,
+     "pct_paper_only": 1.1,
+     "none": 309,
+     "pct_none": 31.4
     },
     {
      "group": "Nervous System Diseases",
      "due": 942,
      "registry": 625,
      "pct_registry": 66.3,
-     "paper_only": 11,
-     "pct_paper_only": 1.2,
-     "none": 306,
-     "pct_none": 32.5
+     "paper_only": 18,
+     "pct_paper_only": 1.9,
+     "none": 299,
+     "pct_none": 31.7
     },
     {
      "group": "Digestive System",
      "due": 796,
      "registry": 468,
      "pct_registry": 58.8,
-     "paper_only": 1,
-     "pct_paper_only": 0.1,
-     "none": 327,
-     "pct_none": 41.1
+     "paper_only": 14,
+     "pct_paper_only": 1.8,
+     "none": 314,
+     "pct_none": 39.4
     },
     {
      "group": "Oral Health",
      "due": 771,
      "registry": 452,
      "pct_registry": 58.6,
-     "paper_only": 5,
-     "pct_paper_only": 0.6,
-     "none": 314,
-     "pct_none": 40.7
+     "paper_only": 18,
+     "pct_paper_only": 2.3,
+     "none": 301,
+     "pct_none": 39.0
     },
     {
      "group": "Urological and Genital Diseases",
      "due": 738,
      "registry": 439,
      "pct_registry": 59.5,
-     "paper_only": 8,
-     "pct_paper_only": 1.1,
-     "none": 291,
-     "pct_none": 39.4
+     "paper_only": 17,
+     "pct_paper_only": 2.3,
+     "none": 282,
+     "pct_none": 38.2
     },
     {
      "group": "Injury, Occupational Diseases, Poisoning",
      "due": 571,
      "registry": 344,
      "pct_registry": 60.2,
-     "paper_only": 2,
-     "pct_paper_only": 0.4,
-     "none": 225,
-     "pct_none": 39.4
+     "paper_only": 12,
+     "pct_paper_only": 2.1,
+     "none": 215,
+     "pct_none": 37.7
     },
     {
      "group": "Signs and Symptoms",
      "due": 568,
      "registry": 344,
      "pct_registry": 60.6,
-     "paper_only": 1,
-     "pct_paper_only": 0.2,
-     "none": 223,
-     "pct_none": 39.3
+     "paper_only": 10,
+     "pct_paper_only": 1.8,
+     "none": 214,
+     "pct_none": 37.7
     },
     {
      "group": "Eye Diseases",
      "due": 527,
      "registry": 339,
      "pct_registry": 64.3,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 188,
-     "pct_none": 35.7
+     "paper_only": 9,
+     "pct_paper_only": 1.7,
+     "none": 179,
+     "pct_none": 34.0
     },
     {
      "group": "Skin and Connective Tissue Diseases",
      "due": 398,
      "registry": 236,
      "pct_registry": 59.3,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 162,
-     "pct_none": 40.7
+     "paper_only": 3,
+     "pct_paper_only": 0.8,
+     "none": 159,
+     "pct_none": 39.9
     },
     {
      "group": "Neonatal Diseases",
      "due": 184,
      "registry": 131,
      "pct_registry": 71.2,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 53,
-     "pct_none": 28.8
+     "paper_only": 1,
+     "pct_paper_only": 0.5,
+     "none": 52,
+     "pct_none": 28.3
     },
     {
      "group": "Haematological Disorders",
@@ -1672,10 +1672,10 @@
      "due": 153,
      "registry": 91,
      "pct_registry": 59.5,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 62,
-     "pct_none": 40.5
+     "paper_only": 1,
+     "pct_paper_only": 0.7,
+     "none": 61,
+     "pct_none": 39.9
     },
     {
      "group": "Genetic Diseases",
@@ -1697,29 +1697,29 @@
    "due": 35046,
    "registry": 18296,
    "pct_registry": 52.2,
-   "paper_only": 4834,
-   "pct_paper_only": 13.8,
-   "none": 11916,
-   "pct_none": 34.0
+   "paper_only": 5457,
+   "pct_paper_only": 15.6,
+   "none": 11293,
+   "pct_none": 32.2
   },
   "headline_24m": null,
   "stopped_early": {
    "due": 2128,
    "registry": 313,
    "pct_registry": 14.7,
-   "paper_only": 403,
-   "pct_paper_only": 18.9,
-   "none": 1412,
-   "pct_none": 66.4
+   "paper_only": 450,
+   "pct_paper_only": 21.1,
+   "none": 1365,
+   "pct_none": 64.1
   },
   "since_pledge": {
    "due": 15613,
    "registry": 7786,
    "pct_registry": 49.9,
-   "paper_only": 2039,
-   "pct_paper_only": 13.1,
-   "none": 5788,
-   "pct_none": 37.1
+   "paper_only": 2391,
+   "pct_paper_only": 15.3,
+   "none": 5436,
+   "pct_none": 34.8
   },
   "participants_since_pledge": {
    "max_per_trial": 5000,
@@ -1729,10 +1729,10 @@
    "trials_unknown": 1,
    "registry": 1946587,
    "registry_trials": 6288,
-   "paper_only": 415943,
-   "paper_only_trials": 1805,
-   "none": 834606,
-   "none_trials": 4576,
+   "paper_only": 461459,
+   "paper_only_trials": 2099,
+   "none": 789090,
+   "none_trials": 4282,
    "total": 3197136,
    "final_share": 83.6
   },
@@ -1744,10 +1744,10 @@
    "trials_unknown": 900,
    "registry": 5155987,
    "registry_trials": 15416,
-   "paper_only": 952219,
-   "paper_only_trials": 4299,
-   "none": 1726784,
-   "none_trials": 9539,
+   "paper_only": 1063017,
+   "paper_only_trials": 4837,
+   "none": 1615986,
+   "none_trials": 9001,
    "total": 7834990,
    "final_share": 55.3
   },
@@ -1759,10 +1759,10 @@
    "trials_unknown": 74,
    "registry": 48865,
    "registry_trials": 280,
-   "paper_only": 57998,
-   "paper_only_trials": 374,
-   "none": 167260,
-   "none_trials": 1229,
+   "paper_only": 66128,
+   "paper_only_trials": 417,
+   "none": 159130,
+   "none_trials": 1186,
    "total": 274123,
    "final_share": 67.3
   },
@@ -1773,9 +1773,9 @@
    "ctgov_results": 252,
    "ctgov_only": 29,
    "names_nct": 1530,
-   "lit_results": 10511,
-   "lit_other_only": 2104,
-   "rescued_by_search": 661
+   "lit_results": 11134,
+   "lit_other_only": 2825,
+   "rescued_by_search": 1284
   },
   "by_year": [
    {
@@ -1863,230 +1863,230 @@
     "due": 505,
     "registry": 285,
     "pct_registry": 56.4,
-    "paper_only": 3,
-    "pct_paper_only": 0.6,
-    "none": 217,
-    "pct_none": 43.0
+    "paper_only": 5,
+    "pct_paper_only": 1.0,
+    "none": 215,
+    "pct_none": 42.6
    },
    {
     "year": 2004,
     "due": 677,
     "registry": 402,
     "pct_registry": 59.4,
-    "paper_only": 8,
-    "pct_paper_only": 1.2,
-    "none": 267,
-    "pct_none": 39.4
+    "paper_only": 11,
+    "pct_paper_only": 1.6,
+    "none": 264,
+    "pct_none": 39.0
    },
    {
     "year": 2005,
     "due": 835,
     "registry": 519,
     "pct_registry": 62.2,
-    "paper_only": 17,
-    "pct_paper_only": 2.0,
-    "none": 299,
-    "pct_none": 35.8
+    "paper_only": 25,
+    "pct_paper_only": 3.0,
+    "none": 291,
+    "pct_none": 34.9
    },
    {
     "year": 2006,
     "due": 1034,
     "registry": 652,
     "pct_registry": 63.1,
-    "paper_only": 26,
-    "pct_paper_only": 2.5,
-    "none": 356,
-    "pct_none": 34.4
+    "paper_only": 36,
+    "pct_paper_only": 3.5,
+    "none": 346,
+    "pct_none": 33.5
    },
    {
     "year": 2007,
     "due": 1097,
     "registry": 652,
     "pct_registry": 59.4,
-    "paper_only": 49,
-    "pct_paper_only": 4.5,
-    "none": 396,
-    "pct_none": 36.1
+    "paper_only": 62,
+    "pct_paper_only": 5.7,
+    "none": 383,
+    "pct_none": 34.9
    },
    {
     "year": 2008,
     "due": 1081,
     "registry": 644,
     "pct_registry": 59.6,
-    "paper_only": 80,
-    "pct_paper_only": 7.4,
-    "none": 357,
-    "pct_none": 33.0
+    "paper_only": 94,
+    "pct_paper_only": 8.7,
+    "none": 343,
+    "pct_none": 31.7
    },
    {
     "year": 2009,
     "due": 1053,
     "registry": 586,
     "pct_registry": 55.7,
-    "paper_only": 124,
-    "pct_paper_only": 11.8,
-    "none": 343,
-    "pct_none": 32.6
+    "paper_only": 146,
+    "pct_paper_only": 13.9,
+    "none": 321,
+    "pct_none": 30.5
    },
    {
     "year": 2010,
     "due": 1140,
     "registry": 606,
     "pct_registry": 53.2,
-    "paper_only": 171,
-    "pct_paper_only": 15.0,
-    "none": 363,
-    "pct_none": 31.8
+    "paper_only": 188,
+    "pct_paper_only": 16.5,
+    "none": 346,
+    "pct_none": 30.4
    },
    {
     "year": 2011,
     "due": 1162,
     "registry": 592,
     "pct_registry": 50.9,
-    "paper_only": 188,
-    "pct_paper_only": 16.2,
-    "none": 382,
-    "pct_none": 32.9
+    "paper_only": 219,
+    "pct_paper_only": 18.8,
+    "none": 351,
+    "pct_none": 30.2
    },
    {
     "year": 2012,
     "due": 1367,
     "registry": 664,
     "pct_registry": 48.6,
-    "paper_only": 286,
-    "pct_paper_only": 20.9,
-    "none": 417,
-    "pct_none": 30.5
+    "paper_only": 313,
+    "pct_paper_only": 22.9,
+    "none": 390,
+    "pct_none": 28.5
    },
    {
     "year": 2013,
     "due": 1461,
     "registry": 734,
     "pct_registry": 50.2,
-    "paper_only": 324,
-    "pct_paper_only": 22.2,
-    "none": 403,
-    "pct_none": 27.6
+    "paper_only": 349,
+    "pct_paper_only": 23.9,
+    "none": 378,
+    "pct_none": 25.9
    },
    {
     "year": 2014,
     "due": 1544,
     "registry": 754,
     "pct_registry": 48.8,
-    "paper_only": 368,
-    "pct_paper_only": 23.8,
-    "none": 422,
-    "pct_none": 27.3
+    "paper_only": 400,
+    "pct_paper_only": 25.9,
+    "none": 390,
+    "pct_none": 25.3
    },
    {
     "year": 2015,
     "due": 1616,
     "registry": 829,
     "pct_registry": 51.3,
-    "paper_only": 326,
-    "pct_paper_only": 20.2,
-    "none": 461,
-    "pct_none": 28.5
+    "paper_only": 339,
+    "pct_paper_only": 21.0,
+    "none": 448,
+    "pct_none": 27.7
    },
    {
     "year": 2016,
     "due": 1836,
     "registry": 834,
     "pct_registry": 45.4,
-    "paper_only": 434,
-    "pct_paper_only": 23.6,
-    "none": 568,
-    "pct_none": 30.9
+    "paper_only": 454,
+    "pct_paper_only": 24.7,
+    "none": 548,
+    "pct_none": 29.8
    },
    {
     "year": 2017,
     "due": 2008,
     "registry": 989,
     "pct_registry": 49.3,
-    "paper_only": 378,
-    "pct_paper_only": 18.8,
-    "none": 641,
-    "pct_none": 31.9
+    "paper_only": 412,
+    "pct_paper_only": 20.5,
+    "none": 607,
+    "pct_none": 30.2
    },
    {
     "year": 2018,
     "due": 1977,
     "registry": 1057,
     "pct_registry": 53.5,
-    "paper_only": 302,
-    "pct_paper_only": 15.3,
-    "none": 618,
-    "pct_none": 31.3
+    "paper_only": 341,
+    "pct_paper_only": 17.2,
+    "none": 579,
+    "pct_none": 29.3
    },
    {
     "year": 2019,
     "due": 2118,
     "registry": 1205,
     "pct_registry": 56.9,
-    "paper_only": 335,
-    "pct_paper_only": 15.8,
-    "none": 578,
-    "pct_none": 27.3
+    "paper_only": 370,
+    "pct_paper_only": 17.5,
+    "none": 543,
+    "pct_none": 25.6
    },
    {
     "year": 2020,
     "due": 1848,
     "registry": 1086,
     "pct_registry": 58.8,
-    "paper_only": 270,
-    "pct_paper_only": 14.6,
-    "none": 492,
-    "pct_none": 26.6
+    "paper_only": 296,
+    "pct_paper_only": 16.0,
+    "none": 466,
+    "pct_none": 25.2
    },
    {
     "year": 2021,
     "due": 1686,
     "registry": 963,
     "pct_registry": 57.1,
-    "paper_only": 228,
-    "pct_paper_only": 13.5,
-    "none": 495,
-    "pct_none": 29.4
+    "paper_only": 257,
+    "pct_paper_only": 15.2,
+    "none": 466,
+    "pct_none": 27.6
    },
    {
     "year": 2022,
     "due": 1986,
     "registry": 1014,
     "pct_registry": 51.1,
-    "paper_only": 247,
-    "pct_paper_only": 12.4,
-    "none": 725,
-    "pct_none": 36.5
+    "paper_only": 289,
+    "pct_paper_only": 14.6,
+    "none": 683,
+    "pct_none": 34.4
    },
    {
     "year": 2023,
     "due": 2149,
     "registry": 1024,
     "pct_registry": 47.7,
-    "paper_only": 264,
-    "pct_paper_only": 12.3,
-    "none": 861,
-    "pct_none": 40.1
+    "paper_only": 317,
+    "pct_paper_only": 14.8,
+    "none": 808,
+    "pct_none": 37.6
    },
    {
     "year": 2024,
     "due": 2118,
     "registry": 890,
     "pct_registry": 42.0,
-    "paper_only": 233,
-    "pct_paper_only": 11.0,
-    "none": 995,
-    "pct_none": 47.0
+    "paper_only": 301,
+    "pct_paper_only": 14.2,
+    "none": 927,
+    "pct_none": 43.8
    },
    {
     "year": 2025,
     "due": 1731,
     "registry": 547,
     "pct_registry": 31.6,
-    "paper_only": 160,
-    "pct_paper_only": 9.2,
-    "none": 1024,
-    "pct_none": 59.2
+    "paper_only": 220,
+    "pct_paper_only": 12.7,
+    "none": 964,
+    "pct_none": 55.7
    }
   ],
   "by_sponsor_type": [
@@ -2095,100 +2095,100 @@
     "due": 12275,
     "registry": 6822,
     "pct_registry": 55.6,
-    "paper_only": 1861,
-    "pct_paper_only": 15.2,
-    "none": 3592,
-    "pct_none": 29.3
+    "paper_only": 2101,
+    "pct_paper_only": 17.1,
+    "none": 3352,
+    "pct_none": 27.3
    },
    {
     "group": "Hospital",
     "due": 7932,
     "registry": 4659,
     "pct_registry": 58.7,
-    "paper_only": 756,
-    "pct_paper_only": 9.5,
-    "none": 2517,
-    "pct_none": 31.7
+    "paper_only": 877,
+    "pct_paper_only": 11.1,
+    "none": 2396,
+    "pct_none": 30.2
    },
    {
     "group": "Government",
     "due": 4340,
     "registry": 2432,
     "pct_registry": 56.0,
-    "paper_only": 252,
-    "pct_paper_only": 5.8,
-    "none": 1656,
-    "pct_none": 38.2
+    "paper_only": 286,
+    "pct_paper_only": 6.6,
+    "none": 1622,
+    "pct_none": 37.4
    },
    {
     "group": "Industry",
     "due": 3865,
     "registry": 1557,
     "pct_registry": 40.3,
-    "paper_only": 342,
-    "pct_paper_only": 8.8,
-    "none": 1966,
-    "pct_none": 50.9
+    "paper_only": 420,
+    "pct_paper_only": 10.9,
+    "none": 1888,
+    "pct_none": 48.8
    },
    {
     "group": "Individual",
     "due": 2548,
     "registry": 583,
     "pct_registry": 22.9,
-    "paper_only": 1122,
-    "pct_paper_only": 44.0,
-    "none": 843,
-    "pct_none": 33.1
+    "paper_only": 1180,
+    "pct_paper_only": 46.3,
+    "none": 785,
+    "pct_none": 30.8
    },
    {
     "group": "Research organisation",
     "due": 1508,
     "registry": 1035,
     "pct_registry": 68.6,
-    "paper_only": 7,
-    "pct_paper_only": 0.5,
-    "none": 466,
-    "pct_none": 30.9
+    "paper_only": 43,
+    "pct_paper_only": 2.9,
+    "none": 430,
+    "pct_none": 28.5
    },
    {
     "group": "Charity / foundation",
     "due": 1015,
     "registry": 584,
     "pct_registry": 57.5,
-    "paper_only": 173,
-    "pct_paper_only": 17.0,
-    "none": 258,
-    "pct_none": 25.4
+    "paper_only": 181,
+    "pct_paper_only": 17.8,
+    "none": 250,
+    "pct_none": 24.6
    },
    {
     "group": "Other",
     "due": 666,
     "registry": 301,
     "pct_registry": 45.2,
-    "paper_only": 167,
-    "pct_paper_only": 25.1,
-    "none": 198,
-    "pct_none": 29.7
+    "paper_only": 177,
+    "pct_paper_only": 26.6,
+    "none": 188,
+    "pct_none": 28.2
    },
    {
     "group": "Not stated",
     "due": 559,
     "registry": 221,
     "pct_registry": 39.5,
-    "paper_only": 10,
-    "pct_paper_only": 1.8,
-    "none": 328,
-    "pct_none": 58.7
+    "paper_only": 37,
+    "pct_paper_only": 6.6,
+    "none": 301,
+    "pct_none": 53.8
    },
    {
     "group": "Collaborative group",
     "due": 338,
     "registry": 102,
     "pct_registry": 30.2,
-    "paper_only": 144,
-    "pct_paper_only": 42.6,
-    "none": 92,
-    "pct_none": 27.2
+    "paper_only": 155,
+    "pct_paper_only": 45.9,
+    "none": 81,
+    "pct_none": 24.0
    }
   ],
   "by_phase": [
@@ -2197,170 +2197,100 @@
     "due": 15699,
     "registry": 10074,
     "pct_registry": 64.2,
-    "paper_only": 425,
-    "pct_paper_only": 2.7,
-    "none": 5200,
-    "pct_none": 33.1
+    "paper_only": 614,
+    "pct_paper_only": 3.9,
+    "none": 5011,
+    "pct_none": 31.9
    },
    {
     "group": "Not Applicable",
     "due": 13925,
     "registry": 5923,
     "pct_registry": 42.5,
-    "paper_only": 3230,
-    "pct_paper_only": 23.2,
-    "none": 4772,
-    "pct_none": 34.3
+    "paper_only": 3570,
+    "pct_paper_only": 25.6,
+    "none": 4432,
+    "pct_none": 31.8
    },
    {
     "group": "Phase 1",
-    "due": 902,
-    "registry": 104,
-    "pct_registry": 11.5,
-    "paper_only": 221,
-    "pct_paper_only": 24.5,
-    "none": 577,
-    "pct_none": 64.0
-   },
-   {
-    "group": "Phase II",
-    "due": 724,
-    "registry": 540,
-    "pct_registry": 74.6,
-    "paper_only": 2,
-    "pct_paper_only": 0.3,
-    "none": 182,
-    "pct_none": 25.1
-   },
-   {
-    "group": "Phase III",
-    "due": 626,
-    "registry": 480,
-    "pct_registry": 76.7,
-    "paper_only": 3,
-    "pct_paper_only": 0.5,
-    "none": 143,
-    "pct_none": 22.8
-   },
-   {
-    "group": "Phase 4",
-    "due": 625,
-    "registry": 129,
-    "pct_registry": 20.6,
-    "paper_only": 311,
-    "pct_paper_only": 49.8,
-    "none": 185,
-    "pct_none": 29.6
+    "due": 1451,
+    "registry": 363,
+    "pct_registry": 25.0,
+    "paper_only": 255,
+    "pct_paper_only": 17.6,
+    "none": 833,
+    "pct_none": 57.4
    },
    {
     "group": "Phase 2",
-    "due": 551,
-    "registry": 136,
-    "pct_registry": 24.7,
-    "paper_only": 264,
-    "pct_paper_only": 47.9,
-    "none": 151,
-    "pct_none": 27.4
+    "due": 1275,
+    "registry": 676,
+    "pct_registry": 53.0,
+    "paper_only": 288,
+    "pct_paper_only": 22.6,
+    "none": 311,
+    "pct_none": 24.4
    },
    {
-    "group": "Phase I",
-    "due": 549,
-    "registry": 259,
-    "pct_registry": 47.2,
-    "paper_only": 4,
-    "pct_paper_only": 0.7,
-    "none": 286,
-    "pct_none": 52.1
-   },
-   {
-    "group": "Phase IV",
-    "due": 415,
-    "registry": 281,
-    "pct_registry": 67.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 134,
-    "pct_none": 32.3
+    "group": "Phase 4",
+    "due": 1040,
+    "registry": 410,
+    "pct_registry": 39.4,
+    "paper_only": 328,
+    "pct_paper_only": 31.5,
+    "none": 302,
+    "pct_none": 29.0
    },
    {
     "group": "Phase 3",
-    "due": 399,
-    "registry": 98,
-    "pct_registry": 24.6,
-    "paper_only": 208,
-    "pct_paper_only": 52.1,
-    "none": 93,
-    "pct_none": 23.3
+    "due": 1025,
+    "registry": 578,
+    "pct_registry": 56.4,
+    "paper_only": 225,
+    "pct_paper_only": 22.0,
+    "none": 222,
+    "pct_none": 21.7
    },
    {
     "group": "Phase 1 / Phase 2",
-    "due": 130,
-    "registry": 34,
-    "pct_registry": 26.2,
-    "paper_only": 59,
-    "pct_paper_only": 45.4,
-    "none": 37,
-    "pct_none": 28.5
-   },
-   {
-    "group": "Phase I/II",
-    "due": 116,
-    "registry": 80,
-    "pct_registry": 69.0,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 36,
-    "pct_none": 31.0
-   },
-   {
-    "group": "Phase 3 / Phase 4",
-    "due": 103,
-    "registry": 22,
-    "pct_registry": 21.4,
-    "paper_only": 46,
-    "pct_paper_only": 44.7,
-    "none": 35,
-    "pct_none": 34.0
-   },
-   {
-    "group": "Phase II/III",
-    "due": 101,
-    "registry": 71,
-    "pct_registry": 70.3,
-    "paper_only": 1,
-    "pct_paper_only": 1.0,
-    "none": 29,
-    "pct_none": 28.7
+    "due": 246,
+    "registry": 114,
+    "pct_registry": 46.3,
+    "paper_only": 60,
+    "pct_paper_only": 24.4,
+    "none": 72,
+    "pct_none": 29.3
    },
    {
     "group": "Phase 2 / Phase 3",
-    "due": 95,
-    "registry": 32,
-    "pct_registry": 33.7,
-    "paper_only": 43,
-    "pct_paper_only": 45.3,
-    "none": 20,
-    "pct_none": 21.1
+    "due": 196,
+    "registry": 103,
+    "pct_registry": 52.6,
+    "paper_only": 48,
+    "pct_paper_only": 24.5,
+    "none": 45,
+    "pct_none": 23.0
    },
    {
-    "group": "Phase III/IV",
-    "due": 48,
-    "registry": 26,
-    "pct_registry": 54.2,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 22,
-    "pct_none": 45.8
+    "group": "Phase 3 / Phase 4",
+    "due": 151,
+    "registry": 48,
+    "pct_registry": 31.8,
+    "paper_only": 51,
+    "pct_paper_only": 33.8,
+    "none": 52,
+    "pct_none": 34.4
    },
    {
     "group": "Phase 0",
     "due": 38,
     "registry": 7,
     "pct_registry": 18.4,
-    "paper_only": 17,
-    "pct_paper_only": 44.7,
-    "none": 14,
-    "pct_none": 36.8
+    "paper_only": 18,
+    "pct_paper_only": 47.4,
+    "none": 13,
+    "pct_none": 34.2
    }
   ],
   "by_study_type": [
@@ -2369,30 +2299,30 @@
     "due": 30791,
     "registry": 16282,
     "pct_registry": 52.9,
-    "paper_only": 4357,
-    "pct_paper_only": 14.2,
-    "none": 10152,
-    "pct_none": 33.0
+    "paper_only": 4902,
+    "pct_paper_only": 15.9,
+    "none": 9607,
+    "pct_none": 31.2
    },
    {
     "group": "Observational",
     "due": 4210,
     "registry": 1990,
     "pct_registry": 47.3,
-    "paper_only": 477,
-    "pct_paper_only": 11.3,
-    "none": 1743,
-    "pct_none": 41.4
+    "paper_only": 553,
+    "pct_paper_only": 13.1,
+    "none": 1667,
+    "pct_none": 39.6
    },
    {
     "group": "Other",
     "due": 45,
     "registry": 24,
     "pct_registry": 53.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 21,
-    "pct_none": 46.7
+    "paper_only": 2,
+    "pct_paper_only": 4.4,
+    "none": 19,
+    "pct_none": 42.2
    }
   ],
   "by_condition": [
@@ -2401,390 +2331,390 @@
     "due": 3374,
     "registry": 1901,
     "pct_registry": 56.3,
-    "paper_only": 452,
-    "pct_paper_only": 13.4,
-    "none": 1021,
-    "pct_none": 30.3
+    "paper_only": 509,
+    "pct_paper_only": 15.1,
+    "none": 964,
+    "pct_none": 28.6
    },
    {
     "group": "Mental and Behavioural Disorders",
     "due": 3120,
     "registry": 2217,
     "pct_registry": 71.1,
-    "paper_only": 33,
-    "pct_paper_only": 1.1,
-    "none": 870,
-    "pct_none": 27.9
+    "paper_only": 75,
+    "pct_paper_only": 2.4,
+    "none": 828,
+    "pct_none": 26.5
    },
    {
     "group": "Other",
     "due": 2502,
     "registry": 1531,
     "pct_registry": 61.2,
-    "paper_only": 81,
-    "pct_paper_only": 3.2,
-    "none": 890,
-    "pct_none": 35.6
+    "paper_only": 111,
+    "pct_paper_only": 4.4,
+    "none": 860,
+    "pct_none": 34.4
    },
    {
     "group": "Nutritional, Metabolic, Endocrine",
     "due": 2011,
     "registry": 1372,
     "pct_registry": 68.2,
-    "paper_only": 12,
-    "pct_paper_only": 0.6,
-    "none": 627,
-    "pct_none": 31.2
+    "paper_only": 46,
+    "pct_paper_only": 2.3,
+    "none": 593,
+    "pct_none": 29.5
    },
    {
     "group": "Circulatory System",
     "due": 1987,
     "registry": 1397,
     "pct_registry": 70.3,
-    "paper_only": 7,
-    "pct_paper_only": 0.4,
-    "none": 583,
-    "pct_none": 29.3
+    "paper_only": 28,
+    "pct_paper_only": 1.4,
+    "none": 562,
+    "pct_none": 28.3
    },
    {
     "group": "Mental Health",
     "due": 1835,
     "registry": 443,
     "pct_registry": 24.1,
-    "paper_only": 793,
-    "pct_paper_only": 43.2,
-    "none": 599,
-    "pct_none": 32.6
+    "paper_only": 845,
+    "pct_paper_only": 46.0,
+    "none": 547,
+    "pct_none": 29.8
    },
    {
     "group": "Respiratory",
     "due": 1812,
     "registry": 890,
     "pct_registry": 49.1,
-    "paper_only": 332,
-    "pct_paper_only": 18.3,
-    "none": 590,
-    "pct_none": 32.6
+    "paper_only": 361,
+    "pct_paper_only": 19.9,
+    "none": 561,
+    "pct_none": 31.0
    },
    {
     "group": "Surgery",
     "due": 1690,
     "registry": 718,
     "pct_registry": 42.5,
-    "paper_only": 242,
-    "pct_paper_only": 14.3,
-    "none": 730,
-    "pct_none": 43.2
+    "paper_only": 278,
+    "pct_paper_only": 16.4,
+    "none": 694,
+    "pct_none": 41.1
    },
    {
     "group": "Musculoskeletal Diseases",
     "due": 1625,
     "registry": 1071,
     "pct_registry": 65.9,
-    "paper_only": 4,
-    "pct_paper_only": 0.2,
-    "none": 550,
-    "pct_none": 33.8
+    "paper_only": 26,
+    "pct_paper_only": 1.6,
+    "none": 528,
+    "pct_none": 32.5
    },
    {
     "group": "Infections and Infestations",
     "due": 1567,
     "registry": 1092,
     "pct_registry": 69.7,
-    "paper_only": 13,
-    "pct_paper_only": 0.8,
-    "none": 462,
-    "pct_none": 29.5
+    "paper_only": 46,
+    "pct_paper_only": 2.9,
+    "none": 429,
+    "pct_none": 27.4
    },
    {
     "group": "Public Health",
     "due": 1422,
     "registry": 321,
     "pct_registry": 22.6,
-    "paper_only": 694,
-    "pct_paper_only": 48.8,
-    "none": 407,
-    "pct_none": 28.6
+    "paper_only": 726,
+    "pct_paper_only": 51.1,
+    "none": 375,
+    "pct_none": 26.4
    },
    {
     "group": "Musculoskeletal",
     "due": 1170,
     "registry": 252,
     "pct_registry": 21.5,
-    "paper_only": 492,
-    "pct_paper_only": 42.1,
-    "none": 426,
-    "pct_none": 36.4
+    "paper_only": 532,
+    "pct_paper_only": 45.5,
+    "none": 386,
+    "pct_none": 33.0
    },
    {
     "group": "Neurological",
     "due": 1068,
     "registry": 259,
     "pct_registry": 24.3,
-    "paper_only": 399,
-    "pct_paper_only": 37.4,
-    "none": 410,
-    "pct_none": 38.4
+    "paper_only": 434,
+    "pct_paper_only": 40.6,
+    "none": 375,
+    "pct_none": 35.1
    },
    {
     "group": "Pregnancy and Childbirth",
     "due": 1043,
     "registry": 712,
     "pct_registry": 68.3,
-    "paper_only": 13,
-    "pct_paper_only": 1.2,
-    "none": 318,
-    "pct_none": 30.5
+    "paper_only": 25,
+    "pct_paper_only": 2.4,
+    "none": 306,
+    "pct_none": 29.3
    },
    {
     "group": "Diet and Nutrition",
     "due": 1041,
     "registry": 219,
     "pct_registry": 21.0,
-    "paper_only": 510,
-    "pct_paper_only": 49.0,
-    "none": 312,
-    "pct_none": 30.0
+    "paper_only": 547,
+    "pct_paper_only": 52.5,
+    "none": 275,
+    "pct_none": 26.4
    },
    {
     "group": "Physical Medicine / Rehabilitation",
     "due": 991,
     "registry": 220,
     "pct_registry": 22.2,
-    "paper_only": 419,
-    "pct_paper_only": 42.3,
-    "none": 352,
-    "pct_none": 35.5
+    "paper_only": 458,
+    "pct_paper_only": 46.2,
+    "none": 313,
+    "pct_none": 31.6
    },
    {
     "group": "Nervous System Diseases",
     "due": 942,
     "registry": 625,
     "pct_registry": 66.3,
-    "paper_only": 11,
-    "pct_paper_only": 1.2,
-    "none": 306,
-    "pct_none": 32.5
+    "paper_only": 18,
+    "pct_paper_only": 1.9,
+    "none": 299,
+    "pct_none": 31.7
    },
    {
     "group": "Cardiovascular",
     "due": 928,
     "registry": 204,
     "pct_registry": 22.0,
-    "paper_only": 428,
-    "pct_paper_only": 46.1,
-    "none": 296,
-    "pct_none": 31.9
+    "paper_only": 453,
+    "pct_paper_only": 48.8,
+    "none": 271,
+    "pct_none": 29.2
    },
    {
     "group": "Metabolic and Endocrine",
     "due": 882,
     "registry": 185,
     "pct_registry": 21.0,
-    "paper_only": 413,
-    "pct_paper_only": 46.8,
-    "none": 284,
-    "pct_none": 32.2
+    "paper_only": 442,
+    "pct_paper_only": 50.1,
+    "none": 255,
+    "pct_none": 28.9
    },
    {
     "group": "Anaesthesiology",
     "due": 878,
     "registry": 186,
     "pct_registry": 21.2,
-    "paper_only": 351,
-    "pct_paper_only": 40.0,
-    "none": 341,
-    "pct_none": 38.8
+    "paper_only": 386,
+    "pct_paper_only": 44.0,
+    "none": 306,
+    "pct_none": 34.9
    },
    {
     "group": "Digestive System",
     "due": 796,
     "registry": 468,
     "pct_registry": 58.8,
-    "paper_only": 1,
-    "pct_paper_only": 0.1,
-    "none": 327,
-    "pct_none": 41.1
+    "paper_only": 14,
+    "pct_paper_only": 1.8,
+    "none": 314,
+    "pct_none": 39.4
    },
    {
     "group": "Oral Health",
     "due": 771,
     "registry": 452,
     "pct_registry": 58.6,
-    "paper_only": 5,
-    "pct_paper_only": 0.6,
-    "none": 314,
-    "pct_none": 40.7
+    "paper_only": 18,
+    "pct_paper_only": 2.3,
+    "none": 301,
+    "pct_none": 39.0
    },
    {
     "group": "Urological and Genital Diseases",
     "due": 738,
     "registry": 439,
     "pct_registry": 59.5,
-    "paper_only": 8,
-    "pct_paper_only": 1.1,
-    "none": 291,
-    "pct_none": 39.4
+    "paper_only": 17,
+    "pct_paper_only": 2.3,
+    "none": 282,
+    "pct_none": 38.2
    },
    {
     "group": "Infection",
     "due": 678,
     "registry": 151,
     "pct_registry": 22.3,
-    "paper_only": 296,
-    "pct_paper_only": 43.7,
-    "none": 231,
-    "pct_none": 34.1
+    "paper_only": 311,
+    "pct_paper_only": 45.9,
+    "none": 216,
+    "pct_none": 31.9
    },
    {
     "group": "Oral and Gastrointestinal",
     "due": 674,
     "registry": 141,
     "pct_registry": 20.9,
-    "paper_only": 259,
-    "pct_paper_only": 38.4,
-    "none": 274,
-    "pct_none": 40.7
+    "paper_only": 286,
+    "pct_paper_only": 42.4,
+    "none": 247,
+    "pct_none": 36.6
    },
    {
     "group": "Reproductive Health and Childbirth",
     "due": 667,
     "registry": 156,
     "pct_registry": 23.4,
-    "paper_only": 291,
-    "pct_paper_only": 43.6,
-    "none": 220,
-    "pct_none": 33.0
+    "paper_only": 301,
+    "pct_paper_only": 45.1,
+    "none": 210,
+    "pct_none": 31.5
    },
    {
     "group": "Injury, Occupational Diseases, Poisoning",
     "due": 571,
     "registry": 344,
     "pct_registry": 60.2,
-    "paper_only": 2,
-    "pct_paper_only": 0.4,
-    "none": 225,
-    "pct_none": 39.4
+    "paper_only": 12,
+    "pct_paper_only": 2.1,
+    "none": 215,
+    "pct_none": 37.7
    },
    {
     "group": "Signs and Symptoms",
     "due": 568,
     "registry": 344,
     "pct_registry": 60.6,
-    "paper_only": 1,
-    "pct_paper_only": 0.2,
-    "none": 223,
-    "pct_none": 39.3
+    "paper_only": 10,
+    "pct_paper_only": 1.8,
+    "none": 214,
+    "pct_none": 37.7
    },
    {
     "group": "Eye Diseases",
     "due": 527,
     "registry": 339,
     "pct_registry": 64.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 188,
-    "pct_none": 35.7
+    "paper_only": 9,
+    "pct_paper_only": 1.7,
+    "none": 179,
+    "pct_none": 34.0
    },
    {
     "group": "Inflammatory and Immune System",
     "due": 415,
     "registry": 82,
     "pct_registry": 19.8,
-    "paper_only": 163,
-    "pct_paper_only": 39.3,
-    "none": 170,
-    "pct_none": 41.0
+    "paper_only": 176,
+    "pct_paper_only": 42.4,
+    "none": 157,
+    "pct_none": 37.8
    },
    {
     "group": "Injuries and Accidents",
     "due": 414,
     "registry": 96,
     "pct_registry": 23.2,
-    "paper_only": 181,
-    "pct_paper_only": 43.7,
-    "none": 137,
-    "pct_none": 33.1
+    "paper_only": 188,
+    "pct_paper_only": 45.4,
+    "none": 130,
+    "pct_none": 31.4
    },
    {
     "group": "Skin and Connective Tissue Diseases",
     "due": 398,
     "registry": 236,
     "pct_registry": 59.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 162,
-    "pct_none": 40.7
+    "paper_only": 3,
+    "pct_paper_only": 0.8,
+    "none": 159,
+    "pct_none": 39.9
    },
    {
     "group": "Alternative and Complementary Medicine",
     "due": 319,
     "registry": 71,
     "pct_registry": 22.3,
-    "paper_only": 131,
-    "pct_paper_only": 41.1,
-    "none": 117,
-    "pct_none": 36.7
+    "paper_only": 141,
+    "pct_paper_only": 44.2,
+    "none": 107,
+    "pct_none": 33.5
    },
    {
     "group": "Renal and Urogenital",
     "due": 312,
     "registry": 72,
     "pct_registry": 23.1,
-    "paper_only": 118,
-    "pct_paper_only": 37.8,
-    "none": 122,
-    "pct_none": 39.1
+    "paper_only": 127,
+    "pct_paper_only": 40.7,
+    "none": 113,
+    "pct_none": 36.2
    },
    {
     "group": "Skin",
     "due": 286,
     "registry": 53,
     "pct_registry": 18.5,
-    "paper_only": 98,
-    "pct_paper_only": 34.3,
-    "none": 135,
-    "pct_none": 47.2
+    "paper_only": 107,
+    "pct_paper_only": 37.4,
+    "none": 126,
+    "pct_none": 44.1
    },
    {
     "group": "Stroke",
     "due": 242,
     "registry": 75,
     "pct_registry": 31.0,
-    "paper_only": 105,
-    "pct_paper_only": 43.4,
-    "none": 62,
-    "pct_none": 25.6
+    "paper_only": 113,
+    "pct_paper_only": 46.7,
+    "none": 54,
+    "pct_none": 22.3
    },
    {
     "group": "Eye",
     "due": 227,
     "registry": 35,
     "pct_registry": 15.4,
-    "paper_only": 83,
-    "pct_paper_only": 36.6,
-    "none": 109,
-    "pct_none": 48.0
+    "paper_only": 92,
+    "pct_paper_only": 40.5,
+    "none": 100,
+    "pct_none": 44.1
    },
    {
     "group": "Blood",
     "due": 191,
     "registry": 33,
     "pct_registry": 17.3,
-    "paper_only": 75,
-    "pct_paper_only": 39.3,
-    "none": 83,
-    "pct_none": 43.5
+    "paper_only": 81,
+    "pct_paper_only": 42.4,
+    "none": 77,
+    "pct_none": 40.3
    },
    {
     "group": "Neonatal Diseases",
     "due": 184,
     "registry": 131,
     "pct_registry": 71.2,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 53,
-    "pct_none": 28.8
+    "paper_only": 1,
+    "pct_paper_only": 0.5,
+    "none": 52,
+    "pct_none": 28.3
    },
    {
     "group": "Haematological Disorders",
@@ -2801,30 +2731,30 @@
     "due": 153,
     "registry": 91,
     "pct_registry": 59.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 62,
-    "pct_none": 40.5
+    "paper_only": 1,
+    "pct_paper_only": 0.7,
+    "none": 61,
+    "pct_none": 39.9
    },
    {
     "group": "Human Genetics and Inherited Disorders",
     "due": 143,
     "registry": 21,
     "pct_registry": 14.7,
-    "paper_only": 68,
-    "pct_paper_only": 47.6,
-    "none": 54,
-    "pct_none": 37.8
+    "paper_only": 70,
+    "pct_paper_only": 49.0,
+    "none": 52,
+    "pct_none": 36.4
    },
    {
     "group": "Emergency medicine",
     "due": 81,
     "registry": 24,
     "pct_registry": 29.6,
-    "paper_only": 32,
-    "pct_paper_only": 39.5,
-    "none": 25,
-    "pct_none": 30.9
+    "paper_only": 33,
+    "pct_paper_only": 40.7,
+    "none": 24,
+    "pct_none": 29.6
    },
    {
     "group": "Ear",
@@ -2869,19 +2799,19 @@
      "due": 2990,
      "registry": 2479,
      "pct_registry": 82.9,
-     "paper_only": 29,
-     "pct_paper_only": 1.0,
-     "none": 482,
-     "pct_none": 16.1
+     "paper_only": 49,
+     "pct_paper_only": 1.6,
+     "none": 462,
+     "pct_none": 15.5
     },
     "after": {
      "due": 1685,
      "registry": 1307,
      "pct_registry": 77.6,
-     "paper_only": 25,
-     "pct_paper_only": 1.5,
-     "none": 353,
-     "pct_none": 20.9
+     "paper_only": 41,
+     "pct_paper_only": 2.4,
+     "none": 337,
+     "pct_none": 20.0
     }
    },
    {
@@ -2897,19 +2827,19 @@
      "due": 855,
      "registry": 685,
      "pct_registry": 80.1,
-     "paper_only": 13,
-     "pct_paper_only": 1.5,
-     "none": 157,
-     "pct_none": 18.4
+     "paper_only": 24,
+     "pct_paper_only": 2.8,
+     "none": 146,
+     "pct_none": 17.1
     },
     "after": {
      "due": 261,
      "registry": 178,
      "pct_registry": 68.2,
-     "paper_only": 5,
-     "pct_paper_only": 1.9,
-     "none": 78,
-     "pct_none": 29.9
+     "paper_only": 13,
+     "pct_paper_only": 5.0,
+     "none": 70,
+     "pct_none": 26.8
     }
    },
    {
@@ -2925,19 +2855,19 @@
      "due": 423,
      "registry": 325,
      "pct_registry": 76.8,
-     "paper_only": 5,
-     "pct_paper_only": 1.2,
-     "none": 93,
-     "pct_none": 22.0
+     "paper_only": 12,
+     "pct_paper_only": 2.8,
+     "none": 86,
+     "pct_none": 20.3
     },
     "after": {
      "due": 159,
      "registry": 109,
      "pct_registry": 68.6,
-     "paper_only": 5,
-     "pct_paper_only": 3.1,
-     "none": 45,
-     "pct_none": 28.3
+     "paper_only": 7,
+     "pct_paper_only": 4.4,
+     "none": 43,
+     "pct_none": 27.0
     }
    },
    {
@@ -2953,10 +2883,10 @@
      "due": 321,
      "registry": 241,
      "pct_registry": 75.1,
-     "paper_only": 3,
-     "pct_paper_only": 0.9,
-     "none": 77,
-     "pct_none": 24.0
+     "paper_only": 7,
+     "pct_paper_only": 2.2,
+     "none": 73,
+     "pct_none": 22.7
     },
     "after": {
      "due": 17,
@@ -2981,10 +2911,10 @@
      "due": 279,
      "registry": 218,
      "pct_registry": 78.1,
-     "paper_only": 7,
-     "pct_paper_only": 2.5,
-     "none": 54,
-     "pct_none": 19.4
+     "paper_only": 9,
+     "pct_paper_only": 3.2,
+     "none": 52,
+     "pct_none": 18.6
     },
     "after": {
      "due": 32,
@@ -3009,19 +2939,19 @@
      "due": 271,
      "registry": 87,
      "pct_registry": 32.1,
-     "paper_only": 130,
-     "pct_paper_only": 48.0,
-     "none": 54,
-     "pct_none": 19.9
+     "paper_only": 134,
+     "pct_paper_only": 49.4,
+     "none": 50,
+     "pct_none": 18.5
     },
     "after": {
      "due": 74,
      "registry": 25,
      "pct_registry": 33.8,
-     "paper_only": 24,
-     "pct_paper_only": 32.4,
-     "none": 25,
-     "pct_none": 33.8
+     "paper_only": 26,
+     "pct_paper_only": 35.1,
+     "none": 23,
+     "pct_none": 31.1
     }
    },
    {
@@ -3037,19 +2967,19 @@
      "due": 132,
      "registry": 92,
      "pct_registry": 69.7,
-     "paper_only": 12,
-     "pct_paper_only": 9.1,
-     "none": 28,
-     "pct_none": 21.2
+     "paper_only": 20,
+     "pct_paper_only": 15.2,
+     "none": 20,
+     "pct_none": 15.2
     },
     "after": {
      "due": 64,
      "registry": 40,
      "pct_registry": 62.5,
-     "paper_only": 5,
-     "pct_paper_only": 7.8,
-     "none": 19,
-     "pct_none": 29.7
+     "paper_only": 8,
+     "pct_paper_only": 12.5,
+     "none": 16,
+     "pct_none": 25.0
     }
    },
    {
@@ -3065,19 +2995,19 @@
      "due": 88,
      "registry": 73,
      "pct_registry": 83.0,
-     "paper_only": 1,
-     "pct_paper_only": 1.1,
-     "none": 14,
-     "pct_none": 15.9
+     "paper_only": 4,
+     "pct_paper_only": 4.5,
+     "none": 11,
+     "pct_none": 12.5
     },
     "after": {
      "due": 31,
      "registry": 22,
      "pct_registry": 71.0,
-     "paper_only": 0,
-     "pct_paper_only": 0.0,
-     "none": 9,
-     "pct_none": 29.0
+     "paper_only": 2,
+     "pct_paper_only": 6.5,
+     "none": 7,
+     "pct_none": 22.6
     }
    },
    {
@@ -3093,19 +3023,19 @@
      "due": 81,
      "registry": 65,
      "pct_registry": 80.2,
-     "paper_only": 3,
-     "pct_paper_only": 3.7,
-     "none": 13,
-     "pct_none": 16.0
+     "paper_only": 4,
+     "pct_paper_only": 4.9,
+     "none": 12,
+     "pct_none": 14.8
     },
     "after": {
      "due": 77,
      "registry": 61,
      "pct_registry": 79.2,
-     "paper_only": 3,
-     "pct_paper_only": 3.9,
-     "none": 13,
-     "pct_none": 16.9
+     "paper_only": 4,
+     "pct_paper_only": 5.2,
+     "none": 12,
+     "pct_none": 15.6
     }
    },
    {
@@ -3121,19 +3051,19 @@
      "due": 46,
      "registry": 34,
      "pct_registry": 73.9,
-     "paper_only": 3,
-     "pct_paper_only": 6.5,
-     "none": 9,
-     "pct_none": 19.6
+     "paper_only": 4,
+     "pct_paper_only": 8.7,
+     "none": 8,
+     "pct_none": 17.4
     },
     "after": {
      "due": 21,
      "registry": 15,
      "pct_registry": 71.4,
-     "paper_only": 2,
-     "pct_paper_only": 9.5,
-     "none": 4,
-     "pct_none": 19.0
+     "paper_only": 3,
+     "pct_paper_only": 14.3,
+     "none": 3,
+     "pct_none": 14.3
     }
    },
    {
@@ -3259,10 +3189,10 @@
      "due": 9,
      "registry": 7,
      "pct_registry": 77.8,
-     "paper_only": 1,
-     "pct_paper_only": 11.1,
-     "none": 1,
-     "pct_none": 11.1
+     "paper_only": 2,
+     "pct_paper_only": 22.2,
+     "none": 0,
+     "pct_none": 0.0
     },
     "after": {
      "due": 1,
@@ -3449,10 +3379,10 @@
     "due": 2966,
     "registry": 2457,
     "pct_registry": 82.8,
-    "paper_only": 29,
-    "pct_paper_only": 1.0,
-    "none": 480,
-    "pct_none": 16.2
+    "paper_only": 49,
+    "pct_paper_only": 1.7,
+    "none": 460,
+    "pct_none": 15.5
    },
    {
     "funder": "National Health and Medical Research Council (NHMRC)",
@@ -3464,10 +3394,10 @@
     "due": 1275,
     "registry": 376,
     "pct_registry": 29.5,
-    "paper_only": 704,
-    "pct_paper_only": 55.2,
-    "none": 195,
-    "pct_none": 15.3
+    "paper_only": 722,
+    "pct_paper_only": 56.6,
+    "none": 177,
+    "pct_none": 13.9
    },
    {
     "funder": "UK Medical Research Council",
@@ -3479,10 +3409,10 @@
     "due": 855,
     "registry": 685,
     "pct_registry": 80.1,
-    "paper_only": 13,
-    "pct_paper_only": 1.5,
-    "none": 157,
-    "pct_none": 18.4
+    "paper_only": 24,
+    "pct_paper_only": 2.8,
+    "none": 146,
+    "pct_none": 17.1
    },
    {
     "funder": "NHS R&D Support Funding",
@@ -3493,10 +3423,10 @@
     "due": 239,
     "registry": 103,
     "pct_registry": 43.1,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 136,
-    "pct_none": 56.9
+    "paper_only": 1,
+    "pct_paper_only": 0.4,
+    "none": 135,
+    "pct_none": 56.5
    },
    {
     "funder": "Wellcome Trust",
@@ -3508,10 +3438,10 @@
     "due": 407,
     "registry": 314,
     "pct_registry": 77.1,
-    "paper_only": 4,
-    "pct_paper_only": 1.0,
-    "none": 89,
-    "pct_none": 21.9
+    "paper_only": 11,
+    "pct_paper_only": 2.7,
+    "none": 82,
+    "pct_none": 20.1
    },
    {
     "funder": "Damascus University",
@@ -3523,10 +3453,10 @@
     "due": 139,
     "registry": 51,
     "pct_registry": 36.7,
-    "paper_only": 9,
-    "pct_paper_only": 6.5,
-    "none": 79,
-    "pct_none": 56.8
+    "paper_only": 12,
+    "pct_paper_only": 8.6,
+    "none": 76,
+    "pct_none": 54.7
    },
    {
     "funder": "Canadian Institutes of Health Research (CIHR)",
@@ -3538,10 +3468,10 @@
     "due": 320,
     "registry": 240,
     "pct_registry": 75.0,
-    "paper_only": 3,
-    "pct_paper_only": 0.9,
-    "none": 77,
-    "pct_none": 24.1
+    "paper_only": 7,
+    "pct_paper_only": 2.2,
+    "none": 73,
+    "pct_none": 22.8
    },
    {
     "funder": "ZonMw",
@@ -3553,40 +3483,10 @@
     "due": 279,
     "registry": 218,
     "pct_registry": 78.1,
-    "paper_only": 7,
-    "pct_paper_only": 2.5,
-    "none": 54,
-    "pct_none": 19.4
-   },
-   {
-    "funder": "Health Research Council of New Zealand",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 48,
-    "due": 271,
-    "registry": 87,
-    "pct_registry": 32.1,
-    "paper_only": 130,
-    "pct_paper_only": 48.0,
-    "none": 54,
-    "pct_none": 19.9
-   },
-   {
-    "funder": "University of Auckland",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 6,
-    "due": 101,
-    "registry": 21,
-    "pct_registry": 20.8,
-    "paper_only": 27,
-    "pct_paper_only": 26.7,
-    "none": 53,
-    "pct_none": 52.5
+    "paper_only": 9,
+    "pct_paper_only": 3.2,
+    "none": 52,
+    "pct_none": 18.6
    },
    {
     "funder": "Cancer Research UK",
@@ -3598,10 +3498,40 @@
     "due": 335,
     "registry": 279,
     "pct_registry": 83.3,
-    "paper_only": 4,
-    "pct_paper_only": 1.2,
-    "none": 52,
-    "pct_none": 15.5
+    "paper_only": 5,
+    "pct_paper_only": 1.5,
+    "none": 51,
+    "pct_none": 15.2
+   },
+   {
+    "funder": "Health Research Council of New Zealand",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 48,
+    "due": 271,
+    "registry": 87,
+    "pct_registry": 32.1,
+    "paper_only": 134,
+    "pct_paper_only": 49.4,
+    "none": 50,
+    "pct_none": 18.5
+   },
+   {
+    "funder": "University of Auckland",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 6,
+    "due": 101,
+    "registry": 21,
+    "pct_registry": 20.8,
+    "paper_only": 30,
+    "pct_paper_only": 29.7,
+    "none": 50,
+    "pct_none": 49.5
    },
    {
     "funder": "F. Hoffmann-La Roche",
@@ -3613,10 +3543,10 @@
     "due": 68,
     "registry": 19,
     "pct_registry": 27.9,
-    "paper_only": 1,
-    "pct_paper_only": 1.5,
-    "none": 48,
-    "pct_none": 70.6
+    "paper_only": 2,
+    "pct_paper_only": 2.9,
+    "none": 47,
+    "pct_none": 69.1
    },
    {
     "funder": "Leeds Teaching Hospitals NHS Trust (UK)",
@@ -3647,19 +3577,19 @@
     "pct_none": 42.7
    },
    {
-    "funder": "Australian Research Council",
+    "funder": "National Natural Science Foundation of China",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 47,
-    "due": 135,
-    "registry": 48,
-    "pct_registry": 35.6,
-    "paper_only": 56,
-    "pct_paper_only": 41.5,
-    "none": 31,
-    "pct_none": 23.0
+    "spellings": 23,
+    "due": 69,
+    "registry": 35,
+    "pct_registry": 50.7,
+    "paper_only": 5,
+    "pct_paper_only": 7.2,
+    "none": 29,
+    "pct_none": 42.0
    },
    {
     "funder": "Monash University",
@@ -3671,70 +3601,25 @@
     "due": 110,
     "registry": 35,
     "pct_registry": 31.8,
-    "paper_only": 44,
-    "pct_paper_only": 40.0,
-    "none": 31,
-    "pct_none": 28.2
-   },
-   {
-    "funder": "National Natural Science Foundation of China",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 23,
-    "due": 69,
-    "registry": 35,
-    "pct_registry": 50.7,
-    "paper_only": 3,
-    "pct_paper_only": 4.3,
-    "none": 31,
-    "pct_none": 44.9
-   },
-   {
-    "funder": "Bill and Melinda Gates Foundation",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 33,
-    "due": 132,
-    "registry": 92,
-    "pct_registry": 69.7,
-    "paper_only": 12,
-    "pct_paper_only": 9.1,
+    "paper_only": 47,
+    "pct_paper_only": 42.7,
     "none": 28,
-    "pct_none": 21.2
+    "pct_none": 25.5
    },
    {
-    "funder": "The University of Sydney",
+    "funder": "Australian Research Council",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 6,
-    "due": 107,
-    "registry": 26,
-    "pct_registry": 24.3,
-    "paper_only": 53,
-    "pct_paper_only": 49.5,
-    "none": 28,
-    "pct_none": 26.2
-   },
-   {
-    "funder": "University of Otago",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 5,
-    "due": 82,
-    "registry": 17,
-    "pct_registry": 20.7,
-    "paper_only": 37,
-    "pct_paper_only": 45.1,
-    "none": 28,
-    "pct_none": 34.1
+    "spellings": 47,
+    "due": 135,
+    "registry": 48,
+    "pct_registry": 35.6,
+    "paper_only": 61,
+    "pct_paper_only": 45.2,
+    "none": 26,
+    "pct_none": 19.3
    },
    {
     "funder": "University College London Hospitals NHS Trust (UK)",
@@ -3763,6 +3648,21 @@
     "pct_paper_only": 0.0,
     "none": 26,
     "pct_none": 72.2
+   },
+   {
+    "funder": "University of Otago",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 5,
+    "due": 82,
+    "registry": 17,
+    "pct_registry": 20.7,
+    "paper_only": 40,
+    "pct_paper_only": 48.8,
+    "none": 25,
+    "pct_none": 30.5
    },
    {
     "funder": "NHS Executive Northern and Yorkshire (UK)",
@@ -3821,48 +3721,19 @@
     "pct_none": 17.3
    },
    {
-    "funder": "World Health Organization",
+    "funder": "The University of Sydney",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 12,
-    "due": 61,
+    "spellings": 6,
+    "due": 107,
     "registry": 26,
-    "pct_registry": 42.6,
-    "paper_only": 12,
-    "pct_paper_only": 19.7,
+    "pct_registry": 24.3,
+    "paper_only": 58,
+    "pct_paper_only": 54.2,
     "none": 23,
-    "pct_none": 37.7
-   },
-   {
-    "funder": "University of South Australia",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 5,
-    "due": 60,
-    "registry": 18,
-    "pct_registry": 30.0,
-    "paper_only": 19,
-    "pct_paper_only": 31.7,
-    "none": 23,
-    "pct_none": 38.3
-   },
-   {
-    "funder": "Innovate UK",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 40,
-    "registry": 17,
-    "pct_registry": 42.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 23,
-    "pct_none": 57.5
+    "pct_none": 21.5
    },
    {
     "funder": "Generic Partners Pty Ltd",
@@ -3893,6 +3764,35 @@
     "pct_none": 43.1
    },
    {
+    "funder": "Innovate UK",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 40,
+    "registry": 17,
+    "pct_registry": 42.5,
+    "paper_only": 2,
+    "pct_paper_only": 5.0,
+    "none": 21,
+    "pct_none": 52.5
+   },
+   {
+    "funder": "Bill and Melinda Gates Foundation",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 33,
+    "due": 132,
+    "registry": 92,
+    "pct_registry": 69.7,
+    "paper_only": 20,
+    "pct_paper_only": 15.2,
+    "none": 20,
+    "pct_none": 15.2
+   },
+   {
     "funder": "The University of Queensland",
     "registries": [
      "ANZCTR",
@@ -3902,40 +3802,25 @@
     "due": 73,
     "registry": 22,
     "pct_registry": 30.1,
-    "paper_only": 30,
-    "pct_paper_only": 41.1,
-    "none": 21,
-    "pct_none": 28.8
-   },
-   {
-    "funder": "La Trobe University",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 1,
-    "due": 47,
-    "registry": 10,
-    "pct_registry": 21.3,
-    "paper_only": 16,
-    "pct_paper_only": 34.0,
-    "none": 21,
-    "pct_none": 44.7
-   },
-   {
-    "funder": "AstraZeneca",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 23,
-    "due": 86,
-    "registry": 61,
-    "pct_registry": 70.9,
-    "paper_only": 5,
-    "pct_paper_only": 5.8,
+    "paper_only": 31,
+    "pct_paper_only": 42.5,
     "none": 20,
-    "pct_none": 23.3
+    "pct_none": 27.4
+   },
+   {
+    "funder": "World Health Organization",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 12,
+    "due": 61,
+    "registry": 26,
+    "pct_registry": 42.6,
+    "paper_only": 15,
+    "pct_paper_only": 24.6,
+    "none": 20,
+    "pct_none": 32.8
    },
    {
     "funder": "Pfizer",
@@ -3953,18 +3838,19 @@
     "pct_none": 33.9
    },
    {
-    "funder": "Academic Medical Centre (AMC) (The Netherlands)",
+    "funder": "La Trobe University",
     "registries": [
+     "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 3,
-    "due": 44,
-    "registry": 24,
-    "pct_registry": 54.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
+    "spellings": 1,
+    "due": 47,
+    "registry": 10,
+    "pct_registry": 21.3,
+    "paper_only": 17,
+    "pct_paper_only": 36.2,
     "none": 20,
-    "pct_none": 45.5
+    "pct_none": 42.6
    },
    {
     "funder": "Universiti Malaya",
@@ -3982,63 +3868,19 @@
     "pct_none": 66.7
    },
    {
-    "funder": "European Commission",
+    "funder": "AstraZeneca",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 20,
-    "due": 74,
-    "registry": 55,
-    "pct_registry": 74.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
+    "spellings": 23,
+    "due": 86,
+    "registry": 61,
+    "pct_registry": 70.9,
+    "paper_only": 6,
+    "pct_paper_only": 7.0,
     "none": 19,
-    "pct_none": 25.7
-   },
-   {
-    "funder": "Macquarie University",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 53,
-    "registry": 15,
-    "pct_registry": 28.3,
-    "paper_only": 19,
-    "pct_paper_only": 35.8,
-    "none": 19,
-    "pct_none": 35.8
-   },
-   {
-    "funder": "University of New South Wales",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 7,
-    "due": 51,
-    "registry": 9,
-    "pct_registry": 17.6,
-    "paper_only": 23,
-    "pct_paper_only": 45.1,
-    "none": 19,
-    "pct_none": 37.3
-   },
-   {
-    "funder": "Fisher & Paykel Healthcare",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 9,
-    "due": 43,
-    "registry": 8,
-    "pct_registry": 18.6,
-    "paper_only": 16,
-    "pct_paper_only": 37.2,
-    "none": 19,
-    "pct_none": 44.2
+    "pct_none": 22.1
    },
    {
     "funder": "Ministry of Health",
@@ -4056,76 +3898,34 @@
     "pct_none": 44.2
    },
    {
-    "funder": "Brien Holden Vision Institute",
+    "funder": "European Commission",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 2,
-    "due": 33,
-    "registry": 4,
-    "pct_registry": 12.1,
-    "paper_only": 10,
-    "pct_paper_only": 30.3,
-    "none": 19,
-    "pct_none": 57.6
+    "spellings": 20,
+    "due": 74,
+    "registry": 55,
+    "pct_registry": 74.3,
+    "paper_only": 1,
+    "pct_paper_only": 1.4,
+    "none": 18,
+    "pct_none": 24.3
    },
    {
-    "funder": "Dr. Willmar Schwabe GmbH & Co. KG (Germany)",
+    "funder": "University of South Australia",
     "registries": [
+     "ANZCTR",
      "ISRCTN"
     ],
     "spellings": 5,
-    "due": 29,
-    "registry": 10,
-    "pct_registry": 34.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 19,
-    "pct_none": 65.5
-   },
-   {
-    "funder": "British Heart Foundation",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 28,
-    "due": 116,
-    "registry": 98,
-    "pct_registry": 84.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
+    "due": 60,
+    "registry": 18,
+    "pct_registry": 30.0,
+    "paper_only": 24,
+    "pct_paper_only": 40.0,
     "none": 18,
-    "pct_none": 15.5
-   },
-   {
-    "funder": "GlaxoSmithKline",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 12,
-    "due": 76,
-    "registry": 54,
-    "pct_registry": 71.1,
-    "paper_only": 4,
-    "pct_paper_only": 5.3,
-    "none": 18,
-    "pct_none": 23.7
-   },
-   {
-    "funder": "Curtin University",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 4,
-    "due": 61,
-    "registry": 15,
-    "pct_registry": 24.6,
-    "paper_only": 28,
-    "pct_paper_only": 45.9,
-    "none": 18,
-    "pct_none": 29.5
+    "pct_none": 30.0
    },
    {
     "funder": "Western Sydney University",
@@ -4143,6 +3943,49 @@
     "pct_none": 36.7
    },
    {
+    "funder": "Academic Medical Centre (AMC) (The Netherlands)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 44,
+    "registry": 24,
+    "pct_registry": 54.5,
+    "paper_only": 2,
+    "pct_paper_only": 4.5,
+    "none": 18,
+    "pct_none": 40.9
+   },
+   {
+    "funder": "British Heart Foundation",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 28,
+    "due": 116,
+    "registry": 98,
+    "pct_registry": 84.5,
+    "paper_only": 1,
+    "pct_paper_only": 0.9,
+    "none": 17,
+    "pct_none": 14.7
+   },
+   {
+    "funder": "GlaxoSmithKline",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 12,
+    "due": 76,
+    "registry": 54,
+    "pct_registry": 71.1,
+    "paper_only": 5,
+    "pct_paper_only": 6.6,
+    "none": 17,
+    "pct_none": 22.4
+   },
+   {
     "funder": "NHS Executive London (UK)",
     "registries": [
      "ISRCTN"
@@ -4157,33 +4000,18 @@
     "pct_none": 26.6
    },
    {
-    "funder": "University of Newcastle",
+    "funder": "University of New South Wales",
     "registries": [
      "ANZCTR"
     ],
-    "spellings": 3,
-    "due": 53,
-    "registry": 11,
-    "pct_registry": 20.8,
+    "spellings": 7,
+    "due": 51,
+    "registry": 9,
+    "pct_registry": 17.6,
     "paper_only": 25,
-    "pct_paper_only": 47.2,
+    "pct_paper_only": 49.0,
     "none": 17,
-    "pct_none": 32.1
-   },
-   {
-    "funder": "Queensland University of Technology",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 5,
-    "due": 52,
-    "registry": 10,
-    "pct_registry": 19.2,
-    "paper_only": 25,
-    "pct_paper_only": 48.1,
-    "none": 17,
-    "pct_none": 32.7
+    "pct_none": 33.3
    },
    {
     "funder": "EDCTP",
@@ -4198,6 +4026,50 @@
     "pct_paper_only": 2.3,
     "none": 17,
     "pct_none": 39.5
+   },
+   {
+    "funder": "Fisher & Paykel Healthcare",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 9,
+    "due": 43,
+    "registry": 8,
+    "pct_registry": 18.6,
+    "paper_only": 18,
+    "pct_paper_only": 41.9,
+    "none": 17,
+    "pct_none": 39.5
+   },
+   {
+    "funder": "Brien Holden Vision Institute",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 2,
+    "due": 33,
+    "registry": 4,
+    "pct_registry": 12.1,
+    "paper_only": 12,
+    "pct_paper_only": 36.4,
+    "none": 17,
+    "pct_none": 51.5
+   },
+   {
+    "funder": "Dr. Willmar Schwabe GmbH & Co. KG (Germany)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 5,
+    "due": 29,
+    "registry": 10,
+    "pct_registry": 34.5,
+    "paper_only": 2,
+    "pct_paper_only": 6.9,
+    "none": 17,
+    "pct_none": 58.6
    },
    {
     "funder": "Erasmus Medical Centre (The Netherlands)",
@@ -4257,34 +4129,19 @@
     "pct_none": 89.5
    },
    {
-    "funder": "Griffith University",
+    "funder": "Macquarie University",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 4,
-    "due": 45,
-    "registry": 7,
-    "pct_registry": 15.6,
+    "spellings": 2,
+    "due": 53,
+    "registry": 15,
+    "pct_registry": 28.3,
     "paper_only": 22,
-    "pct_paper_only": 48.9,
+    "pct_paper_only": 41.5,
     "none": 16,
-    "pct_none": 35.6
-   },
-   {
-    "funder": "Medtronic",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 11,
-    "due": 45,
-    "registry": 24,
-    "pct_registry": 53.3,
-    "paper_only": 5,
-    "pct_paper_only": 11.1,
-    "none": 16,
-    "pct_none": 35.6
+    "pct_none": 30.2
    },
    {
     "funder": "Genentech",
@@ -4300,21 +4157,6 @@
     "pct_paper_only": 23.1,
     "none": 16,
     "pct_none": 41.0
-   },
-   {
-    "funder": "Australian Catholic University",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 4,
-    "due": 36,
-    "registry": 7,
-    "pct_registry": 19.4,
-    "paper_only": 13,
-    "pct_paper_only": 36.1,
-    "none": 16,
-    "pct_none": 44.4
    },
    {
     "funder": "Octapharma AG (Switzerland)",
@@ -4345,33 +4187,63 @@
     "pct_none": 61.5
    },
    {
-    "funder": "Deakin University",
+    "funder": "University of Newcastle",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 53,
+    "registry": 11,
+    "pct_registry": 20.8,
+    "paper_only": 27,
+    "pct_paper_only": 50.9,
+    "none": 15,
+    "pct_none": 28.3
+   },
+   {
+    "funder": "Queensland University of Technology",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 1,
-    "due": 58,
-    "registry": 19,
-    "pct_registry": 32.8,
-    "paper_only": 24,
-    "pct_paper_only": 41.4,
-    "none": 15,
-    "pct_none": 25.9
-   },
-   {
-    "funder": "UK Research and Innovation",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 3,
+    "spellings": 5,
     "due": 52,
-    "registry": 37,
-    "pct_registry": 71.2,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
+    "registry": 10,
+    "pct_registry": 19.2,
+    "paper_only": 27,
+    "pct_paper_only": 51.9,
     "none": 15,
     "pct_none": 28.8
+   },
+   {
+    "funder": "Griffith University",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 4,
+    "due": 45,
+    "registry": 7,
+    "pct_registry": 15.6,
+    "paper_only": 23,
+    "pct_paper_only": 51.1,
+    "none": 15,
+    "pct_none": 33.3
+   },
+   {
+    "funder": "Australian Catholic University",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 4,
+    "due": 36,
+    "registry": 7,
+    "pct_registry": 19.4,
+    "paper_only": 14,
+    "pct_paper_only": 38.9,
+    "none": 15,
+    "pct_none": 41.7
    },
    {
     "funder": "University of Western Australia",
@@ -4430,33 +4302,47 @@
     "pct_none": 100.0
    },
    {
-    "funder": "Medical Research Future Fund (MRFF)",
+    "funder": "Curtin University",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 4,
+    "due": 61,
+    "registry": 15,
+    "pct_registry": 24.6,
+    "paper_only": 32,
+    "pct_paper_only": 52.5,
+    "none": 14,
+    "pct_none": 23.0
+   },
+   {
+    "funder": "UK Research and Innovation",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 52,
+    "registry": 37,
+    "pct_registry": 71.2,
+    "paper_only": 1,
+    "pct_paper_only": 1.9,
+    "none": 14,
+    "pct_none": 26.9
+   },
+   {
+    "funder": "Medtronic",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 45,
-    "due": 59,
-    "registry": 15,
-    "pct_registry": 25.4,
-    "paper_only": 30,
-    "pct_paper_only": 50.8,
+    "spellings": 11,
+    "due": 45,
+    "registry": 24,
+    "pct_registry": 53.3,
+    "paper_only": 7,
+    "pct_paper_only": 15.6,
     "none": 14,
-    "pct_none": 23.7
-   },
-   {
-    "funder": "North Bristol NHS Trust (UK)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 25,
-    "registry": 11,
-    "pct_registry": 44.0,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 14,
-    "pct_none": 56.0
+    "pct_none": 31.1
    },
    {
     "funder": "South Tees Hospitals NHS Trust (UK)",
@@ -4473,33 +4359,19 @@
     "pct_none": 70.0
    },
    {
-    "funder": "European Commission (Horizon 2020)",
+    "funder": "Deakin University",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 25,
-    "due": 81,
-    "registry": 65,
-    "pct_registry": 80.2,
-    "paper_only": 3,
-    "pct_paper_only": 3.7,
+    "spellings": 1,
+    "due": 58,
+    "registry": 19,
+    "pct_registry": 32.8,
+    "paper_only": 26,
+    "pct_paper_only": 44.8,
     "none": 13,
-    "pct_none": 16.0
-   },
-   {
-    "funder": "German Federal Ministry of Education and Research (Bundesministerium Fur Bildung und Forschung [BMBF]) (Germany)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 20,
-    "due": 36,
-    "registry": 23,
-    "pct_registry": 63.9,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 13,
-    "pct_none": 36.1
+    "pct_none": 22.4
    },
    {
     "funder": "Gilead Sciences",
@@ -4517,21 +4389,6 @@
     "pct_none": 41.9
    },
    {
-    "funder": "University Malaya Medical Centre",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 1,
-    "due": 28,
-    "registry": 15,
-    "pct_registry": 53.6,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 13,
-    "pct_none": 46.4
-   },
-   {
     "funder": "AFT Pharmaceuticals Ltd",
     "registries": [
      "ANZCTR"
@@ -4546,19 +4403,48 @@
     "pct_none": 52.0
    },
    {
-    "funder": "University of Melbourne",
+    "funder": "North Bristol NHS Trust (UK)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 2,
+    "due": 25,
+    "registry": 11,
+    "pct_registry": 44.0,
+    "paper_only": 1,
+    "pct_paper_only": 4.0,
+    "none": 13,
+    "pct_none": 52.0
+   },
+   {
+    "funder": "European Commission (Horizon 2020)",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 2,
-    "due": 54,
-    "registry": 15,
-    "pct_registry": 27.8,
-    "paper_only": 27,
-    "pct_paper_only": 50.0,
+    "spellings": 25,
+    "due": 81,
+    "registry": 65,
+    "pct_registry": 80.2,
+    "paper_only": 4,
+    "pct_paper_only": 4.9,
     "none": 12,
-    "pct_none": 22.2
+    "pct_none": 14.8
+   },
+   {
+    "funder": "Medical Research Future Fund (MRFF)",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 45,
+    "due": 59,
+    "registry": 15,
+    "pct_registry": 25.4,
+    "paper_only": 32,
+    "pct_paper_only": 54.2,
+    "none": 12,
+    "pct_none": 20.3
    },
    {
     "funder": "NHS Executive South West (UK)",
@@ -4617,34 +4503,19 @@
     "pct_none": 31.6
    },
    {
-    "funder": "Amgen",
+    "funder": "University Malaya Medical Centre",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 13,
+    "spellings": 1,
     "due": 28,
-    "registry": 14,
-    "pct_registry": 50.0,
-    "paper_only": 2,
-    "pct_paper_only": 7.1,
+    "registry": 15,
+    "pct_registry": 53.6,
+    "paper_only": 1,
+    "pct_paper_only": 3.6,
     "none": 12,
     "pct_none": 42.9
-   },
-   {
-    "funder": "University of Wollongong",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 24,
-    "registry": 4,
-    "pct_registry": 16.7,
-    "paper_only": 8,
-    "pct_paper_only": 33.3,
-    "none": 12,
-    "pct_none": 50.0
    },
    {
     "funder": "Hammersmith Hospital NHS Trust (UK)",
@@ -4732,34 +4603,19 @@
     "pct_none": 100.0
    },
    {
-    "funder": "UK Department for International Development (DFID)",
+    "funder": "University of Melbourne",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 30,
-    "due": 72,
-    "registry": 60,
-    "pct_registry": 83.3,
-    "paper_only": 1,
-    "pct_paper_only": 1.4,
+    "spellings": 2,
+    "due": 54,
+    "registry": 15,
+    "pct_registry": 27.8,
+    "paper_only": 28,
+    "pct_paper_only": 51.9,
     "none": 11,
-    "pct_none": 15.3
-   },
-   {
-    "funder": "Department of Health (UK)",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 18,
-    "due": 63,
-    "registry": 47,
-    "pct_registry": 74.6,
-    "paper_only": 5,
-    "pct_paper_only": 7.9,
-    "none": 11,
-    "pct_none": 17.5
+    "pct_none": 20.4
    },
    {
     "funder": "Flinders University",
@@ -4776,32 +4632,19 @@
     "pct_none": 24.4
    },
    {
-    "funder": "Austin Health",
+    "funder": "Amgen",
     "registries": [
-     "ANZCTR"
+     "ANZCTR",
+     "ISRCTN"
     ],
-    "spellings": 2,
-    "due": 33,
-    "registry": 5,
-    "pct_registry": 15.2,
-    "paper_only": 17,
-    "pct_paper_only": 51.5,
+    "spellings": 13,
+    "due": 28,
+    "registry": 14,
+    "pct_registry": 50.0,
+    "paper_only": 3,
+    "pct_paper_only": 10.7,
     "none": 11,
-    "pct_none": 33.3
-   },
-   {
-    "funder": "Edith Cowan University",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 26,
-    "registry": 4,
-    "pct_registry": 15.4,
-    "paper_only": 11,
-    "pct_paper_only": 42.3,
-    "none": 11,
-    "pct_none": 42.3
+    "pct_none": 39.3
    },
    {
     "funder": "Merck Sharp and Dohme",
@@ -4833,20 +4676,6 @@
     "pct_none": 47.8
    },
    {
-    "funder": "Central Manchester and Manchester Children's University Hospitals NHS Trust (UK)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 19,
-    "registry": 8,
-    "pct_registry": 42.1,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 11,
-    "pct_none": 57.9
-   },
-   {
     "funder": "IBSA Institut Biochimique SA",
     "registries": [
      "ISRCTN"
@@ -4861,18 +4690,33 @@
     "pct_none": 84.6
    },
    {
-    "funder": "Chief Scientist Office",
+    "funder": "Department of Health (UK)",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 18,
+    "due": 63,
+    "registry": 47,
+    "pct_registry": 74.6,
+    "paper_only": 6,
+    "pct_paper_only": 9.5,
+    "none": 10,
+    "pct_none": 15.9
+   },
+   {
+    "funder": "German Federal Ministry of Education and Research (Bundesministerium Fur Bildung und Forschung [BMBF]) (Germany)",
     "registries": [
      "ISRCTN"
     ],
-    "spellings": 27,
-    "due": 53,
-    "registry": 42,
-    "pct_registry": 79.2,
-    "paper_only": 1,
-    "pct_paper_only": 1.9,
+    "spellings": 20,
+    "due": 36,
+    "registry": 23,
+    "pct_registry": 63.9,
+    "paper_only": 3,
+    "pct_paper_only": 8.3,
     "none": 10,
-    "pct_none": 18.9
+    "pct_none": 27.8
    },
    {
     "funder": "NHS Executive Trent (UK)",
@@ -4887,21 +4731,6 @@
     "pct_paper_only": 0.0,
     "none": 10,
     "pct_none": 28.6
-   },
-   {
-    "funder": "Sanofi-Aventis",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 17,
-    "due": 33,
-    "registry": 22,
-    "pct_registry": 66.7,
-    "paper_only": 1,
-    "pct_paper_only": 3.0,
-    "none": 10,
-    "pct_none": 30.3
    },
    {
     "funder": "CooperVision",
@@ -4933,18 +4762,18 @@
     "pct_none": 35.7
    },
    {
-    "funder": "Royal Prince Alfred Hospital",
+    "funder": "Edith Cowan University",
     "registries": [
      "ANZCTR"
     ],
     "spellings": 1,
-    "due": 27,
-    "registry": 8,
-    "pct_registry": 29.6,
-    "paper_only": 9,
-    "pct_paper_only": 33.3,
+    "due": 26,
+    "registry": 4,
+    "pct_registry": 15.4,
+    "paper_only": 12,
+    "pct_paper_only": 46.2,
     "none": 10,
-    "pct_none": 37.0
+    "pct_none": 38.5
    },
    {
     "funder": "The Royal Free Hampstead NHS Trust (UK)",
@@ -4975,33 +4804,18 @@
     "pct_none": 50.0
    },
    {
-    "funder": "Perth Children's Hospital",
+    "funder": "Central Manchester and Manchester Children's University Hospitals NHS Trust (UK)",
     "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 19,
-    "registry": 3,
-    "pct_registry": 15.8,
-    "paper_only": 6,
-    "pct_paper_only": 31.6,
-    "none": 10,
-    "pct_none": 52.6
-   },
-   {
-    "funder": "Ministry of Science and Technology",
-    "registries": [
-     "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 6,
-    "due": 18,
-    "registry": 3,
-    "pct_registry": 16.7,
-    "paper_only": 5,
-    "pct_paper_only": 27.8,
+    "spellings": 2,
+    "due": 19,
+    "registry": 8,
+    "pct_registry": 42.1,
+    "paper_only": 1,
+    "pct_paper_only": 5.3,
     "none": 10,
-    "pct_none": 55.6
+    "pct_none": 52.6
    },
    {
     "funder": "University of Tasmania",
@@ -5017,35 +4831,6 @@
     "pct_paper_only": 27.8,
     "none": 10,
     "pct_none": 55.6
-   },
-   {
-    "funder": "New Zealand Institute for Plant and Food Research",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 9,
-    "due": 16,
-    "registry": 2,
-    "pct_registry": 12.5,
-    "paper_only": 4,
-    "pct_paper_only": 25.0,
-    "none": 10,
-    "pct_none": 62.5
-   },
-   {
-    "funder": "Nevro Corp",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 5,
-    "due": 15,
-    "registry": 5,
-    "pct_registry": 33.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 10,
-    "pct_none": 66.7
    },
    {
     "funder": "Universitat de Val\u00e8ncia",
@@ -5076,48 +4861,33 @@
     "pct_none": 100.0
    },
    {
-    "funder": "Research Council of Norway",
+    "funder": "Chief Scientist Office",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 27,
+    "due": 53,
+    "registry": 42,
+    "pct_registry": 79.2,
+    "paper_only": 2,
+    "pct_paper_only": 3.8,
+    "none": 9,
+    "pct_none": 17.0
+   },
+   {
+    "funder": "Sanofi-Aventis",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 19,
-    "due": 46,
-    "registry": 34,
-    "pct_registry": 73.9,
-    "paper_only": 3,
-    "pct_paper_only": 6.5,
+    "spellings": 17,
+    "due": 33,
+    "registry": 22,
+    "pct_registry": 66.7,
+    "paper_only": 2,
+    "pct_paper_only": 6.1,
     "none": 9,
-    "pct_none": 19.6
-   },
-   {
-    "funder": "Cancer Australia",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 1,
-    "due": 42,
-    "registry": 8,
-    "pct_registry": 19.0,
-    "paper_only": 25,
-    "pct_paper_only": 59.5,
-    "none": 9,
-    "pct_none": 21.4
-   },
-   {
-    "funder": "Royal Adelaide Hospital",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 31,
-    "registry": 8,
-    "pct_registry": 25.8,
-    "paper_only": 14,
-    "pct_paper_only": 45.2,
-    "none": 9,
-    "pct_none": 29.0
+    "pct_none": 27.3
    },
    {
     "funder": "United Nations Children's Fund (UNICEF)/United Nations Development Programme (UNDP)/World Bank/World Health Organization (WHO) - Special Programme for Research and Training in Tropical Diseases (TDR)",
@@ -5162,6 +4932,21 @@
     "pct_none": 37.5
    },
    {
+    "funder": "University of Wollongong",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 2,
+    "due": 24,
+    "registry": 4,
+    "pct_registry": 16.7,
+    "paper_only": 11,
+    "pct_paper_only": 45.8,
+    "none": 9,
+    "pct_none": 37.5
+   },
+   {
     "funder": "Princess Alexandra Hospital",
     "registries": [
      "ANZCTR",
@@ -5175,6 +4960,21 @@
     "pct_paper_only": 27.3,
     "none": 9,
     "pct_none": 40.9
+   },
+   {
+    "funder": "Ministry of Science and Technology",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 6,
+    "due": 18,
+    "registry": 3,
+    "pct_registry": 16.7,
+    "paper_only": 6,
+    "pct_paper_only": 33.3,
+    "none": 9,
+    "pct_none": 50.0
    },
    {
     "funder": "Brighton and Sussex University Hospitals NHS Trust (UK)",
@@ -5205,6 +5005,35 @@
     "pct_none": 52.9
    },
    {
+    "funder": "New Zealand Institute for Plant and Food Research",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 9,
+    "due": 16,
+    "registry": 2,
+    "pct_registry": 12.5,
+    "paper_only": 5,
+    "pct_paper_only": 31.2,
+    "none": 9,
+    "pct_none": 56.2
+   },
+   {
+    "funder": "Nevro Corp",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 5,
+    "due": 15,
+    "registry": 5,
+    "pct_registry": 33.3,
+    "paper_only": 1,
+    "pct_paper_only": 6.7,
+    "none": 9,
+    "pct_none": 60.0
+   },
+   {
     "funder": "Lancashire Teaching Hospitals NHS Trust (UK)",
     "registries": [
      "ISRCTN"
@@ -5217,6 +5046,21 @@
     "pct_paper_only": 0.0,
     "none": 9,
     "pct_none": 69.2
+   },
+   {
+    "funder": "UK Department for International Development (DFID)",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 30,
+    "due": 72,
+    "registry": 60,
+    "pct_registry": 83.3,
+    "paper_only": 4,
+    "pct_paper_only": 5.6,
+    "none": 8,
+    "pct_none": 11.1
    },
    {
     "funder": "Health Research Board",
@@ -5234,19 +5078,48 @@
     "pct_none": 16.7
    },
    {
-    "funder": "Arthritis Research UK",
+    "funder": "Research Council of Norway",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 9,
-    "due": 44,
-    "registry": 35,
-    "pct_registry": 79.5,
-    "paper_only": 1,
-    "pct_paper_only": 2.3,
+    "spellings": 19,
+    "due": 46,
+    "registry": 34,
+    "pct_registry": 73.9,
+    "paper_only": 4,
+    "pct_paper_only": 8.7,
     "none": 8,
-    "pct_none": 18.2
+    "pct_none": 17.4
+   },
+   {
+    "funder": "Cancer Australia",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 1,
+    "due": 42,
+    "registry": 8,
+    "pct_registry": 19.0,
+    "paper_only": 26,
+    "pct_paper_only": 61.9,
+    "none": 8,
+    "pct_none": 19.0
+   },
+   {
+    "funder": "Austin Health",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 2,
+    "due": 33,
+    "registry": 5,
+    "pct_registry": 15.2,
+    "paper_only": 20,
+    "pct_paper_only": 60.6,
+    "none": 8,
+    "pct_none": 24.2
    },
    {
     "funder": "Australian and New Zealand College of Anaesthetists",
@@ -5289,6 +5162,34 @@
     "pct_paper_only": 0.0,
     "none": 8,
     "pct_none": 25.8
+   },
+   {
+    "funder": "Royal Adelaide Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 31,
+    "registry": 8,
+    "pct_registry": 25.8,
+    "paper_only": 15,
+    "pct_paper_only": 48.4,
+    "none": 8,
+    "pct_none": 25.8
+   },
+   {
+    "funder": "Royal Prince Alfred Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 27,
+    "registry": 8,
+    "pct_registry": 29.6,
+    "paper_only": 11,
+    "pct_paper_only": 40.7,
+    "none": 8,
+    "pct_none": 29.6
    },
    {
     "funder": "Oxford Radcliffe Hospitals NHS Trust (UK)",
@@ -5347,20 +5248,6 @@
     "pct_none": 38.1
    },
    {
-    "funder": "Gencor Pacific",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 20,
-    "registry": 0,
-    "pct_registry": 0.0,
-    "paper_only": 12,
-    "pct_paper_only": 60.0,
-    "none": 8,
-    "pct_none": 40.0
-   },
-   {
     "funder": "Roche Nederland BV (Netherlands)",
     "registries": [
      "ISRCTN"
@@ -5387,50 +5274,6 @@
     "pct_paper_only": 0.0,
     "none": 8,
     "pct_none": 42.1
-   },
-   {
-    "funder": "University of Malaya (Malaysia)",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 6,
-    "due": 19,
-    "registry": 8,
-    "pct_registry": 42.1,
-    "paper_only": 3,
-    "pct_paper_only": 15.8,
-    "none": 8,
-    "pct_none": 42.1
-   },
-   {
-    "funder": "Beijing Municipal Science and Technology Commission (China)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 4,
-    "due": 18,
-    "registry": 10,
-    "pct_registry": 55.6,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 8,
-    "pct_none": 44.4
-   },
-   {
-    "funder": "Janssen-Cilag Pty Ltd",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 11,
-    "due": 18,
-    "registry": 9,
-    "pct_registry": 50.0,
-    "paper_only": 1,
-    "pct_paper_only": 5.6,
-    "none": 8,
-    "pct_none": 44.4
    },
    {
     "funder": "Leiden University Medical Centre (LUMC) (The Netherlands)",
@@ -5518,20 +5361,6 @@
     "pct_none": 53.3
    },
    {
-    "funder": "University of Glasgow (UK)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 15,
-    "registry": 7,
-    "pct_registry": 46.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 8,
-    "pct_none": 53.3
-   },
-   {
     "funder": "Dutch Haemato-Oncology Association (Stichting Hemato-Oncologie Volwassenen Nederland) (HOVON) (The Netherlands)",
     "registries": [
      "ISRCTN"
@@ -5558,34 +5387,6 @@
     "pct_paper_only": 0.0,
     "none": 8,
     "pct_none": 61.5
-   },
-   {
-    "funder": "Perth Children's Hospital Foundation",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 13,
-    "registry": 1,
-    "pct_registry": 7.7,
-    "paper_only": 4,
-    "pct_paper_only": 30.8,
-    "none": 8,
-    "pct_none": 61.5
-   },
-   {
-    "funder": "New Zealand College of Chiropractic",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 12,
-    "registry": 2,
-    "pct_registry": 16.7,
-    "paper_only": 2,
-    "pct_paper_only": 16.7,
-    "none": 8,
-    "pct_none": 66.7
    },
    {
     "funder": "Plethora Solutions Limited (UK)",
@@ -5642,6 +5443,21 @@
     "pct_paper_only": 0.0,
     "none": 8,
     "pct_none": 80.0
+   },
+   {
+    "funder": "Arthritis Research UK",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 9,
+    "due": 44,
+    "registry": 35,
+    "pct_registry": 79.5,
+    "paper_only": 2,
+    "pct_paper_only": 4.5,
+    "none": 7,
+    "pct_none": 15.9
    },
    {
     "funder": "National Institutes of Health",
@@ -5715,20 +5531,6 @@
     "pct_none": 25.0
    },
    {
-    "funder": "Auckland University of Technology",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 26,
-    "registry": 6,
-    "pct_registry": 23.1,
-    "paper_only": 13,
-    "pct_paper_only": 50.0,
-    "none": 7,
-    "pct_none": 26.9
-   },
-   {
     "funder": "Charit\u00e9 Universit\u00e4tsmedizin Berlin",
     "registries": [
      "ISRCTN"
@@ -5771,20 +5573,6 @@
     "pct_none": 29.2
    },
    {
-    "funder": "Academic Medical Center (AMC) (The Netherlands)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 5,
-    "due": 22,
-    "registry": 15,
-    "pct_registry": 68.2,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 7,
-    "pct_none": 31.8
-   },
-   {
     "funder": "Medical Research Institute of New Zealand",
     "registries": [
      "ANZCTR"
@@ -5813,19 +5601,33 @@
     "pct_none": 35.0
    },
    {
-    "funder": "Celgene",
+    "funder": "University of Malaya (Malaysia)",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 10,
+    "spellings": 6,
     "due": 19,
-    "registry": 9,
-    "pct_registry": 47.4,
-    "paper_only": 3,
-    "pct_paper_only": 15.8,
+    "registry": 8,
+    "pct_registry": 42.1,
+    "paper_only": 4,
+    "pct_paper_only": 21.1,
     "none": 7,
     "pct_none": 36.8
+   },
+   {
+    "funder": "Beijing Municipal Science and Technology Commission (China)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 4,
+    "due": 18,
+    "registry": 10,
+    "pct_registry": 55.6,
+    "paper_only": 1,
+    "pct_paper_only": 5.6,
+    "none": 7,
+    "pct_none": 38.9
    },
    {
     "funder": "RMIT University",
@@ -5914,46 +5716,18 @@
     "pct_none": 46.7
    },
    {
-    "funder": "NHS England",
+    "funder": "University of Glasgow (UK)",
     "registries": [
      "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 15,
-    "registry": 8,
-    "pct_registry": 53.3,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 7,
-    "pct_none": 46.7
-   },
-   {
-    "funder": "The Hospital Research Foundation",
-    "registries": [
-     "ANZCTR"
     ],
     "spellings": 3,
-    "due": 14,
-    "registry": 5,
-    "pct_registry": 35.7,
-    "paper_only": 2,
-    "pct_paper_only": 14.3,
+    "due": 15,
+    "registry": 7,
+    "pct_registry": 46.7,
+    "paper_only": 1,
+    "pct_paper_only": 6.7,
     "none": 7,
-    "pct_none": 50.0
-   },
-   {
-    "funder": "European Regional Development Fund",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 2,
-    "due": 13,
-    "registry": 6,
-    "pct_registry": 46.2,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 7,
-    "pct_none": 53.8
+    "pct_none": 46.7
    },
    {
     "funder": "Derby Hospitals NHS Foundation Trust (UK), NHS R&D Support Funding",
@@ -6054,20 +5828,6 @@
     "pct_none": 12.2
    },
    {
-    "funder": "The Health Foundation (UK)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 17,
-    "due": 48,
-    "registry": 42,
-    "pct_registry": 87.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 6,
-    "pct_none": 12.5
-   },
-   {
     "funder": "Diabetes UK",
     "registries": [
      "ISRCTN"
@@ -6126,6 +5886,20 @@
     "pct_none": 22.2
    },
    {
+    "funder": "Auckland University of Technology",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 26,
+    "registry": 6,
+    "pct_registry": 23.1,
+    "paper_only": 14,
+    "pct_paper_only": 53.8,
+    "none": 6,
+    "pct_none": 23.1
+   },
+   {
     "funder": "The Royal Women's Hospital",
     "registries": [
      "ANZCTR"
@@ -6155,18 +5929,18 @@
     "pct_none": 26.1
    },
    {
-    "funder": "Academy of Finland",
+    "funder": "Academic Medical Center (AMC) (The Netherlands)",
     "registries": [
      "ISRCTN"
     ],
-    "spellings": 11,
-    "due": 21,
-    "registry": 14,
-    "pct_registry": 66.7,
+    "spellings": 5,
+    "due": 22,
+    "registry": 15,
+    "pct_registry": 68.2,
     "paper_only": 1,
-    "pct_paper_only": 4.8,
+    "pct_paper_only": 4.5,
     "none": 6,
-    "pct_none": 28.6
+    "pct_none": 27.3
    },
    {
     "funder": "King\u2019s College London",
@@ -6195,20 +5969,6 @@
     "pct_paper_only": 0.0,
     "none": 6,
     "pct_none": 30.0
-   },
-   {
-    "funder": "Diabetes Australia",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 19,
-    "registry": 4,
-    "pct_registry": 21.1,
-    "paper_only": 9,
-    "pct_paper_only": 47.4,
-    "none": 6,
-    "pct_none": 31.6
    },
    {
     "funder": "German Research Foundation (Deutsche Forschungsgemeinsschaft) (DFG)",
@@ -6268,18 +6028,18 @@
     "pct_none": 35.3
    },
    {
-    "funder": "University of Technology Sydney",
+    "funder": "NHS England",
     "registries": [
-     "ANZCTR"
+     "ISRCTN"
     ],
-    "spellings": 3,
-    "due": 16,
-    "registry": 2,
-    "pct_registry": 12.5,
-    "paper_only": 8,
-    "pct_paper_only": 50.0,
+    "spellings": 2,
+    "due": 15,
+    "registry": 8,
+    "pct_registry": 53.3,
+    "paper_only": 1,
+    "pct_paper_only": 6.7,
     "none": 6,
-    "pct_none": 37.5
+    "pct_none": 40.0
    },
    {
     "funder": "Cancer Institute NSW",
@@ -6324,6 +6084,20 @@
     "pct_none": 42.9
    },
    {
+    "funder": "European Regional Development Fund",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 2,
+    "due": 13,
+    "registry": 6,
+    "pct_registry": 46.2,
+    "paper_only": 1,
+    "pct_paper_only": 7.7,
+    "none": 6,
+    "pct_none": 46.2
+   },
+   {
     "funder": "Investigator-funded",
     "registries": [
      "ISRCTN"
@@ -6352,16 +6126,16 @@
     "pct_none": 46.2
    },
    {
-    "funder": "Eastern Health",
+    "funder": "New Zealand College of Chiropractic",
     "registries": [
      "ANZCTR"
     ],
     "spellings": 1,
     "due": 12,
-    "registry": 1,
-    "pct_registry": 8.3,
-    "paper_only": 5,
-    "pct_paper_only": 41.7,
+    "registry": 2,
+    "pct_registry": 16.7,
+    "paper_only": 4,
+    "pct_paper_only": 33.3,
     "none": 6,
     "pct_none": 50.0
    },
@@ -6371,20 +6145,6 @@
      "ISRCTN"
     ],
     "spellings": 2,
-    "due": 11,
-    "registry": 5,
-    "pct_registry": 45.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 6,
-    "pct_none": 54.5
-   },
-   {
-    "funder": "National Institute of Academic Anaesthesia",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 3,
     "due": 11,
     "registry": 5,
     "pct_registry": 45.5,
@@ -6422,18 +6182,18 @@
     "pct_none": 60.0
    },
    {
-    "funder": "Hunter Medical Research Institute",
+    "funder": "The Health Foundation (UK)",
     "registries": [
-     "ANZCTR"
+     "ISRCTN"
     ],
-    "spellings": 4,
-    "due": 38,
-    "registry": 13,
-    "pct_registry": 34.2,
-    "paper_only": 20,
-    "pct_paper_only": 52.6,
+    "spellings": 17,
+    "due": 48,
+    "registry": 42,
+    "pct_registry": 87.5,
+    "paper_only": 1,
+    "pct_paper_only": 2.1,
     "none": 5,
-    "pct_none": 13.2
+    "pct_none": 10.4
    },
    {
     "funder": "Physiotherapy Research Foundation",
@@ -6449,21 +6209,6 @@
     "pct_paper_only": 39.4,
     "none": 5,
     "pct_none": 15.2
-   },
-   {
-    "funder": "Swedish Research Council (Sweden)",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 11,
-    "due": 27,
-    "registry": 22,
-    "pct_registry": 81.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 5,
-    "pct_none": 18.5
    },
    {
     "funder": "Australian Rotary Health",
@@ -6495,32 +6240,30 @@
     "pct_none": 21.7
    },
    {
-    "funder": "Heart Foundation",
+    "funder": "Academy of Finland",
     "registries": [
-     "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 5,
-    "due": 22,
-    "registry": 10,
-    "pct_registry": 45.5,
-    "paper_only": 7,
-    "pct_paper_only": 31.8,
+    "spellings": 11,
+    "due": 21,
+    "registry": 14,
+    "pct_registry": 66.7,
+    "paper_only": 2,
+    "pct_paper_only": 9.5,
     "none": 5,
-    "pct_none": 22.7
+    "pct_none": 23.8
    },
    {
-    "funder": "Novartis",
+    "funder": "Gencor Pacific",
     "registries": [
-     "ANZCTR",
-     "ISRCTN"
+     "ANZCTR"
     ],
-    "spellings": 7,
+    "spellings": 3,
     "due": 20,
-    "registry": 12,
-    "pct_registry": 60.0,
-    "paper_only": 3,
-    "pct_paper_only": 15.0,
+    "registry": 0,
+    "pct_registry": 0.0,
+    "paper_only": 15,
+    "pct_paper_only": 75.0,
     "none": 5,
     "pct_none": 25.0
    },
@@ -6539,6 +6282,34 @@
     "pct_none": 25.0
    },
    {
+    "funder": "Diabetes Australia",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 19,
+    "registry": 4,
+    "pct_registry": 21.1,
+    "paper_only": 10,
+    "pct_paper_only": 52.6,
+    "none": 5,
+    "pct_none": 26.3
+   },
+   {
+    "funder": "Perth Children's Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 19,
+    "registry": 3,
+    "pct_registry": 15.8,
+    "paper_only": 11,
+    "pct_paper_only": 57.9,
+    "none": 5,
+    "pct_none": 26.3
+   },
+   {
     "funder": "University of Canberra",
     "registries": [
      "ANZCTR"
@@ -6551,6 +6322,21 @@
     "pct_paper_only": 42.1,
     "none": 5,
     "pct_none": 26.3
+   },
+   {
+    "funder": "Janssen-Cilag Pty Ltd",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 11,
+    "due": 18,
+    "registry": 9,
+    "pct_registry": 50.0,
+    "paper_only": 4,
+    "pct_paper_only": 22.2,
+    "none": 5,
+    "pct_none": 27.8
    },
    {
     "funder": "Murdoch University",
@@ -6582,39 +6368,11 @@
     "pct_none": 29.4
    },
    {
-    "funder": "St Vincent's Hospital, Sydney",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 17,
-    "registry": 1,
-    "pct_registry": 5.9,
-    "paper_only": 11,
-    "pct_paper_only": 64.7,
-    "none": 5,
-    "pct_none": 29.4
-   },
-   {
     "funder": "Multiple Sclerosis Society (UK)",
     "registries": [
      "ISRCTN"
     ],
     "spellings": 7,
-    "due": 16,
-    "registry": 11,
-    "pct_registry": 68.8,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 5,
-    "pct_none": 31.2
-   },
-   {
-    "funder": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 2,
     "due": 16,
     "registry": 11,
     "pct_registry": 68.8,
@@ -6634,6 +6392,20 @@
     "pct_registry": 18.8,
     "paper_only": 8,
     "pct_paper_only": 50.0,
+    "none": 5,
+    "pct_none": 31.2
+   },
+   {
+    "funder": "University of Technology Sydney",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 16,
+    "registry": 2,
+    "pct_registry": 12.5,
+    "paper_only": 9,
+    "pct_paper_only": 56.2,
     "none": 5,
     "pct_none": 31.2
    },
@@ -6738,21 +6510,6 @@
     "pct_none": 35.7
    },
    {
-    "funder": "University of Otago Research Grant",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 14,
-    "registry": 4,
-    "pct_registry": 28.6,
-    "paper_only": 5,
-    "pct_paper_only": 35.7,
-    "none": 5,
-    "pct_none": 35.7
-   },
-   {
     "funder": "Australian Red Cross Blood Service",
     "registries": [
      "ANZCTR",
@@ -6764,20 +6521,6 @@
     "pct_registry": 38.5,
     "paper_only": 3,
     "pct_paper_only": 23.1,
-    "none": 5,
-    "pct_none": 38.5
-   },
-   {
-    "funder": "Liverpool Hospital",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 13,
-    "registry": 4,
-    "pct_registry": 30.8,
-    "paper_only": 4,
-    "pct_paper_only": 30.8,
     "none": 5,
     "pct_none": 38.5
    },
@@ -6806,6 +6549,20 @@
     "pct_registry": 61.5,
     "paper_only": 0,
     "pct_paper_only": 0.0,
+    "none": 5,
+    "pct_none": 38.5
+   },
+   {
+    "funder": "Perth Children's Hospital Foundation",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 13,
+    "registry": 1,
+    "pct_registry": 7.7,
+    "paper_only": 7,
+    "pct_paper_only": 53.8,
     "none": 5,
     "pct_none": 38.5
    },
@@ -6881,6 +6638,20 @@
     "pct_none": 41.7
    },
    {
+    "funder": "Eastern Health",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 12,
+    "registry": 1,
+    "pct_registry": 8.3,
+    "paper_only": 6,
+    "pct_paper_only": 50.0,
+    "none": 5,
+    "pct_none": 41.7
+   },
+   {
     "funder": "North West London Hospitals NHS Trust (UK)",
     "registries": [
      "ISRCTN"
@@ -6923,17 +6694,16 @@
     "pct_none": 45.5
    },
    {
-    "funder": "The Queen Elizabeth Hospital",
+    "funder": "National Institute of Academic Anaesthesia",
     "registries": [
-     "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 5,
+    "spellings": 3,
     "due": 11,
-    "registry": 4,
-    "pct_registry": 36.4,
-    "paper_only": 2,
-    "pct_paper_only": 18.2,
+    "registry": 5,
+    "pct_registry": 45.5,
+    "paper_only": 1,
+    "pct_paper_only": 9.1,
     "none": 5,
     "pct_none": 45.5
    },
@@ -7025,20 +6795,6 @@
     "pct_none": 50.0
    },
    {
-    "funder": "Austin Hospital",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 32,
-    "registry": 11,
-    "pct_registry": 34.4,
-    "paper_only": 17,
-    "pct_paper_only": 53.1,
-    "none": 4,
-    "pct_none": 12.5
-   },
-   {
     "funder": "Procter and Gamble",
     "registries": [
      "ANZCTR",
@@ -7054,19 +6810,19 @@
     "pct_none": 13.8
    },
    {
-    "funder": "National Heart Foundation of Australia",
+    "funder": "Swedish Research Council (Sweden)",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 6,
-    "due": 25,
-    "registry": 6,
-    "pct_registry": 24.0,
-    "paper_only": 15,
-    "pct_paper_only": 60.0,
+    "spellings": 11,
+    "due": 27,
+    "registry": 22,
+    "pct_registry": 81.5,
+    "paper_only": 1,
+    "pct_paper_only": 3.7,
     "none": 4,
-    "pct_none": 16.0
+    "pct_none": 14.8
    },
    {
     "funder": "Vetenskapsr\u00e5det",
@@ -7083,18 +6839,19 @@
     "pct_none": 16.0
    },
    {
-    "funder": "Alfred Hospital",
+    "funder": "Heart Foundation",
     "registries": [
-     "ANZCTR"
+     "ANZCTR",
+     "ISRCTN"
     ],
-    "spellings": 3,
-    "due": 21,
-    "registry": 6,
-    "pct_registry": 28.6,
-    "paper_only": 11,
-    "pct_paper_only": 52.4,
+    "spellings": 5,
+    "due": 22,
+    "registry": 10,
+    "pct_registry": 45.5,
+    "paper_only": 8,
+    "pct_paper_only": 36.4,
     "none": 4,
-    "pct_none": 19.0
+    "pct_none": 18.2
    },
    {
     "funder": "University College London",
@@ -7122,6 +6879,21 @@
     "pct_registry": 15.0,
     "paper_only": 13,
     "pct_paper_only": 65.0,
+    "none": 4,
+    "pct_none": 20.0
+   },
+   {
+    "funder": "Novartis",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 7,
+    "due": 20,
+    "registry": 12,
+    "pct_registry": 60.0,
+    "paper_only": 4,
+    "pct_paper_only": 20.0,
     "none": 4,
     "pct_none": 20.0
    },
@@ -7170,47 +6942,18 @@
     "pct_none": 23.5
    },
    {
-    "funder": "United Nations Development Programme (UNDP)/United Nations Population Fund (UNFPA)/World Health Organization (WHO)/World Bank - Special Programme of Research, Development and Research Training in Human Reproduction (HRP)",
+    "funder": "St Vincent's Hospital, Sydney",
     "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 1,
-    "due": 17,
-    "registry": 13,
-    "pct_registry": 76.5,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 23.5
-   },
-   {
-    "funder": "Austin Medical Research Foundation",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
+     "ANZCTR"
     ],
     "spellings": 3,
-    "due": 16,
-    "registry": 4,
-    "pct_registry": 25.0,
-    "paper_only": 8,
-    "pct_paper_only": 50.0,
+    "due": 17,
+    "registry": 1,
+    "pct_registry": 5.9,
+    "paper_only": 12,
+    "pct_paper_only": 70.6,
     "none": 4,
-    "pct_none": 25.0
-   },
-   {
-    "funder": "European Union",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 7,
-    "due": 16,
-    "registry": 12,
-    "pct_registry": 75.0,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 25.0
+    "pct_none": 23.5
    },
    {
     "funder": "James Cook University",
@@ -7224,6 +6967,20 @@
     "pct_registry": 31.2,
     "paper_only": 7,
     "pct_paper_only": 43.8,
+    "none": 4,
+    "pct_none": 25.0
+   },
+   {
+    "funder": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 2,
+    "due": 16,
+    "registry": 11,
+    "pct_registry": 68.8,
+    "paper_only": 1,
+    "pct_paper_only": 6.2,
     "none": 4,
     "pct_none": 25.0
    },
@@ -7242,20 +6999,6 @@
     "pct_none": 25.0
    },
    {
-    "funder": "Australian Government Research Training Program Scholarship",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 5,
-    "due": 15,
-    "registry": 6,
-    "pct_registry": 40.0,
-    "paper_only": 5,
-    "pct_paper_only": 33.3,
-    "none": 4,
-    "pct_none": 26.7
-   },
-   {
     "funder": "Fondo Nacional de Desarrollo Cient\u00edfico y Tecnol\u00f3gico",
     "registries": [
      "ISRCTN"
@@ -7270,16 +7013,16 @@
     "pct_none": 28.6
    },
    {
-    "funder": "NHS Blood and Transplant",
+    "funder": "The Hospital Research Foundation",
     "registries": [
-     "ISRCTN"
+     "ANZCTR"
     ],
-    "spellings": 5,
+    "spellings": 3,
     "due": 14,
-    "registry": 10,
-    "pct_registry": 71.4,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
+    "registry": 5,
+    "pct_registry": 35.7,
+    "paper_only": 5,
+    "pct_paper_only": 35.7,
     "none": 4,
     "pct_none": 28.6
    },
@@ -7296,6 +7039,35 @@
     "pct_paper_only": 0.0,
     "none": 4,
     "pct_none": 28.6
+   },
+   {
+    "funder": "University of Otago Research Grant",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 14,
+    "registry": 4,
+    "pct_registry": 28.6,
+    "paper_only": 6,
+    "pct_paper_only": 42.9,
+    "none": 4,
+    "pct_none": 28.6
+   },
+   {
+    "funder": "Liverpool Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 13,
+    "registry": 4,
+    "pct_registry": 30.8,
+    "paper_only": 5,
+    "pct_paper_only": 38.5,
+    "none": 4,
+    "pct_none": 30.8
    },
    {
     "funder": "Stockholm County Council (Sweden)",
@@ -7324,20 +7096,6 @@
     "pct_registry": 46.2,
     "paper_only": 3,
     "pct_paper_only": 23.1,
-    "none": 4,
-    "pct_none": 30.8
-   },
-   {
-    "funder": "Zespri International Ltd",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 13,
-    "registry": 1,
-    "pct_registry": 7.7,
-    "paper_only": 8,
-    "pct_paper_only": 61.5,
     "none": 4,
     "pct_none": 30.8
    },
@@ -7457,20 +7215,6 @@
     "pct_none": 33.3
    },
    {
-    "funder": "University of Oxford",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 12,
-    "registry": 8,
-    "pct_registry": 66.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 33.3
-   },
-   {
     "funder": "Vrije University Medical Centre (VUMC) (The Netherlands)",
     "registries": [
      "ISRCTN"
@@ -7485,31 +7229,17 @@
     "pct_none": 33.3
    },
    {
-    "funder": "Australian National University",
+    "funder": "The Queen Elizabeth Hospital",
     "registries": [
      "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 3,
+    "spellings": 5,
     "due": 11,
-    "registry": 6,
-    "pct_registry": 54.5,
-    "paper_only": 1,
-    "pct_paper_only": 9.1,
-    "none": 4,
-    "pct_none": 36.4
-   },
-   {
-    "funder": "Prince of Wales Hospital",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 2,
-    "due": 11,
-    "registry": 1,
-    "pct_registry": 9.1,
-    "paper_only": 6,
-    "pct_paper_only": 54.5,
+    "registry": 4,
+    "pct_registry": 36.4,
+    "paper_only": 3,
+    "pct_paper_only": 27.3,
     "none": 4,
     "pct_none": 36.4
    },
@@ -7526,48 +7256,6 @@
     "pct_paper_only": 36.4,
     "none": 4,
     "pct_none": 36.4
-   },
-   {
-    "funder": "University Medical Centre Utrecht (UMCU) (Netherlands)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 4,
-    "due": 11,
-    "registry": 7,
-    "pct_registry": 63.6,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 36.4
-   },
-   {
-    "funder": "Big Lottery Fund (UK)",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 8,
-    "due": 10,
-    "registry": 6,
-    "pct_registry": 60.0,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 40.0
-   },
-   {
-    "funder": "Central Queensland University",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 10,
-    "registry": 3,
-    "pct_registry": 30.0,
-    "paper_only": 3,
-    "pct_paper_only": 30.0,
-    "none": 4,
-    "pct_none": 40.0
    },
    {
     "funder": "Chang Gung Medical Foundation",
@@ -7618,20 +7306,6 @@
      "ISRCTN"
     ],
     "spellings": 2,
-    "due": 10,
-    "registry": 6,
-    "pct_registry": 60.0,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 4,
-    "pct_none": 40.0
-   },
-   {
-    "funder": "Ministerio de Econom\u00eda y Competitividad",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 1,
     "due": 10,
     "registry": 6,
     "pct_registry": 60.0,
@@ -7712,6 +7386,34 @@
     "pct_none": 6.8
    },
    {
+    "funder": "Hunter Medical Research Institute",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 4,
+    "due": 38,
+    "registry": 13,
+    "pct_registry": 34.2,
+    "paper_only": 22,
+    "pct_paper_only": 57.9,
+    "none": 3,
+    "pct_none": 7.9
+   },
+   {
+    "funder": "Austin Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 32,
+    "registry": 11,
+    "pct_registry": 34.4,
+    "paper_only": 18,
+    "pct_paper_only": 56.2,
+    "none": 3,
+    "pct_none": 9.4
+   },
+   {
     "funder": "Boehringer Ingelheim",
     "registries": [
      "ANZCTR",
@@ -7769,6 +7471,21 @@
     "pct_paper_only": 0.0,
     "none": 3,
     "pct_none": 15.0
+   },
+   {
+    "funder": "Celgene",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 10,
+    "due": 19,
+    "registry": 9,
+    "pct_registry": 47.4,
+    "paper_only": 7,
+    "pct_paper_only": 36.8,
+    "none": 3,
+    "pct_none": 15.8
    },
    {
     "funder": "Karolinska Institutet",
@@ -7843,6 +7560,49 @@
     "pct_none": 16.7
    },
    {
+    "funder": "United Nations Development Programme (UNDP)/United Nations Population Fund (UNFPA)/World Health Organization (WHO)/World Bank - Special Programme of Research, Development and Research Training in Human Reproduction (HRP)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 1,
+    "due": 17,
+    "registry": 13,
+    "pct_registry": 76.5,
+    "paper_only": 1,
+    "pct_paper_only": 5.9,
+    "none": 3,
+    "pct_none": 17.6
+   },
+   {
+    "funder": "Austin Medical Research Foundation",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 16,
+    "registry": 4,
+    "pct_registry": 25.0,
+    "paper_only": 9,
+    "pct_paper_only": 56.2,
+    "none": 3,
+    "pct_none": 18.8
+   },
+   {
+    "funder": "European Union",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 7,
+    "due": 16,
+    "registry": 12,
+    "pct_registry": 75.0,
+    "paper_only": 1,
+    "pct_paper_only": 6.2,
+    "none": 3,
+    "pct_none": 18.8
+   },
+   {
     "funder": "Australasian Leukaemia and Lymphoma Group",
     "registries": [
      "ANZCTR"
@@ -7853,6 +7613,20 @@
     "pct_registry": 33.3,
     "paper_only": 7,
     "pct_paper_only": 46.7,
+    "none": 3,
+    "pct_none": 20.0
+   },
+   {
+    "funder": "Australian Government Research Training Program Scholarship",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 5,
+    "due": 15,
+    "registry": 6,
+    "pct_registry": 40.0,
+    "paper_only": 6,
+    "pct_paper_only": 40.0,
     "none": 3,
     "pct_none": 20.0
    },
@@ -7885,20 +7659,6 @@
     "pct_none": 20.0
    },
    {
-    "funder": "Hunter New England Population Health",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 15,
-    "registry": 3,
-    "pct_registry": 20.0,
-    "paper_only": 9,
-    "pct_paper_only": 60.0,
-    "none": 3,
-    "pct_none": 20.0
-   },
-   {
     "funder": "Amgen Australia",
     "registries": [
      "ANZCTR"
@@ -7909,6 +7669,20 @@
     "pct_registry": 50.0,
     "paper_only": 4,
     "pct_paper_only": 28.6,
+    "none": 3,
+    "pct_none": 21.4
+   },
+   {
+    "funder": "NHS Blood and Transplant",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 5,
+    "due": 14,
+    "registry": 10,
+    "pct_registry": 71.4,
+    "paper_only": 1,
+    "pct_paper_only": 7.1,
     "none": 3,
     "pct_none": 21.4
    },
@@ -7971,6 +7745,20 @@
     "pct_none": 23.1
    },
    {
+    "funder": "Zespri International Ltd",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 13,
+    "registry": 1,
+    "pct_registry": 7.7,
+    "paper_only": 9,
+    "pct_paper_only": 69.2,
+    "none": 3,
+    "pct_none": 23.1
+   },
+   {
     "funder": "Novartis Pharmaceuticals Australia Pty Ltd",
     "registries": [
      "ANZCTR"
@@ -8013,12 +7801,11 @@
     "pct_none": 25.0
    },
    {
-    "funder": "Swedish Council for Working Life and Social Research (Sweden)",
+    "funder": "University of Oxford",
     "registries": [
-     "ANZCTR",
      "ISRCTN"
     ],
-    "spellings": 10,
+    "spellings": 3,
     "due": 12,
     "registry": 8,
     "pct_registry": 66.7,
@@ -8038,35 +7825,6 @@
     "pct_registry": 72.7,
     "paper_only": 0,
     "pct_paper_only": 0.0,
-    "none": 3,
-    "pct_none": 27.3
-   },
-   {
-    "funder": "Ian Potter Foundation",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 11,
-    "registry": 5,
-    "pct_registry": 45.5,
-    "paper_only": 3,
-    "pct_paper_only": 27.3,
-    "none": 3,
-    "pct_none": 27.3
-   },
-   {
-    "funder": "Institute for Breathing and Sleep",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 3,
-    "due": 11,
-    "registry": 0,
-    "pct_registry": 0.0,
-    "paper_only": 8,
-    "pct_paper_only": 72.7,
     "none": 3,
     "pct_none": 27.3
    },
@@ -8113,6 +7871,20 @@
     "pct_none": 27.3
    },
    {
+    "funder": "Prince of Wales Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 2,
+    "due": 11,
+    "registry": 1,
+    "pct_registry": 9.1,
+    "paper_only": 7,
+    "pct_paper_only": 63.6,
+    "none": 3,
+    "pct_none": 27.3
+   },
+   {
     "funder": "Royal Children's Hospital",
     "registries": [
      "ANZCTR",
@@ -8124,21 +7896,6 @@
     "pct_registry": 18.2,
     "paper_only": 6,
     "pct_paper_only": 54.5,
-    "none": 3,
-    "pct_none": 27.3
-   },
-   {
-    "funder": "UBS Optimus Foundation",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 4,
-    "due": 11,
-    "registry": 8,
-    "pct_registry": 72.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
     "none": 3,
     "pct_none": 27.3
    },
@@ -8158,6 +7915,20 @@
     "pct_none": 27.3
    },
    {
+    "funder": "University Medical Centre Utrecht (UMCU) (Netherlands)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 4,
+    "due": 11,
+    "registry": 7,
+    "pct_registry": 63.6,
+    "paper_only": 1,
+    "pct_paper_only": 9.1,
+    "none": 3,
+    "pct_none": 27.3
+   },
+   {
     "funder": "University of Leeds",
     "registries": [
      "ISRCTN"
@@ -8170,6 +7941,34 @@
     "pct_paper_only": 0.0,
     "none": 3,
     "pct_none": 27.3
+   },
+   {
+    "funder": "Big Lottery Fund (UK)",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 8,
+    "due": 10,
+    "registry": 6,
+    "pct_registry": 60.0,
+    "paper_only": 1,
+    "pct_paper_only": 10.0,
+    "none": 3,
+    "pct_none": 30.0
+   },
+   {
+    "funder": "Central Queensland University",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 10,
+    "registry": 3,
+    "pct_registry": 30.0,
+    "paper_only": 4,
+    "pct_paper_only": 40.0,
+    "none": 3,
+    "pct_none": 30.0
    },
    {
     "funder": "Commonwealth Scientific and Industrial Research Organisation",
@@ -8214,21 +8013,6 @@
     "pct_none": 30.0
    },
    {
-    "funder": "Karolinska University Hospital",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 10,
-    "registry": 2,
-    "pct_registry": 20.0,
-    "paper_only": 5,
-    "pct_paper_only": 50.0,
-    "none": 3,
-    "pct_none": 30.0
-   },
-   {
     "funder": "Medizinische Universit\u00e4t Wien",
     "registries": [
      "ISRCTN"
@@ -8239,6 +8023,20 @@
     "pct_registry": 70.0,
     "paper_only": 0,
     "pct_paper_only": 0.0,
+    "none": 3,
+    "pct_none": 30.0
+   },
+   {
+    "funder": "Ministerio de Econom\u00eda y Competitividad",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 1,
+    "due": 10,
+    "registry": 6,
+    "pct_registry": 60.0,
+    "paper_only": 1,
+    "pct_paper_only": 10.0,
     "none": 3,
     "pct_none": 30.0
    },
@@ -8358,6 +8156,35 @@
     "pct_none": 7.1
    },
    {
+    "funder": "National Heart Foundation of Australia",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 6,
+    "due": 25,
+    "registry": 6,
+    "pct_registry": 24.0,
+    "paper_only": 17,
+    "pct_paper_only": 68.0,
+    "none": 2,
+    "pct_none": 8.0
+   },
+   {
+    "funder": "Alfred Hospital",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 21,
+    "registry": 6,
+    "pct_registry": 28.6,
+    "paper_only": 13,
+    "pct_paper_only": 61.9,
+    "none": 2,
+    "pct_none": 9.5
+   },
+   {
     "funder": "Alzheimer's Society",
     "registries": [
      "ISRCTN"
@@ -8370,20 +8197,6 @@
     "pct_paper_only": 0.0,
     "none": 2,
     "pct_none": 10.0
-   },
-   {
-    "funder": "Office for Health and Medical Research",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 16,
-    "registry": 7,
-    "pct_registry": 43.8,
-    "paper_only": 7,
-    "pct_paper_only": 43.8,
-    "none": 2,
-    "pct_none": 12.5
    },
    {
     "funder": "Abbott Diabetes Care",
@@ -8430,20 +8243,6 @@
     "pct_none": 13.3
    },
    {
-    "funder": "Yorkshire Cancer Research",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 1,
-    "due": 15,
-    "registry": 13,
-    "pct_registry": 86.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
-    "none": 2,
-    "pct_none": 13.3
-   },
-   {
     "funder": "Asthma UK (UK)",
     "registries": [
      "ISRCTN"
@@ -8469,20 +8268,6 @@
     "pct_registry": 35.7,
     "paper_only": 7,
     "pct_paper_only": 50.0,
-    "none": 2,
-    "pct_none": 14.3
-   },
-   {
-    "funder": "Eli Lilly and Company",
-    "registries": [
-     "ISRCTN"
-    ],
-    "spellings": 6,
-    "due": 14,
-    "registry": 12,
-    "pct_registry": 85.7,
-    "paper_only": 0,
-    "pct_paper_only": 0.0,
     "none": 2,
     "pct_none": 14.3
    },
@@ -8602,6 +8387,21 @@
     "pct_none": 16.7
    },
    {
+    "funder": "Swedish Council for Working Life and Social Research (Sweden)",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 10,
+    "due": 12,
+    "registry": 8,
+    "pct_registry": 66.7,
+    "paper_only": 2,
+    "pct_paper_only": 16.7,
+    "none": 2,
+    "pct_none": 16.7
+   },
+   {
     "funder": "Australian Government Department of Health and Ageing",
     "registries": [
      "ANZCTR",
@@ -8617,6 +8417,21 @@
     "pct_none": 18.2
    },
    {
+    "funder": "Australian National University",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 11,
+    "registry": 6,
+    "pct_registry": 54.5,
+    "paper_only": 3,
+    "pct_paper_only": 27.3,
+    "none": 2,
+    "pct_none": 18.2
+   },
+   {
     "funder": "Cancerfonden",
     "registries": [
      "ISRCTN"
@@ -8627,35 +8442,6 @@
     "pct_registry": 81.8,
     "paper_only": 0,
     "pct_paper_only": 0.0,
-    "none": 2,
-    "pct_none": 18.2
-   },
-   {
-    "funder": "Chang Gung Memorial Hospital",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 11,
-    "registry": 8,
-    "pct_registry": 72.7,
-    "paper_only": 1,
-    "pct_paper_only": 9.1,
-    "none": 2,
-    "pct_none": 18.2
-   },
-   {
-    "funder": "Channel 7 Telethon Trust",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 1,
-    "due": 11,
-    "registry": 3,
-    "pct_registry": 27.3,
-    "paper_only": 6,
-    "pct_paper_only": 54.5,
     "none": 2,
     "pct_none": 18.2
    },
@@ -8688,6 +8474,35 @@
     "pct_none": 18.2
    },
    {
+    "funder": "Ian Potter Foundation",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 11,
+    "registry": 5,
+    "pct_registry": 45.5,
+    "paper_only": 4,
+    "pct_paper_only": 36.4,
+    "none": 2,
+    "pct_none": 18.2
+   },
+   {
+    "funder": "Institute for Breathing and Sleep",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 11,
+    "registry": 0,
+    "pct_registry": 0.0,
+    "paper_only": 9,
+    "pct_paper_only": 81.8,
+    "none": 2,
+    "pct_none": 18.2
+   },
+   {
     "funder": "Movember Foundation",
     "registries": [
      "ANZCTR"
@@ -8708,6 +8523,21 @@
      "ISRCTN"
     ],
     "spellings": 6,
+    "due": 11,
+    "registry": 8,
+    "pct_registry": 72.7,
+    "paper_only": 1,
+    "pct_paper_only": 9.1,
+    "none": 2,
+    "pct_none": 18.2
+   },
+   {
+    "funder": "UBS Optimus Foundation",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 4,
     "due": 11,
     "registry": 8,
     "pct_registry": 72.7,
@@ -8742,6 +8572,21 @@
     "pct_registry": 60.0,
     "paper_only": 2,
     "pct_paper_only": 20.0,
+    "none": 2,
+    "pct_none": 20.0
+   },
+   {
+    "funder": "Karolinska University Hospital",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 10,
+    "registry": 2,
+    "pct_registry": 20.0,
+    "paper_only": 6,
+    "pct_paper_only": 60.0,
     "none": 2,
     "pct_none": 20.0
    },
@@ -8859,18 +8704,46 @@
     "pct_none": 5.9
    },
    {
-    "funder": "Bayer Australia Ltd",
+    "funder": "Office for Health and Medical Research",
     "registries": [
      "ANZCTR"
     ],
-    "spellings": 3,
+    "spellings": 1,
     "due": 16,
-    "registry": 6,
-    "pct_registry": 37.5,
-    "paper_only": 9,
-    "pct_paper_only": 56.2,
+    "registry": 7,
+    "pct_registry": 43.8,
+    "paper_only": 8,
+    "pct_paper_only": 50.0,
     "none": 1,
     "pct_none": 6.2
+   },
+   {
+    "funder": "Hunter New England Population Health",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 15,
+    "registry": 3,
+    "pct_registry": 20.0,
+    "paper_only": 11,
+    "pct_paper_only": 73.3,
+    "none": 1,
+    "pct_none": 6.7
+   },
+   {
+    "funder": "Yorkshire Cancer Research",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 1,
+    "due": 15,
+    "registry": 13,
+    "pct_registry": 86.7,
+    "paper_only": 1,
+    "pct_paper_only": 6.7,
+    "none": 1,
+    "pct_none": 6.7
    },
    {
     "funder": "Channel 7 Children's Research Foundation",
@@ -8883,6 +8756,20 @@
     "pct_registry": 28.6,
     "paper_only": 9,
     "pct_paper_only": 64.3,
+    "none": 1,
+    "pct_none": 7.1
+   },
+   {
+    "funder": "Eli Lilly and Company",
+    "registries": [
+     "ISRCTN"
+    ],
+    "spellings": 6,
+    "due": 14,
+    "registry": 12,
+    "pct_registry": 85.7,
+    "paper_only": 1,
+    "pct_paper_only": 7.1,
     "none": 1,
     "pct_none": 7.1
    },
@@ -8972,6 +8859,35 @@
     "pct_none": 9.1
    },
    {
+    "funder": "Chang Gung Memorial Hospital",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 11,
+    "registry": 8,
+    "pct_registry": 72.7,
+    "paper_only": 2,
+    "pct_paper_only": 18.2,
+    "none": 1,
+    "pct_none": 9.1
+   },
+   {
+    "funder": "Channel 7 Telethon Trust",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 1,
+    "due": 11,
+    "registry": 3,
+    "pct_registry": 27.3,
+    "paper_only": 7,
+    "pct_paper_only": 63.6,
+    "none": 1,
+    "pct_none": 9.1
+   },
+   {
     "funder": "CooperVision International Limited",
     "registries": [
      "ANZCTR",
@@ -9011,20 +8927,6 @@
     "pct_registry": 45.5,
     "paper_only": 5,
     "pct_paper_only": 45.5,
-    "none": 1,
-    "pct_none": 9.1
-   },
-   {
-    "funder": "NSW Health",
-    "registries": [
-     "ANZCTR"
-    ],
-    "spellings": 2,
-    "due": 11,
-    "registry": 3,
-    "pct_registry": 27.3,
-    "paper_only": 7,
-    "pct_paper_only": 63.6,
     "none": 1,
     "pct_none": 9.1
    },
@@ -9115,21 +9017,6 @@
     "pct_none": 10.0
    },
    {
-    "funder": "Vifor Pharma",
-    "registries": [
-     "ANZCTR",
-     "ISRCTN"
-    ],
-    "spellings": 3,
-    "due": 10,
-    "registry": 7,
-    "pct_registry": 70.0,
-    "paper_only": 2,
-    "pct_paper_only": 20.0,
-    "none": 1,
-    "pct_none": 10.0
-   },
-   {
     "funder": "Institut de Recherches Internationales Servier (France)",
     "registries": [
      "ISRCTN"
@@ -9168,6 +9055,20 @@
     "pct_registry": 100.0,
     "paper_only": 0,
     "pct_paper_only": 0.0,
+    "none": 0,
+    "pct_none": 0.0
+   },
+   {
+    "funder": "Bayer Australia Ltd",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 3,
+    "due": 16,
+    "registry": 6,
+    "pct_registry": 37.5,
+    "paper_only": 10,
+    "pct_paper_only": 62.5,
     "none": 0,
     "pct_none": 0.0
    },
@@ -9242,6 +9143,20 @@
     "pct_none": 0.0
    },
    {
+    "funder": "NSW Health",
+    "registries": [
+     "ANZCTR"
+    ],
+    "spellings": 2,
+    "due": 11,
+    "registry": 3,
+    "pct_registry": 27.3,
+    "paper_only": 8,
+    "pct_paper_only": 72.7,
+    "none": 0,
+    "pct_none": 0.0
+   },
+   {
     "funder": "UNICEF",
     "registries": [
      "ANZCTR",
@@ -9282,6 +9197,21 @@
     "pct_registry": 50.0,
     "paper_only": 5,
     "pct_paper_only": 50.0,
+    "none": 0,
+    "pct_none": 0.0
+   },
+   {
+    "funder": "Vifor Pharma",
+    "registries": [
+     "ANZCTR",
+     "ISRCTN"
+    ],
+    "spellings": 3,
+    "due": 10,
+    "registry": 7,
+    "pct_registry": 70.0,
+    "paper_only": 3,
+    "pct_paper_only": 30.0,
     "none": 0,
     "pct_none": 0.0
    }

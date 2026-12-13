@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a list of trials — Results Owed</title>
+<meta name="description" content="Paste the trials from a systematic review, guideline or reference list and see which have reported results and which have nothing found.">
+<meta property="og:title" content="Check a list of trials — Results Owed">
+<meta property="og:description" content="Paste the trials from a systematic review, guideline or reference list and see which have reported results and which have nothing found.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://goat858.github.io/trial-tracker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%230b3d6e'/><rect x='4' y='4' width='8' height='8' fill='%23c8372d'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+<div class="pagehead"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Check a list</p>
+  <h1>Check a list of trials</h1>
+  <p class="sub">For systematic reviews, guidelines and meta-analyses. Paste a reference list, a search export or plain trial IDs, and see
+    which trials have reported results and which have nothing found: the unpublished evidence your review may be missing.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="checkbox">
+    <label for="ids" class="flabel">Trial IDs or any text containing them</label>
+    <textarea id="ids" rows="8" spellcheck="false" placeholder="ACTRN12612000966897&#10;ISRCTN10266960&#10;NCT00003240&#10;…or paste a whole reference list, RIS or CSV export"></textarea>
+    <div class="checkbar">
+      <button type="button" class="btn primary" id="go">Check trials</button>
+      <label class="btn" for="file">Upload a file<input type="file" id="file" accept=".txt,.csv,.ris,.nbib,.bib,.xml,.tsv" hidden></label>
+      <button type="button" class="btn linkish" id="example">Try an example</button>
+      <span class="small" id="found"></span>
+    </div>
+    <p class="small">Finds ANZCTR (ACTRN…) and ISRCTN numbers, and ClinicalTrials.gov numbers (NCT…) for trials also registered on ANZCTR or
+      ISRCTN. Everything runs in your browser: the text you paste is never uploaded.</p>
+  </div>
+</div></section>
+
+<section id="results" hidden><div class="wrap">
+  <h2>Results</h2>
+  <div class="statrow" id="stats"></div>
+  <h3>For your paper</h3>
+  <pre class="code" id="sentence"></pre>
+  <p class="resactions">
+    <button type="button" class="btn" data-copy="sentence">Copy text</button>
+    <button type="button" class="btn primary" id="dlCsv">Download CSV</button>
+    <button type="button" class="btn" id="dlJson">JSON</button>
+    <button type="button" class="btn" id="share">Copy link to this check</button>
+  </p>
+  <div class="tablewrap"><table id="ctbl"></table></div>
+  <p class="small">"Nothing found" means no results in the registry or on ClinicalTrials.gov and no paper carrying the trial's ID. Before
+    treating a trial as unpublished, search for it by title and contact the investigators: about 5–8% of these trials have a paper we
+    could not link (<a href="method.html#validation">validation</a>). "Not in the register" means the ID is not a completed or stopped
+    ANZCTR/ISRCTN trial more than 12 months past completion (it may be ongoing, recently completed, or on another registry).</p>
+</div></section>
+</main>
+<script src="core.js"></script>
+<script>
+RO.boot(async () => {
+  const { $, fmt, esc } = RO;
+  const T = await RO.trials(), I = T.idx;
+  const byId = new Map(T.rows.map(r => [r[I.trial_id].toUpperCase(), r]));
+  const byNct = new Map();
+  T.rows.forEach(r => (r[I.nct] || "").split("; ").filter(Boolean).forEach(n => (byNct.get(n) || byNct.set(n, []).get(n)).push(r)));
+  const LABEL = { registry: "Results posted", paper_only: "Paper only", none: "Nothing found" };
+  const CLS = { registry: "v-ok", paper_only: "v-part", none: "v-bad" };
+  let res = [];
+
+  const extract = text => {
+    const ids = [];
+    for (const m of text.matchAll(/\b(ACTRN\s*\d{14}|ISRCTN\s*\d{8}|NCT\s*\d{8})\b/gi)) {
+      const id = m[1].toUpperCase().replace(/\s+/g, "");
+      if (!ids.includes(id)) ids.push(id);
+    }
+    return ids;
+  };
+
+  function check(push = true) {
+    const ids = extract($("ids").value);
+    $("found").textContent = ids.length ? `${fmt(ids.length)} trial ID${ids.length === 1 ? "" : "s"} found in the text` : "No trial IDs found in the text";
+    if (!ids.length) { $("results").hidden = true; return; }
+    res = [];
+    ids.forEach(id => {
+      const hits = id.startsWith("NCT") ? byNct.get(id) || [] : byId.has(id) ? [byId.get(id)] : [];
+      if (!hits.length) res.push({ input: id, row: null });
+      hits.forEach(r => res.push({ input: id, row: r }));
+    });
+    const inReg = res.filter(x => x.row), c = { registry: 0, paper_only: 0, none: 0 };
+    let vol = 0;
+    inReg.forEach(x => { c[x.row[I.tier]]++; if (x.row[I.tier] === "none" && x.row[I.participants] > 0) vol += x.row[I.participants]; });
+    const n = inReg.length, p = k => n ? `${(100 * c[k] / n).toFixed(0)}%` : "–";
+    $("stats").innerHTML = `<div><b>${fmt(n)}</b><span>of ${fmt(ids.length)} IDs in the register</span></div>
+      <div class="s-ok"><b>${fmt(c.registry)}</b><span>Results posted · ${p("registry")}</span></div>
+      <div class="s-part"><b>${fmt(c.paper_only)}</b><span>Paper only · ${p("paper_only")}</span></div>
+      <div class="s-bad"><b>${fmt(c.none)}</b><span>Nothing found · ${p("none")}</span></div>`;
+    const snap = RO.SNAP(), url = location.origin + location.pathname.replace(/[^/]*$/, "");
+    $("sentence").textContent = n ? `We checked the ${fmt(ids.length)} trial registration numbers against the Results Owed register of overdue
+clinical trial results (ANZCTR and ISRCTN; data snapshot ${snap}; ${url}). ${fmt(n)} were completed or
+stopped trials more than 12 months past completion. Of these, ${fmt(c.registry)} (${p("registry")}) had results posted in a registry,
+${fmt(c.paper_only)} (${p("paper_only")}) had a published paper but no registry results, and ${fmt(c.none)} (${p("none")}) had no results found
+in a registry, on ClinicalTrials.gov or in any paper carrying the registration number${vol ? `; these trials enrolled ${fmt(vol)} participants` : ""}.`.replace(/\s*\n\s*/g, " ")
+      : `None of the ${fmt(ids.length)} IDs is a completed ANZCTR or ISRCTN trial more than 12 months past completion (snapshot ${snap}).`;
+    $("ctbl").innerHTML = `<thead><tr><th>Your ID</th><th>Trial</th><th>Title and sponsor</th><th class="num">Completed</th><th class="num hide-sm">Participants</th><th>Outcome</th></tr></thead><tbody></tbody>`;
+    const tb = $("ctbl").querySelector("tbody");
+    const order = { none: 0, paper_only: 1, registry: 2 };
+    [...res].sort((a, b) => (a.row ? order[a.row[I.tier]] : 3) - (b.row ? order[b.row[I.tier]] : 3)).forEach(x => {
+      const tr = document.createElement("tr");
+      if (!x.row) { tr.innerHTML = `<td class="tid">${esc(x.input)}</td><td colspan="5" class="muted">Not in the register</td>`; tb.append(tr); return; }
+      const r = x.row;
+      tr.className = "clickable"; tr.tabIndex = 0;
+      tr.innerHTML = `<td class="tid">${esc(x.input)}</td><td class="tid">${x.input === r[I.trial_id] ? "" : esc(r[I.trial_id])}</td>
+        <td class="trialtitle"><span class="tt">${esc(r[I.title])}</span><div class="small">${esc(r[I.sponsor])}</div></td>
+        <td class="num">${esc(r[I.completion])}</td><td class="num hide-sm">${r[I.participants] > 0 ? fmt(r[I.participants]) : "–"}</td>
+        <td><span class="tag ${CLS[r[I.tier]]}">${LABEL[r[I.tier]]}</span></td>`;
+      tr.onclick = () => RO.trialPanel(r, I);
+      tr.onkeydown = e => { if (e.key === "Enter") RO.trialPanel(r, I); };
+      tb.append(tr);
+    });
+    $("results").hidden = false;
+    if (push) {
+      const u = new URL(location.href);
+      if (ids.length <= 150) u.searchParams.set("ids", ids.join(",")); else u.searchParams.delete("ids");
+      u.searchParams.delete("trial");
+      history.replaceState(null, "", u);
+    }
+    $("share").disabled = ids.length > 150;
+    $("share").title = ids.length > 150 ? "Too many IDs to fit in a link; download the CSV instead" : "";
+  }
+
+  $("go").onclick = () => { check(); $("results").scrollIntoView({ behavior: "smooth" }); };
+  $("example").onclick = () => {
+    $("ids").value = `1. Asthma step-up regimen pilot. Trial registration: ACTRN12612000966897.
+2. Inter-parental conflict support programme (ISRCTN10266960).
+3. Exhaled-breath ethanol marker for lung cancer, ISRCTN18425518.
+4. Knee replacement recovery study, ANZCTR ACTRN12624001084572.
+5. Dual-registered trial, cited by its ClinicalTrials.gov number NCT00003240.
+6. A trial still recruiting: ISRCTN00000000.`;
+    check();
+  };
+  $("file").onchange = async () => { const f = $("file").files[0]; if (!f) return; $("ids").value = await f.text(); check(); };
+  let tmr; $("ids").addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => { const k = extract($("ids").value).length; $("found").textContent = k ? `${fmt(k)} trial ID${k === 1 ? "" : "s"} found` : ""; }, 200); });
+
+  const rows = () => res.map(x => x.row ? { input_id: x.input, in_register: true, ...RO.recordObject(x.row, I) } : { input_id: x.input, in_register: false });
+  $("dlCsv").onclick = () => {
+    const cols = ["input_id", "in_register", ...RO.CSVCOLS, "snapshot"];
+    const q = v => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    RO.download("results-owed_check.csv", [cols.join(","), ...rows().map(o => cols.map(c => q(o[c])).join(","))].join("\r\n") + "\r\n");
+  };
+  $("dlJson").onclick = () => RO.download("results-owed_check.json", JSON.stringify({ source: "Results Owed", snapshot: RO.SNAP(), checked: new Date().toISOString(), rows: rows() }, null, 1), "application/json");
+  $("share").onclick = async () => { try { await navigator.clipboard.writeText(location.href); $("share").textContent = "Copied"; } catch { prompt("Copy this link", location.href); } };
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const t = $(b.dataset.copy).textContent; try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy", t); }
+  });
+
+  const pre = RO.params().get("ids");
+  if (pre) { $("ids").value = pre.split(",").join("\n"); check(false); }
+});
+</script>
+</body>
+</html>

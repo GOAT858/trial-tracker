@@ -55,7 +55,7 @@ const RO = (() => {
 
   // ---------------------------------------------------------- chrome
   const PAGES = [
-    ["trials.html", "Search trials"], ["data.html", "Data & downloads"], ["findings.html", "Findings"],
+    ["trials.html", "Search trials"], ["check.html", "Check a list"], ["data.html", "Data & downloads"], ["findings.html", "Findings"],
     ["sponsors.html", "Sponsors"], ["funders.html", "Funders"], ["method.html", "Method"],
   ];
   const REPO = "https://github.com/GOAT858/trial-tracker";
@@ -298,6 +298,7 @@ const RO = (() => {
         <button type="button" class="btn" data-act="json">Download record (JSON)</button>
         <button type="button" class="btn" data-act="cite">Copy citation</button>
         <button type="button" class="btn" data-act="link">Copy link</button>
+        <a class="btn" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${id}`)}&body=${encodeURIComponent(`Trial: ${id}\nCurrently shown as: ${v.head}\nData snapshot: ${rec.snapshot}\n\nWhat we missed (link to the results, the paper's PMID or DOI, or the registry record):\n\n\nYour relationship to the trial (optional):\n`)}">Report a missed result</a>
       </div>
       <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove
         results were withheld. If results exist that we missed, the sponsor can add them to the registry record and the next weekly rebuild will pick them up.</p>

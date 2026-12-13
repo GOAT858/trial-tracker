@@ -361,9 +361,16 @@ def main():
                      + trials["ctgov_results"].astype(int) * 16)
     compact["url"] = trials["url"]
     compact["nct"] = trials["nct"]
+    compact["sponsor_type"] = trials["sponsor_type"]
     (OUT / "trials.json").write_text(json.dumps(
         {"columns": list(compact.columns), "rows": compact.values.tolist()},
         separators=(",", ":"), default=str))
+
+    # Ready-made subset for researchers: completed trials with nothing found.
+    nf = trials[(trials["tier"] == "none") & (trials["status"] == "Completed")]
+    nf.to_csv(OUT / "trials_nothing_found.csv", index=False)
+    write_dictionary()
+    write_manifest(summary)
 
     # History: one entry per distinct set of snapshot dates, so successive
     # weekly rebuilds show whether anything is changing.
@@ -386,6 +393,65 @@ def main():
     for s in summary["funders"]["signatories"]:
         print(f"  {s['funder'][:45]:45} {s['all']['due']:5} due · after deadline {s['after']['due']:4} "
               f"→ registry {s['after']['pct_registry']}% · none {s['after']['pct_none']}%")
+
+
+DICTIONARY = [
+    ("registry", "text", "Registry the trial is listed on: ANZCTR or ISRCTN."),
+    ("trial_id", "text", "Registration number, e.g. ACTRN12612000966897 or ISRCTN23732000."),
+    ("title", "text", "Public or scientific title as registered."),
+    ("sponsor", "text", "Primary sponsor, with spelling variants merged by rule (see sponsor normalisation in the method)."),
+    ("sponsor_type", "text", "Sponsor category as recorded by the registry (University, Hospital, Industry, Government, ...)."),
+    ("status", "text", "Completed, or Stopped early (terminated, suspended or withdrawn after recruitment started)."),
+    ("phase", "text", "Trial phase as registered; ISRCTN roman numerals are mapped to ANZCTR's arabic labels."),
+    ("study_type", "text", "Interventional, Observational or Other."),
+    ("completion", "date", "Primary completion date (ANZCTR) or overall end date (ISRCTN), YYYY-MM-DD."),
+    ("completion_source", "text", "Which registry field the completion date came from."),
+    ("months_since", "integer", "Whole months between completion and the registry snapshot date."),
+    ("participants", "integer", "Final enrolment where recorded, otherwise target sample size. Blank if neither is stated."),
+    ("conditions", "text", "Registry condition categories, separated by '; '. Each registry has its own vocabulary."),
+    ("tier", "text", "Outcome: registry (results posted), paper_only (a paper but no registry results) or none (nothing found)."),
+    ("registry_results", "boolean", "Results are posted in the registry record."),
+    ("linked_paper", "boolean", "The registry links a publication to the trial."),
+    ("legacy_citation", "boolean", "The registry's free-text publication field cites a results article (protocols excluded)."),
+    ("literature_match", "boolean", "Our search found an article carrying the trial ID that plausibly reports results."),
+    ("ctgov_results", "boolean", "The trial names an NCT number and ClinicalTrials.gov has results posted for it."),
+    ("nct", "text", "ClinicalTrials.gov NCT numbers named in the record, separated by '; '."),
+    ("url", "url", "Public registry page for the trial."),
+]
+
+
+def write_dictionary():
+    with (OUT / "data_dictionary.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["column", "type", "description"])
+        w.writerows(DICTIONARY)
+
+
+def write_manifest(summary):
+    """Every downloadable file with its size, row count and SHA-256, so a
+    researcher can cite and verify exactly what they used."""
+    import hashlib
+    files = [
+        ("trials.csv", "Every due trial (completed or stopped early, 12+ months past completion), one row each."),
+        ("trials_nothing_found.csv", "Subset: completed trials with nothing found."),
+        ("sponsors.csv", "Sponsors with 10+ completed due trials, with tier counts for all years and for 2018 on."),
+        ("pledge_signatories.csv", "Signatories of the 2017 WHO joint statement, measured before and after their policy deadline."),
+        ("data_dictionary.csv", "Column definitions for trials.csv."),
+        ("summary.json", "All aggregate figures shown on the site, per registry and combined."),
+        ("papers.json", "Articles linked to each trial ID, with PMID, DOI, title, year and whether counted as results."),
+        ("validation.json", "Validation sample results: how often 'nothing found' missed a paper."),
+    ]
+    out = []
+    for name, desc in files:
+        p = OUT / name
+        if not p.exists():
+            continue
+        b = p.read_bytes()
+        rows = b.count(b"\n") - 1 if name.endswith(".csv") else None
+        out.append({"file": name, "description": desc, "bytes": len(b), "rows": rows,
+                    "sha256": hashlib.sha256(b).hexdigest()})
+    snaps = {n: r["snapshot_date"] for n, r in summary["registries"].items()}
+    (OUT / "manifest.json").write_text(json.dumps({"built": summary["built"], "snapshots": snaps, "files": out}, indent=1))
 
 
 if __name__ == "__main__":

@@ -74,7 +74,7 @@ const RO = (() => {
       ${here === "index.html" ? "" : `<form class="hsearch" action="trials.html" role="search"><label class="visually-hidden" for="hq">Search trials</label><input id="hq" name="q" type="search" placeholder="Search trials by ID, title, sponsor"><button type="submit">Search</button></form>`}
     </div>
     <nav class="main" aria-label="Main"><div class="wrap">${PAGES.map(([h, l]) =>
-        `<a href="${h}${location.search.includes("r=") ? location.search.replace(/.*?(r=[A-Z]+).*/, "?$1") : ""}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div></nav>`;
+        `<a href="${h}${/^[A-Z]+$/.test(params().get("r") || "") ? "?r=" + params().get("r") : ""}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div></nav>`;
     document.body.prepend(hdr);
     // keep ?r= when navigating
     document.addEventListener("ro:registry", () => {

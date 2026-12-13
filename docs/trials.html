@@ -89,7 +89,7 @@ RO.boot(async summary => {
     const pages = Math.max(1, Math.ceil(out.length / PAGE));
     page = Math.min(page, pages - 1);
     const slice = out.slice(page * PAGE, page * PAGE + PAGE);
-    $("tbl").innerHTML = `<thead><tr><th>Trial</th><th>Title</th><th class="hide-sm">Sponsor</th><th class="num">Ended</th><th class="num hide-sm">Participants</th><th>Found</th></tr></thead><tbody></tbody>`;
+    $("tbl").innerHTML = `<thead><tr><th>Trial</th><th>Title</th><th class="hide-sm">Sponsor</th><th class="num">Ended</th><th class="num hide-sm">Participants</th><th>Verdict</th></tr></thead><tbody></tbody>`;
     const tb = $("tbl").querySelector("tbody");
     if (!slice.length) tb.innerHTML = `<tr><td colspan="6">No trials match${r === "all" ? "" : ` in ${esc(r)}`}.${elsewhere ? ` ${fmt(elsewhere)} ${elsewhere === 1 ? "trial matches" : "trials match"} in the other registry. <button type="button" id="showAll">Search both registries</button>` : ""}</td></tr>`;
     if (elsewhere) $("showAll").onclick = () => { document.querySelector('.regswitch button[data-r="all"]')?.click(); };
@@ -98,7 +98,7 @@ RO.boot(async summary => {
       tr.innerHTML = `<td><a href="${esc(x[I.url])}" target="_blank" rel="noopener">${esc(x[I.trial_id])}</a>${multi ? "" : ""}<div class="small">${esc(x[I.phase] !== "Not stated" ? x[I.phase] : x[I.study_type])}</div></td>
         <td class="trialtitle">${esc(x[I.title])}</td><td class="hide-sm">${esc(x[I.sponsor])}</td>
         <td class="num">${esc(x[I.completion])}<div class="small">${fmt(x[I.months_since])} mo ago</div></td>
-        <td class="num hide-sm">${x[I.participants] > 0 ? fmt(x[I.participants]) : "–"}</td><td>${ev(x)}</td>`;
+        <td class="num hide-sm">${x[I.participants] > 0 ? fmt(x[I.participants]) : "–"}</td><td>${(v => `<span class="stamp ${v.cls}">${v.head}</span>`)(RO.verdict(x, I))}</td>`;
       const open = e => { if (e.target.tagName !== "A") RO.trialPanel(x, I); };
       tr.addEventListener("click", open);
       tr.addEventListener("keydown", e => { if (e.key === "Enter") RO.trialPanel(x, I); });

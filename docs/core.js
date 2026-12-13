@@ -3,8 +3,8 @@
 
 const RO = (() => {
   const TIERS = [
-    { key: "registry", label: "Results in the registry", short: "Registry results", cls: "bg-registry", css: "--t-registry" },
-    { key: "paper_only", label: "Paper found, no registry results", short: "Paper only", cls: "bg-paper", css: "--t-paper" },
+    { key: "registry", label: "Results posted", short: "Results posted", cls: "bg-registry", css: "--t-registry" },
+    { key: "paper_only", label: "Paper only, nothing in the registry", short: "Paper only", cls: "bg-paper", css: "--t-paper" },
     { key: "none", label: "Nothing found", short: "Nothing found", cls: "bg-none", css: "--t-none" },
   ];
   const fmt = n => (n == null || Number.isNaN(n) ? "–" : Number(n).toLocaleString("en"));
@@ -55,15 +55,16 @@ const RO = (() => {
 
   // ---------------------------------------------------------- chrome
   const PAGES = [
-    ["index.html", "Overview"], ["sponsors.html", "Sponsors"], ["funders.html", "Funders"],
-    ["trials.html", "Look up a trial"], ["act.html", "Take action"], ["method.html", "Method"],
+    ["index.html", "Search"], ["findings.html", "Findings"], ["sponsors.html", "Sponsors"],
+    ["funders.html", "Funders"], ["method.html", "How it works"],
   ];
   function chrome(summary) {
-    const here = location.pathname.split("/").pop() || "index.html";
+    const page = location.pathname.split("/").pop() || "index.html";
+    const here = page === "trials.html" ? "index.html" : page === "act.html" ? "" : page;
     const hdr = document.createElement("header");
     hdr.className = "site";
     hdr.innerHTML = `<a class="skip" href="#main">Skip to content</a><div class="wrap">
-      <a class="brand" href="index.html">Results Owed</a>
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Results Owed</a>
       <nav class="main" aria-label="Main">${PAGES.map(([h, l]) =>
         `<a href="${h}${location.search}"${h === here ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
     </div>`;
@@ -79,16 +80,12 @@ const RO = (() => {
     const ftr = document.createElement("footer");
     ftr.className = "site";
     const regs = summary ? Object.values(summary.registries) : [];
-    ftr.innerHTML = `<div class="wrap"><div class="cols">
-      <div><b>Results Owed</b><br>An independent, public tracker of clinical trials whose results are overdue under the
-        WHO's 2017 joint statement. Not affiliated with any registry, the WHO or any funder.</div>
-      <div><b>Data</b><br>${regs.map(m => `${esc(m.long_name)}: snapshot ${esc(m.snapshot_date)}`).join("<br>")}
-        <br>Literature: PubMed, Europe PMC and PubMed Central.<br><a href="method.html#downloads">Download the data</a></div>
-      <div><b>Fix a record</b><br>Sponsors fix their entry at the source by posting results to the registry; the
-        next rebuild picks it up. <a href="act.html#sponsors">How</a>.</div>
-    </div>
-    <div class="legal">Rebuilt weekly from public registry and literature data. Figures are floors, not accusations:
-      <a href="method.html#validation">how often "nothing found" is wrong</a> · <a href="method.html#limits">limitations</a></div></div>`;
+    ftr.innerHTML = `<div class="wrap">
+      <p><b>Results Owed</b> is an independent tracker of clinical trials whose results are overdue under the WHO's 2017 joint
+        statement. Not affiliated with any registry, the WHO or any funder.</p>
+      <p>${regs.map(m => `${esc(m.name)} snapshot ${esc(m.snapshot_date)}`).join(" · ")} · Rebuilt weekly ·
+        <a href="act.html">Take action</a> · <a href="method.html#downloads">Download the data</a> · <a href="method.html#validation">How often we're wrong</a></p>
+    </div>`;
     document.body.append(ftr);
     if (!$("tip")) { const t = document.createElement("div"); t.className = "tip"; t.id = "tip"; document.body.append(t); }
   }
@@ -244,6 +241,15 @@ const RO = (() => {
     [1, "A citation in the registry's free-text publication field"],
     [8, "A paper carrying the trial ID, found by our PubMed / Europe PMC / PMC full-text search"],
   ];
+  // One plain-language sentence saying where this trial stands.
+  function verdict(row, idx) {
+    const tier = row[idx.tier], m = row[idx.months_since], yrs = Math.floor(m / 12);
+    const ago = yrs >= 2 ? `${yrs} years` : `${fmt(m)} months`;
+    if (tier === "registry") return { cls: "v-ok", head: "Results posted", text: "Results for this trial are public in a registry." };
+    if (tier === "paper_only") return { cls: "v-part", head: "Paper only", text: `A paper exists, but no results were posted to the registry, as funders pledged. Ended ${ago} ago.` };
+    return { cls: "v-bad", head: "Nothing found", text: `No results found anywhere, ${ago} after this trial ended.` };
+  }
+
   async function trialPanel(row, idx) {
     let dlg = $("trialPanel");
     if (!dlg) {
@@ -260,9 +266,9 @@ const RO = (() => {
     const reg = row[idx.registry];
     dlg.innerHTML = `<div class="inner">
       <button class="close" type="button" aria-label="Close">Close</button>
-      <p class="kicker">${esc(reg)} · ${esc(id)}</p>
+      <p class="kicker">${esc(reg)} · <span class="tid">${esc(id)}</span></p>
       <h2 style="margin-right:70px">${esc(row[idx.title])}</h2>
-      <p><span class="badge"><i class="sw ${t.cls}"></i><b>${esc(t.label)}</b></span></p>
+      ${(v => `<div class="verdict ${v.cls}"><b>${v.head}</b><span>${esc(v.text)}</span></div>`)(verdict(row, idx))}
       <dl class="facts">
         <dt>Sponsor</dt><dd>${esc(row[idx.sponsor])}</dd>
         <dt>Status</dt><dd>${esc(row[idx.status])}</dd>
@@ -275,8 +281,7 @@ const RO = (() => {
       <h3>What we checked</h3>
       <ul class="evlist">${EV.filter(([bit]) => bit !== 16 || row[idx.nct]).map(([bit, l]) => `<li><span class="mark ${ev & bit ? "yes" : "no"}">${ev & bit ? "✓" : "–"}</span><span>${l}${ev & bit ? "" : ": <span class='muted'>none found</span>"}</span></li>`).join("")}</ul>
       ${papers.length ? `<h3>Articles carrying this trial's ID</h3><ul class="evlist">${papers.map(p => `<li><span class="mark ${p[4] ? "yes" : "no"}">${p[4] ? "✓" : "·"}</span><span>${p[0] || p[1] ? `<a href="${p[0] ? `https://pubmed.ncbi.nlm.nih.gov/${esc(p[0])}/` : `https://doi.org/${esc(p[1])}`}" target="_blank" rel="noopener">${esc(p[2] || "Untitled")}</a>` : esc(p[2])} <span class="muted">${esc(p[3])}${WHERE[p[5]] ? ` · ${WHERE[p[5]]}` : ""}</span>${p[4] ? "" : `<br><span class="small">Not counted as this trial's results: a review, protocol, or published before the trial ended.</span>`}</span></li>`).join("")}</ul>` : ""}
-      <p style="margin-top:18px"><a class="btn primary" href="${esc(row[idx.url])}" target="_blank" rel="noopener">Open the registry record</a>
-      <a class="btn" href="act.html#participants">I took part in this trial</a></p>
+      <p style="margin-top:18px">${tier !== "registry" ? `<a class="btn primary" href="act.html?trial=${encodeURIComponent(id)}#participants">Ask for the results</a> ` : ""}<a class="btn" href="${esc(row[idx.url])}" target="_blank" rel="noopener">Open the registry record</a></p>
       <p class="small">"Nothing found" means nothing in the registry and no article we could link through the trial ID. It does not prove results were withheld. If you know of results we missed, the sponsor can add them to the registry record.</p>
     </div>`;
     dlg.querySelector(".close").onclick = () => dlg.close();
@@ -311,5 +316,5 @@ const RO = (() => {
 
   return { TIERS, fmt, pct, esc, $, get, params, registry, setRegistry, load, trials, block, regNames,
            regSwitch, fill, showTip, hideTip, tierTip, segBar, legend, hbars, yearChart, yearTable,
-           trialPanel, boot };
+           trialPanel, verdict, boot };
 })();

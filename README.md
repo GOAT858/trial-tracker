@@ -61,10 +61,11 @@ completed trials whose primary completion was more than 12 months before the sna
 
 | Page | What it does |
 |---|---|
-| **Overview** | Headline figures, the pledge, each signatory measured against it, the people affected, the trend since 2017, disease areas, sponsor types and phases |
+| **Search** (home) | One search box over all 35,000+ due trials. Results appear as you type, each with a plain verdict: green *Results posted*, amber *Paper only*, red *Nothing found*. Click one to see exactly what was checked, and ask the team for results |
+| **Findings** | The full analysis: key findings, the pledge and its signatories, change since 2017, the people affected, disease areas, sponsor types, phases, the two registries compared, the literature search |
 | **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card, and a button that drafts a factual letter to the sponsor listing its trials with nothing found (the site never sends anything) |
 | **Funders** | Every signatory of the 2017 statement named in the registries' funding fields, each measured only on trials ending after its own policy deadline, plus every other named funder |
-| **Look up a trial** | Search all 35,000+ due trials by registration number, title, condition or sponsor. Each trial shows exactly what was checked and what was found |
+| **Full search** | The same trials with filters (outcome, status, sort) and paging; reached from "See all matching trials" |
 | **Take action** | For participants (a message to send), sponsors (how to post results on each registry), funders and journalists |
 | **Method** | The rule, the registries, the literature search, validation, limitations, who else does this, downloads, how to reproduce it |
 

@@ -62,16 +62,6 @@ RO.boot(async summary => {
   if (P.get("q")) $("q").value = P.get("q");
   if (P.get("tier")) $("tier").value = P.get("tier");
   const PAGE = 50;
-  const ev = r => {
-    const e = r[I.ev], b = [];
-    if (e & 4) b.push(["bg-registry", "Registry results"]);
-    if (e & 16) b.push(["bg-registry", "Results on ClinicalTrials.gov"]);
-    if (e & 2) b.push(["bg-paper", "Registry-linked paper"]);
-    if (e & 8) b.push(["bg-paper", "Paper found by search"]);
-    if (e & 1) b.push(["bg-paper", "Publication note"]);
-    if (!b.length) b.push(["bg-none", "Nothing found"]);
-    return b.map(([c, l]) => `<span class="badge"><i class="sw ${c}"></i>${l}</span>`).join("<br>");
-  };
   function draw() {
     const r = RO.registry(), q = $("q").value.trim().toLowerCase(), tier = $("tier").value, status = $("status").value;
     const terms = q.split(/\s+/).filter(Boolean);

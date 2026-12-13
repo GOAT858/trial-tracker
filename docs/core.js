@@ -68,7 +68,7 @@ const RO = (() => {
     <div class="topbar"><div class="wrap"><span>Independent register of overdue clinical trial results · ANZCTR and ISRCTN</span>
       <span>${snap ? `Data snapshot ${esc(snap)} · ` : ""}<a href="data.html">Download data</a></span></div></div>
     <div class="wrap mast">
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">RO</span><span><b>Results Owed</b><small>Overdue Results Register</small></span></a>
+      <a class="brand" href="index.html" aria-label="Results Owed, home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B3D6E"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="5.5" stroke-dasharray="45.6 23.5" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="11" fill="none" stroke="#FF5A4E" stroke-width="5.5" stroke-dasharray="19.5 49.6" stroke-dashoffset="-47.8" transform="rotate(-90 20 20)"/></svg><span class="wm"><b>Results <em>Owed</em></b><small>Overdue Results Register</small></span></a>
       ${here === "index.html" ? "" : `<form class="hsearch" action="trials.html" role="search"><label class="visually-hidden" for="hq">Search trials</label><input id="hq" name="q" type="search" placeholder="Search trials by ID, title, sponsor"><button type="submit">Search</button></form>`}
     </div>
     <nav class="main" aria-label="Main"><div class="wrap">${PAGES.map(([h, l]) =>

@@ -41,7 +41,24 @@ def manifest():
 
 
 def load():
+    """The trial table, cached as a pickle keyed by the snapshot's checksum
+    (parsing the 19-sheet Excel export takes about a minute)."""
+    import pickle
     m = manifest()
+    import hashlib
+    code = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:8]  # parsing rules changed -> new cache
+    cache = RAW / "extracted" / f"anzctr_{m['sha256'][:12]}_{code}.pkl"
+    if cache.exists():
+        with cache.open("rb") as f:
+            return pickle.load(f)
+    out = _load(m)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with cache.open("wb") as f:
+        pickle.dump(out, f)
+    return out
+
+
+def _load(m):
     with zipfile.ZipFile(RAW / m["file"]) as z:
         xlsx = next(n for n in z.namelist() if n.endswith(".xlsx"))
         with z.open(xlsx) as f:

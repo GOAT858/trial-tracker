@@ -232,24 +232,36 @@ class Linker:
         print(f"[{self.reg}] PMC full-text ID search: {len(done)} done, {len(todo)} to search")
         sid = self.cfg["search_id"]
 
+        # Several requests in flight, but request *starts* spaced so the total
+        # stays under NCBI's three a second: slow answers no longer stall us.
+        import threading
+        gate, last = threading.Lock(), [0.0]
+
+        def pace():
+            with gate:
+                wait = last[0] + 0.4 - time.time()
+                if wait > 0:
+                    time.sleep(wait)
+                last[0] = time.time()
+
         def esearch(ids):
             term = " OR ".join(f'"{sid(d)}"' for d in ids)
-            time.sleep(0.4)
+            pace()
             return json.loads(fetch(EUTILS + "esearch.fcgi", {
                 "db": "pmc", "term": term, "retmode": "json", "retmax": 50}))["esearchresult"]
+
+        def one(d):
+            r = esearch([d])
+            return (d, r["idlist"]) if int(r["count"]) else None
 
         def resolve(ids):
             # One query per ID: at the ~10% hit rate seen here, group testing
             # costs more requests than it saves.
-            out = []
-            for d in ids:
-                r = esearch([d])
-                if int(r["count"]):
-                    out.append((d, r["idlist"]))
-            return out
+            with ThreadPoolExecutor(1) as ex:  # NCBI answers parallel keyless clients with 429s
+                return [h for h in ex.map(one, ids) if h]
 
         def summarise(pmcids):
-            time.sleep(0.36)
+            pace()
             res = json.loads(fetch(EUTILS + "esummary.fcgi", {
                 "db": "pmc", "id": ",".join(pmcids), "retmode": "json"}))["result"]
             out = []

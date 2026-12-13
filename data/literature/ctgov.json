@@ -1,0 +1,10104 @@
+{
+"source": "https://clinicaltrials.gov/api/v2/studies",
+"checked_utc": "2026-12-13T00:46:53+00:00",
+"asked": 2025,
+"found": 2019,
+"with_results": 310,
+"studies": {
+"NCT00005863": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003578": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00107497": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002953": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00150969": {
+"has_results": true,
+"results_posted": "2012-03-26",
+"status": "COMPLETED"
+},
+"NCT00149994": {
+"has_results": true,
+"results_posted": "2011-02-14",
+"status": "COMPLETED"
+},
+"NCT00006231": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002869": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00152321": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00124371": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00164034": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00041262": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00112073": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00005588": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00039546": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00072462": {
+"has_results": true,
+"results_posted": "2024-09-19",
+"status": "COMPLETED"
+},
+"NCT00003159": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00010946": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00076219": {
+"has_results": true,
+"results_posted": "2013-08-16",
+"status": "COMPLETED"
+},
+"NCT00003893": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00124930": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00150930": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00098878": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00110539": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00125593": {
+"has_results": true,
+"results_posted": "2012-02-01",
+"status": "COMPLETED"
+},
+"NCT00066690": {
+"has_results": true,
+"results_posted": "2016-09-22",
+"status": "COMPLETED"
+},
+"NCT00106886": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00082927": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002163": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00079248": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00143715": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00079027": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00003240": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00039741": {
+"has_results": true,
+"results_posted": "2012-04-24",
+"status": "COMPLETED"
+},
+"NCT00161070": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00113607": {
+"has_results": true,
+"results_posted": "2013-08-23",
+"status": "COMPLETED"
+},
+"NCT00045032": {
+"has_results": true,
+"results_posted": "2017-04-27",
+"status": "COMPLETED"
+},
+"NCT00006232": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00022204": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00052455": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003420": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002460": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00024297": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00158626": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00068822": {
+"has_results": true,
+"results_posted": "2012-09-27",
+"status": "COMPLETED"
+},
+"NCT00002490": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002477": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00142233": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00163280": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00109382": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00164190": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00130442": {
+"has_results": true,
+"results_posted": "2021-01-22",
+"status": "COMPLETED"
+},
+"NCT00120003": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00022165": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003014": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00050778": {
+"has_results": true,
+"results_posted": "2009-08-25",
+"status": "COMPLETED"
+},
+"NCT00102921": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00058201": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00006030": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00002561": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00070278": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00053820": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00142324": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00050089": {
+"has_results": true,
+"results_posted": "2014-02-13",
+"status": "COMPLETED"
+},
+"NCT00075712": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00110604": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00061750": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003859": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002579": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00136890": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00115700": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00049829": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00133419": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00004876": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00078832": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00028886": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00141232": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00005957": {
+"has_results": true,
+"results_posted": "2016-06-15",
+"status": "COMPLETED"
+},
+"NCT00134628": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00128076": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00070720": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002894": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00096291": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00070213": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00133978": {
+"has_results": true,
+"results_posted": "2014-09-09",
+"status": "COMPLETED"
+},
+"NCT00153101": {
+"has_results": true,
+"results_posted": "2009-08-25",
+"status": "COMPLETED"
+},
+"NCT00068601": {
+"has_results": true,
+"results_posted": "2017-04-04",
+"status": "COMPLETED"
+},
+"NCT00108706": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00004237": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00105248": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00011986": {
+"has_results": true,
+"results_posted": "2016-04-19",
+"status": "COMPLETED"
+},
+"NCT00003916": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00066703": {
+"has_results": true,
+"results_posted": "2016-04-05",
+"status": "COMPLETED"
+},
+"NCT00066573": {
+"has_results": true,
+"results_posted": "2014-05-15",
+"status": "COMPLETED"
+},
+"NCT00004218": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00097500": {
+"has_results": true,
+"results_posted": "2011-01-10",
+"status": "COMPLETED"
+},
+"NCT00033436": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00024349": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003209": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00147849": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00122811": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00003354": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00006479": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00033488": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003437": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00007657": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00032175": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00095654": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00005823": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002633": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00032227": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00079105": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00023595": {
+"has_results": true,
+"results_posted": "2017-07-24",
+"status": "COMPLETED"
+},
+"NCT00135226": {
+"has_results": true,
+"results_posted": "2019-04-26",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00003364": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003421": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00005590": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00152438": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00003152": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00002840": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00152802": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00081029": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00014612": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00147030": {
+"has_results": true,
+"results_posted": "2016-05-11",
+"status": "COMPLETED"
+},
+"NCT00016263": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00143949": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00008060": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00006455": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002822": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00080912": {
+"has_results": true,
+"results_posted": "2015-02-26",
+"status": "COMPLETED"
+},
+"NCT00112710": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00031863": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00077168": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00077090": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00120419": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00141648": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003749": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00059371": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00053807": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003422": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00043004": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00005867": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00061919": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00153777": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00012051": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00099840": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00134030": {
+"has_results": true,
+"results_posted": "2023-06-07",
+"status": "COMPLETED"
+},
+"NCT00002580": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00051428": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00104663": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00096408": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00162656": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002895": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00141687": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00027664": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00004209": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00003998": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00143598": {
+"has_results": true,
+"results_posted": "2014-08-18",
+"status": "COMPLETED"
+},
+"NCT00025636": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00066872": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00038129": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002987": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00133055": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002528": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00132691": {
+"has_results": true,
+"results_posted": "2012-07-30",
+"status": "COMPLETED"
+},
+"NCT00021125": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00058032": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00157820": {
+"has_results": true,
+"results_posted": "2012-08-21",
+"status": "COMPLETED"
+},
+"NCT00032136": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00053092": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002576": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00025441": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00025090": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00015873": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003695": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003577": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00033683": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00020566": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00147680": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00067691": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00075699": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003436": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002692": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00002514": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002476": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002644": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00097669": {
+"has_results": true,
+"results_posted": "2020-09-25",
+"status": "COMPLETED"
+},
+"NCT00118482": {
+"has_results": true,
+"results_posted": "2017-06-28",
+"status": "COMPLETED"
+},
+"NCT00005586": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00002516": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00124072": {
+"has_results": true,
+"results_posted": "2010-06-09",
+"status": "COMPLETED"
+},
+"NCT00031850": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003678": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00074152": {
+"has_results": true,
+"results_posted": "2015-05-12",
+"status": "COMPLETED"
+},
+"NCT00003016": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00072020": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00083941": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00003418": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00002582": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00148382": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00326820": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00296257": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00397345": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00302081": {
+"has_results": true,
+"results_posted": "2009-08-11",
+"status": "COMPLETED"
+},
+"NCT00350987": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182195": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00262106": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00187369": {
+"has_results": true,
+"results_posted": "2020-05-04",
+"status": "COMPLETED"
+},
+"NCT00253422": {
+"has_results": true,
+"results_posted": "2025-06-04",
+"status": "COMPLETED"
+},
+"NCT00287196": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00357682": {
+"has_results": true,
+"results_posted": "2025-05-01",
+"status": "COMPLETED"
+},
+"NCT00234143": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00351403": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00403065": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00325832": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00392613": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00247091": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00169832": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00310167": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00400387": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00363584": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00193895": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00193908": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00375817": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00295490": {
+"has_results": true,
+"results_posted": "2011-09-09",
+"status": "TERMINATED"
+},
+"NCT00316927": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182390": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00365755": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00402597": {
+"has_results": true,
+"results_posted": "2012-08-29",
+"status": "COMPLETED"
+},
+"NCT00390962": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00251160": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00385242": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00280982": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00374829": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00182026": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00386542": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00221260": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00195884": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00329784": {
+"has_results": true,
+"results_posted": "2016-12-28",
+"status": "COMPLETED"
+},
+"NCT00317967": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00220545": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00389870": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00267722": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00192556": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182312": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00263666": {
+"has_results": true,
+"results_posted": "2009-03-13",
+"status": "COMPLETED"
+},
+"NCT00292760": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00327873": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00375219": {
+"has_results": true,
+"results_posted": "2014-06-03",
+"status": "COMPLETED"
+},
+"NCT00391456": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00213213": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00294905": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00267709": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00321633": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00262392": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT00262795": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00275132": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00356798": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00327821": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00369499": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00299286": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00276848": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00248625": {
+"has_results": true,
+"results_posted": "2016-07-28",
+"status": "COMPLETED"
+},
+"NCT00298233": {
+"has_results": true,
+"results_posted": "2014-05-22",
+"status": "COMPLETED"
+},
+"NCT00380406": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00303784": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00301925": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00299442": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00337246": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00205556": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00304759": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00187382": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00334997": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00212121": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00193882": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00326924": {
+"has_results": true,
+"results_posted": "2018-01-19",
+"status": "COMPLETED"
+},
+"NCT00224770": {
+"has_results": true,
+"results_posted": "2015-06-18",
+"status": "COMPLETED"
+},
+"NCT00395434": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00213174": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00398203": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00164203": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00335543": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00247793": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00272142": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00264511": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00299013": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00300885": {
+"has_results": true,
+"results_posted": "2010-09-20",
+"status": "TERMINATED"
+},
+"NCT00376844": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00238667": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00187408": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00371059": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00169819": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00272181": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00247975": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00281060": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00395720": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00322166": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00324298": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00222612": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00371995": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00403611": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00187395": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00204425": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00351715": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00272584": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00247754": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00180713": {
+"has_results": true,
+"results_posted": "2019-08-21",
+"status": "COMPLETED"
+},
+"NCT00227331": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00353431": {
+"has_results": true,
+"results_posted": "2012-05-08",
+"status": "COMPLETED"
+},
+"NCT00216346": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00188357": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00356681": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00286702": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00389181": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00213161": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00250237": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00262769": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00193934": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00309972": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00222677": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00220987": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182130": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00301782": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00260325": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00202137": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00377936": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00351637": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00246129": {
+"has_results": true,
+"results_posted": "2021-09-29",
+"status": "COMPLETED"
+},
+"NCT00244699": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00346398": {
+"has_results": true,
+"results_posted": "2013-12-16",
+"status": "COMPLETED"
+},
+"NCT00213187": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00402428": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00332371": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00217178": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00189020": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00175838": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00300768": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00200928": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00203645": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00306163": {
+"has_results": true,
+"results_posted": "2010-04-26",
+"status": "COMPLETED"
+},
+"NCT00293241": {
+"has_results": true,
+"results_posted": "2015-06-30",
+"status": "COMPLETED"
+},
+"NCT00334269": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00400270": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00338091": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00286507": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00282035": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00170209": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00330499": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00392535": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00169897": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00268879": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00288496": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182260": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00272220": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00171275": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182039": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00253409": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00193921": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00170248": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00168766": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00334854": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00306215": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00182143": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00175279": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00268476": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00182715": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00252421": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00176124": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00278681": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00399594": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00188344": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00175292": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00306137": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00403143": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00249886": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT00240760": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00369447": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00215774": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00263822": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00400465": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00377195": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00179777": {
+"has_results": true,
+"results_posted": "2021-07-30",
+"status": "COMPLETED"
+},
+"NCT00182819": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00253591": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00202267": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00220610": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00368121": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00375258": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00237549": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00371878": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00219687": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00297245": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00195858": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00368589": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00251251": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00351260": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00280878": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00196742": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT00223574": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00727584": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00708656": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00571883": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00463294": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02044172": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00418314": {
+"has_results": true,
+"results_posted": "2016-02-04",
+"status": "COMPLETED"
+},
+"NCT00660231": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00551122": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00418210": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00411203": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00647530": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00410436": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00532194": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00550862": {
+"has_results": true,
+"results_posted": "2012-01-23",
+"status": "TERMINATED"
+},
+"NCT00637832": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00432640": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00462813": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00532727": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00461760": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00566644": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00707369": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00448448": {
+"has_results": true,
+"results_posted": "2014-07-23",
+"status": "TERMINATED"
+},
+"NCT00641745": {
+"has_results": true,
+"results_posted": "2011-10-06",
+"status": "COMPLETED"
+},
+"NCT00699751": {
+"has_results": true,
+"results_posted": "2014-05-07",
+"status": "COMPLETED"
+},
+"NCT00460590": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00514410": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00484796": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00614146": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00541047": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00554775": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00484263": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00433212": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00549718": {
+"has_results": true,
+"results_posted": "2010-12-14",
+"status": "COMPLETED"
+},
+"NCT00556842": {
+"has_results": true,
+"results_posted": "2020-07-07",
+"status": "COMPLETED"
+},
+"NCT00614211": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00567801": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00483782": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00570167": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00482105": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00632138": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00427713": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00621712": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00737230": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00538239": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00439725": {
+"has_results": true,
+"results_posted": "2012-04-12",
+"status": "COMPLETED"
+},
+"NCT00512122": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00518895": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00552604": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00663247": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00449488": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00668824": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00632242": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00657397": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00528658": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00513539": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00550992": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00589537": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00689975": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00529165": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00516425": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00482716": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00411385": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00507338": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00432796": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00655616": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00553410": {
+"has_results": true,
+"results_posted": "2019-01-29",
+"status": "COMPLETED"
+},
+"NCT00678327": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00492258": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00692952": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00514423": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00608374": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00512746": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00458796": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00675363": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00513656": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00652769": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00700531": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00561262": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00731965": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00640081": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00711880": {
+"has_results": true,
+"results_posted": "2012-09-28",
+"status": "COMPLETED"
+},
+"NCT00421629": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00647036": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00490074": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00553215": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00615433": {
+"has_results": true,
+"results_posted": "2011-02-14",
+"status": "COMPLETED"
+},
+"NCT00678496": {
+"has_results": true,
+"results_posted": "2021-03-17",
+"status": "COMPLETED"
+},
+"NCT00658450": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00556478": {
+"has_results": true,
+"results_posted": "2016-09-26",
+"status": "COMPLETED"
+},
+"NCT00468923": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00725335": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00552799": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00482222": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00726531": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00537134": {
+"has_results": true,
+"results_posted": "2022-12-30",
+"status": "TERMINATED"
+},
+"NCT00470236": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00445497": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00677573": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00709852": {
+"has_results": true,
+"results_posted": "2012-03-06",
+"status": "COMPLETED"
+},
+"NCT00689611": {
+"has_results": true,
+"results_posted": "2015-04-23",
+"status": "COMPLETED"
+},
+"NCT00439777": {
+"has_results": true,
+"results_posted": "2013-01-24",
+"status": "COMPLETED"
+},
+"NCT00509561": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00733343": {
+"has_results": true,
+"results_posted": "2020-05-12",
+"status": "COMPLETED"
+},
+"NCT00650858": {
+"has_results": true,
+"results_posted": "2012-07-17",
+"status": "COMPLETED"
+},
+"NCT00598663": {
+"has_results": true,
+"results_posted": "2019-09-16",
+"status": "COMPLETED"
+},
+"NCT00700349": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00433563": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00677937": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00709865": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00462397": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00484146": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00678405": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00597077": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00626730": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00735137": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00672477": {
+"has_results": true,
+"results_posted": "2018-03-08",
+"status": "COMPLETED"
+},
+"NCT00570765": {
+"has_results": true,
+"results_posted": "2011-07-07",
+"status": "COMPLETED"
+},
+"NCT00552513": {
+"has_results": true,
+"results_posted": "2014-06-27",
+"status": "COMPLETED"
+},
+"NCT00602082": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00415727": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00560365": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00462943": {
+"has_results": true,
+"results_posted": "2014-06-30",
+"status": "COMPLETED"
+},
+"NCT00559858": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00414648": {
+"has_results": true,
+"results_posted": "2023-11-02",
+"status": "COMPLETED"
+},
+"NCT00403767": {
+"has_results": true,
+"results_posted": "2012-07-17",
+"status": "COMPLETED"
+},
+"NCT00425360": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00716079": {
+"has_results": true,
+"results_posted": "2013-10-28",
+"status": "COMPLETED"
+},
+"NCT00541814": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00530348": {
+"has_results": true,
+"results_posted": "2014-11-24",
+"status": "COMPLETED"
+},
+"NCT00607464": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00413595": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00433719": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00639366": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00712140": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00563459": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00462852": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00429897": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00461630": {
+"has_results": true,
+"results_posted": "2014-01-28",
+"status": "COMPLETED"
+},
+"NCT00734383": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00517049": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00411138": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00423618": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00463190": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00731627": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00548405": {
+"has_results": true,
+"results_posted": "2015-01-08",
+"status": "COMPLETED"
+},
+"NCT00666354": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00480051": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00409539": {
+"has_results": true,
+"results_posted": "2014-12-10",
+"status": "COMPLETED"
+},
+"NCT00644319": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00637767": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00419432": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00745004": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00471744": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00453232": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00629863": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00456352": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00433589": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00450203": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00427245": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00649961": {
+"has_results": true,
+"results_posted": "2014-02-28",
+"status": "COMPLETED"
+},
+"NCT00419601": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00474656": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00499174": {
+"has_results": true,
+"results_posted": "2021-05-12",
+"status": "TERMINATED"
+},
+"NCT00712218": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00664326": {
+"has_results": true,
+"results_posted": "2012-11-28",
+"status": "COMPLETED"
+},
+"NCT00653770": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00475423": {
+"has_results": true,
+"results_posted": "2015-02-23",
+"status": "COMPLETED"
+},
+"NCT00704639": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00594971": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT00424476": {
+"has_results": true,
+"results_posted": "2011-05-05",
+"status": "COMPLETED"
+},
+"NCT00442780": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00522418": {
+"has_results": true,
+"results_posted": "2010-05-17",
+"status": "TERMINATED"
+},
+"NCT00458523": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00554918": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00414128": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00463957": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00414583": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00476892": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00563823": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00538135": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00416897": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00621114": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00604604": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00474825": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00624299": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT00627887": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00637169": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00519805": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00454480": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00615264": {
+"has_results": true,
+"results_posted": "2016-06-06",
+"status": "COMPLETED"
+},
+"NCT00438451": {
+"has_results": true,
+"results_posted": "2013-02-28",
+"status": "COMPLETED"
+},
+"NCT00484731": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00409188": {
+"has_results": true,
+"results_posted": "2015-11-20",
+"status": "COMPLETED"
+},
+"NCT00512577": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00517153": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00746122": {
+"has_results": true,
+"results_posted": "2019-12-19",
+"status": "COMPLETED"
+},
+"NCT00415233": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00433498": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00439660": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00720070": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00935168": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01063374": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00937313": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00939848": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01066182": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01106079": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00956072": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01034631": {
+"has_results": true,
+"results_posted": "2017-05-24",
+"status": "COMPLETED"
+},
+"NCT01095172": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00998088": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01013805": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00920127": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01098331": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00975520": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00832559": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00831740": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01117012": {
+"has_results": true,
+"results_posted": "2015-07-07",
+"status": "COMPLETED"
+},
+"NCT01044628": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00883402": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00838656": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00953927": {
+"has_results": true,
+"results_posted": "2013-12-12",
+"status": "COMPLETED"
+},
+"NCT00973908": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00874523": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00749450": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00891423": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00811174": {
+"has_results": true,
+"results_posted": "2017-07-14",
+"status": "TERMINATED"
+},
+"NCT01061008": {
+"has_results": true,
+"results_posted": "2014-07-15",
+"status": "COMPLETED"
+},
+"NCT00877162": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00790192": {
+"has_results": true,
+"results_posted": "2011-10-06",
+"status": "COMPLETED"
+},
+"NCT00977392": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00815880": {
+"has_results": true,
+"results_posted": "2023-08-24",
+"status": "COMPLETED"
+},
+"NCT00893438": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01097317": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00943423": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00835419": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00936819": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01105338": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00958204": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00925171": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01095926": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00872482": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01090466": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00887380": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00977873": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00766155": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00751205": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00875888": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00869466": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01006616": {
+"has_results": true,
+"results_posted": "2014-11-17",
+"status": "TERMINATED"
+},
+"NCT00974883": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00751959": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00871143": {
+"has_results": true,
+"results_posted": "2015-10-06",
+"status": "COMPLETED"
+},
+"NCT00824785": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00987805": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01000129": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00978770": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00983684": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00867347": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00811668": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00761813": {
+"has_results": true,
+"results_posted": "2018-01-05",
+"status": "COMPLETED"
+},
+"NCT00829660": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00978952": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00769028": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00926575": {
+"has_results": true,
+"results_posted": "2013-12-06",
+"status": "TERMINATED"
+},
+"NCT00967382": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00801736": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01011920": {
+"has_results": true,
+"results_posted": "2026-03-19",
+"status": "COMPLETED"
+},
+"NCT00798070": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00910481": {
+"has_results": true,
+"results_posted": "2021-02-25",
+"status": "COMPLETED"
+},
+"NCT01009619": {
+"has_results": true,
+"results_posted": "2011-08-25",
+"status": "COMPLETED"
+},
+"NCT00784134": {
+"has_results": true,
+"results_posted": "2017-07-02",
+"status": "COMPLETED"
+},
+"NCT00966888": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01060397": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01028963": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00786058": {
+"has_results": false,
+"results_posted": "",
+"status": "APPROVED_FOR_MARKETING"
+},
+"NCT00941460": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01032057": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01087268": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00955071": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01114399": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01081288": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00781690": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00781391": {
+"has_results": true,
+"results_posted": "2015-03-25",
+"status": "COMPLETED"
+},
+"NCT00987857": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00801112": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00769860": {
+"has_results": true,
+"results_posted": "2017-01-19",
+"status": "COMPLETED"
+},
+"NCT00877006": {
+"has_results": true,
+"results_posted": "2014-04-28",
+"status": "COMPLETED"
+},
+"NCT00949455": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01020916": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00852059": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00821860": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00991029": {
+"has_results": true,
+"results_posted": "2018-12-04",
+"status": "TERMINATED"
+},
+"NCT00972881": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00756600": {
+"has_results": true,
+"results_posted": "2020-04-29",
+"status": "COMPLETED"
+},
+"NCT00833612": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00900549": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00973869": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01013779": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00836459": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00978549": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00903331": {
+"has_results": true,
+"results_posted": "2014-02-17",
+"status": "COMPLETED"
+},
+"NCT00923702": {
+"has_results": true,
+"results_posted": "2022-10-20",
+"status": "UNKNOWN"
+},
+"NCT01043835": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00841139": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00887328": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00784303": {
+"has_results": true,
+"results_posted": "2019-08-01",
+"status": "COMPLETED"
+},
+"NCT01056991": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01027728": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01092637": {
+"has_results": true,
+"results_posted": "2016-01-21",
+"status": "COMPLETED"
+},
+"NCT00800137": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00989716": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01101802": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00875758": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00764556": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00814567": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00998829": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00864383": {
+"has_results": true,
+"results_posted": "2015-05-25",
+"status": "COMPLETED"
+},
+"NCT00962533": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00866099": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01032343": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01073358": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00854477": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00747877": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00812565": {
+"has_results": true,
+"results_posted": "2014-05-05",
+"status": "COMPLETED"
+},
+"NCT00844597": {
+"has_results": true,
+"results_posted": "2015-10-06",
+"status": "COMPLETED"
+},
+"NCT01066572": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00967057": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00978315": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01081262": {
+"has_results": true,
+"results_posted": "2019-03-18",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00987688": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00772590": {
+"has_results": true,
+"results_posted": "2012-08-24",
+"status": "COMPLETED"
+},
+"NCT01052142": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00866060": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01049373": {
+"has_results": true,
+"results_posted": "2012-09-06",
+"status": "COMPLETED"
+},
+"NCT00944567": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01037231": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00832767": {
+"has_results": true,
+"results_posted": "2017-12-18",
+"status": "COMPLETED"
+},
+"NCT01079715": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00988039": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00974493": {
+"has_results": true,
+"results_posted": "2020-06-05",
+"status": "COMPLETED"
+},
+"NCT00930033": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01047124": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00795340": {
+"has_results": true,
+"results_posted": "2015-12-22",
+"status": "COMPLETED"
+},
+"NCT00975897": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00987389": {
+"has_results": true,
+"results_posted": "2020-05-26",
+"status": "COMPLETED"
+},
+"NCT00890864": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01096732": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00850772": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01032083": {
+"has_results": true,
+"results_posted": "2024-03-28",
+"status": "COMPLETED"
+},
+"NCT01089088": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00871273": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00985205": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01085617": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01029717": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00872469": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00789542": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00776607": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01014130": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01100892": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01014338": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00931736": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00818051": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00804453": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00789997": {
+"has_results": true,
+"results_posted": "2016-04-11",
+"status": "COMPLETED"
+},
+"NCT01090323": {
+"has_results": true,
+"results_posted": "2011-01-20",
+"status": "COMPLETED"
+},
+"NCT01000025": {
+"has_results": true,
+"results_posted": "2014-10-27",
+"status": "COMPLETED"
+},
+"NCT01094964": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00795561": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01003522": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00982124": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01023789": {
+"has_results": true,
+"results_posted": "2017-12-18",
+"status": "COMPLETED"
+},
+"NCT01077908": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01093235": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00939965": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01105819": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00887146": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00788840": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01086618": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01035190": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01033955": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00942292": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00963729": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01038583": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00860977": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00788398": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00935987": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01104571": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00931463": {
+"has_results": true,
+"results_posted": "2014-01-17",
+"status": "COMPLETED"
+},
+"NCT00860652": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT00934700": {
+"has_results": true,
+"results_posted": "2022-04-21",
+"status": "COMPLETED"
+},
+"NCT01064414": {
+"has_results": true,
+"results_posted": "2013-05-27",
+"status": "COMPLETED"
+},
+"NCT01014858": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT00990132": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00880373": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01051219": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01113437": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00944112": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00980850": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT00776568": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT00947141": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01227135": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01327885": {
+"has_results": true,
+"results_posted": "2017-02-28",
+"status": "COMPLETED"
+},
+"NCT01492725": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01617226": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01147705": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01214395": {
+"has_results": true,
+"results_posted": "2012-08-03",
+"status": "COMPLETED"
+},
+"NCT01334892": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01584453": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01653912": {
+"has_results": true,
+"results_posted": "2018-04-02",
+"status": "COMPLETED"
+},
+"NCT01658124": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01441791": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01319448": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01661322": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01347346": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01196403": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01197469": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01324596": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01420367": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01506986": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01177033": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01316744": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01650701": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01191892": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01599481": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01380444": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01440257": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01454934": {
+"has_results": true,
+"results_posted": "2017-03-01",
+"status": "COMPLETED"
+},
+"NCT01473524": {
+"has_results": true,
+"results_posted": "2017-02-13",
+"status": "COMPLETED"
+},
+"NCT01247753": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01738425": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01313390": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01352247": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01551459": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01228396": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01506401": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01171378": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01667094": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01551160": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01349790": {
+"has_results": true,
+"results_posted": "2017-06-07",
+"status": "COMPLETED"
+},
+"NCT01186419": {
+"has_results": true,
+"results_posted": "2015-06-03",
+"status": "COMPLETED"
+},
+"NCT01263171": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01192412": {
+"has_results": true,
+"results_posted": "2017-01-11",
+"status": "COMPLETED"
+},
+"NCT01647269": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01402882": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01240447": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01671748": {
+"has_results": true,
+"results_posted": "2015-08-26",
+"status": "COMPLETED"
+},
+"NCT01443416": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01117441": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01317342": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01733797": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01142102": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01316718": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01704404": {
+"has_results": true,
+"results_posted": "2017-03-13",
+"status": "COMPLETED"
+},
+"NCT01526161": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01171573": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01252095": {
+"has_results": true,
+"results_posted": "2012-08-02",
+"status": "TERMINATED"
+},
+"NCT01122472": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01724424": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01653665": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01166321": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01460693": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01288352": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01485952": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01476787": {
+"has_results": true,
+"results_posted": "2025-05-14",
+"status": "COMPLETED"
+},
+"NCT01277016": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01352858": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01452191": {
+"has_results": true,
+"results_posted": "2019-07-26",
+"status": "COMPLETED"
+},
+"NCT01685190": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01197131": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01398085": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01681940": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01217723": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01516060": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01237119": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01230996": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01463657": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01166737": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01252953": {
+"has_results": true,
+"results_posted": "2018-05-04",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01481168": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01303874": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01246232": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01712438": {
+"has_results": true,
+"results_posted": "2019-10-21",
+"status": "COMPLETED"
+},
+"NCT01310855": {
+"has_results": true,
+"results_posted": "2017-01-27",
+"status": "TERMINATED"
+},
+"NCT01435421": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01194973": {
+"has_results": true,
+"results_posted": "2015-04-24",
+"status": "COMPLETED"
+},
+"NCT01740479": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01347242": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01727609": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01229930": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01399593": {
+"has_results": true,
+"results_posted": "2017-04-19",
+"status": "TERMINATED"
+},
+"NCT01554397": {
+"has_results": true,
+"results_posted": "2024-11-29",
+"status": "COMPLETED"
+},
+"NCT01310868": {
+"has_results": true,
+"results_posted": "2017-08-14",
+"status": "COMPLETED"
+},
+"NCT01235117": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01726452": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01334060": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01490996": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01279707": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01147939": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01603407": {
+"has_results": true,
+"results_posted": "2022-08-12",
+"status": "COMPLETED"
+},
+"NCT01550107": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01542957": {
+"has_results": true,
+"results_posted": "2016-12-19",
+"status": "COMPLETED"
+},
+"NCT01292291": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01554852": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01390571": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01331525": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01422616": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01355159": {
+"has_results": true,
+"results_posted": "2020-07-07",
+"status": "COMPLETED"
+},
+"NCT01557153": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01395121": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01120028": {
+"has_results": true,
+"results_posted": "2019-10-01",
+"status": "COMPLETED"
+},
+"NCT01125618": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01726374": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01241019": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01279967": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01616784": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01693822": {
+"has_results": true,
+"results_posted": "2024-11-21",
+"status": "COMPLETED"
+},
+"NCT01635361": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01608165": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01683084": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01337401": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01598792": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01597960": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01431859": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01668459": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01604005": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01503827": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01722370": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01119300": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01537991": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01355445": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01143272": {
+"has_results": true,
+"results_posted": "2016-07-18",
+"status": "TERMINATED"
+},
+"NCT01584258": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01208766": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01379872": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01212887": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01142999": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01663168": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01238185": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01447147": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01243398": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01196715": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01165671": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01262365": {
+"has_results": true,
+"results_posted": "2018-06-29",
+"status": "COMPLETED"
+},
+"NCT01451333": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01536431": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01678430": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01128816": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01387672": {
+"has_results": true,
+"results_posted": "2015-05-08",
+"status": "COMPLETED"
+},
+"NCT01720875": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01196741": {
+"has_results": true,
+"results_posted": "2015-05-05",
+"status": "COMPLETED"
+},
+"NCT01472068": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01736072": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01256359": {
+"has_results": true,
+"results_posted": "2024-08-15",
+"status": "COMPLETED"
+},
+"NCT01401673": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01561612": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01216800": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01140737": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01220895": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01405677": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01295151": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01261429": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01363388": {
+"has_results": true,
+"results_posted": "2020-07-27",
+"status": "COMPLETED"
+},
+"NCT01134497": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT01375920": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01692418": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01641016": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01118520": {
+"has_results": true,
+"results_posted": "2021-01-26",
+"status": "COMPLETED"
+},
+"NCT01572779": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01469845": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01432145": {
+"has_results": true,
+"results_posted": "2019-05-17",
+"status": "COMPLETED"
+},
+"NCT01682772": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01205711": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01638416": {
+"has_results": true,
+"results_posted": "2020-10-22",
+"status": "COMPLETED"
+},
+"NCT01657799": {
+"has_results": true,
+"results_posted": "2018-02-14",
+"status": "COMPLETED"
+},
+"NCT01150084": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01623011": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01303887": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01134835": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01654146": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01610635": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01408576": {
+"has_results": true,
+"results_posted": "2018-10-03",
+"status": "COMPLETED"
+},
+"NCT01486329": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01271894": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01313507": {
+"has_results": true,
+"results_posted": "2017-03-29",
+"status": "COMPLETED"
+},
+"NCT01436994": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01431664": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01608009": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01647750": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01118598": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01583504": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01560767": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01324076": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01379989": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01145937": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01385345": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01247870": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01171339": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01718054": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01561651": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01242917": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02139904": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01862926": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01814683": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02454114": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01808898": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01874171": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02300701": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01941277": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02073695": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02227550": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01922869": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02409420": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02139683": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02230800": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01876628": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01742260": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02390674": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01892631": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02238964": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01954563": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02406222": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02243878": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02051868": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02324634": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02229019": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02239211": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02066233": {
+"has_results": true,
+"results_posted": "2017-07-06",
+"status": "COMPLETED"
+},
+"NCT02105714": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02420431": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02327624": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02010710": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02222402": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02259127": {
+"has_results": true,
+"results_posted": "2025-07-29",
+"status": "COMPLETED"
+},
+"NCT02261753": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02272478": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01804985": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02342899": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02457156": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02308982": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01950143": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02369107": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01836484": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01817257": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02235181": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02324257": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02391337": {
+"has_results": true,
+"results_posted": "2021-06-16",
+"status": "COMPLETED"
+},
+"NCT01889680": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT02441309": {
+"has_results": true,
+"results_posted": "2019-09-13",
+"status": "TERMINATED"
+},
+"NCT01843868": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT02446990": {
+"has_results": true,
+"results_posted": "2015-06-25",
+"status": "COMPLETED"
+},
+"NCT02092480": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02129868": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02376335": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02046733": {
+"has_results": true,
+"results_posted": "2024-11-08",
+"status": "COMPLETED"
+},
+"NCT01792726": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01907217": {
+"has_results": true,
+"results_posted": "2018-11-14",
+"status": "COMPLETED"
+},
+"NCT02055690": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01818323": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02325544": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02319265": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT01819662": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01915693": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01847365": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01898169": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02336074": {
+"has_results": true,
+"results_posted": "2019-09-25",
+"status": "COMPLETED"
+},
+"NCT02389660": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01900327": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01896596": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01851564": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01907295": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02085213": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01788332": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01993979": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02308722": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02273375": {
+"has_results": true,
+"results_posted": "2026-09-14",
+"status": "COMPLETED"
+},
+"NCT01971242": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02451878": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01745289": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02284191": {
+"has_results": true,
+"results_posted": "2024-08-21",
+"status": "COMPLETED"
+},
+"NCT02089568": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01827735": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02447549": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02195934": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02070120": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02013063": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02236299": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02017340": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02112981": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01792934": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01922310": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02145338": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01882556": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01741532": {
+"has_results": true,
+"results_posted": "2019-05-23",
+"status": "COMPLETED"
+},
+"NCT01843075": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02429427": {
+"has_results": true,
+"results_posted": "2020-06-23",
+"status": "COMPLETED"
+},
+"NCT02409290": {
+"has_results": true,
+"results_posted": "2023-09-28",
+"status": "COMPLETED"
+},
+"NCT01817413": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02065986": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02124486": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02024009": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02305654": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02214784": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01813149": {
+"has_results": true,
+"results_posted": "2021-01-13",
+"status": "TERMINATED"
+},
+"NCT02424851": {
+"has_results": true,
+"results_posted": "2022-01-27",
+"status": "COMPLETED"
+},
+"NCT01915615": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02082145": {
+"has_results": true,
+"results_posted": "2019-10-11",
+"status": "COMPLETED"
+},
+"NCT02216383": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02055781": {
+"has_results": true,
+"results_posted": "2021-11-18",
+"status": "TERMINATED"
+},
+"NCT02212353": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01910259": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02224742": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02449447": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02121587": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02038452": {
+"has_results": true,
+"results_posted": "2023-03-21",
+"status": "COMPLETED"
+},
+"NCT02040272": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01754753": {
+"has_results": true,
+"results_posted": "2021-02-01",
+"status": "TERMINATED"
+},
+"NCT02410616": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02008357": {
+"has_results": true,
+"results_posted": "2023-12-28",
+"status": "COMPLETED"
+},
+"NCT02029794": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01825031": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02136329": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02294903": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02286063": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01924819": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02033993": {
+"has_results": true,
+"results_posted": "2020-01-18",
+"status": "COMPLETED"
+},
+"NCT01831544": {
+"has_results": true,
+"results_posted": "2020-04-07",
+"status": "TERMINATED"
+},
+"NCT01773616": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02338310": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01791985": {
+"has_results": true,
+"results_posted": "2022-08-22",
+"status": "COMPLETED"
+},
+"NCT01994226": {
+"has_results": true,
+"results_posted": "2018-02-05",
+"status": "COMPLETED"
+},
+"NCT02055872": {
+"has_results": true,
+"results_posted": "2024-03-25",
+"status": "COMPLETED"
+},
+"NCT02033447": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01855152": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01764334": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02265809": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02049684": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02014454": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02302664": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01965223": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01849445": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02401685": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01996930": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01876264": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT01767701": {
+"has_results": true,
+"results_posted": "2017-05-30",
+"status": "COMPLETED"
+},
+"NCT02358356": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02121639": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02174653": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01887457": {
+"has_results": false,
+"results_posted": "",
+"status": "SUSPENDED"
+},
+"NCT02086019": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02389036": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02010892": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02040103": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01790984": {
+"has_results": true,
+"results_posted": "2021-05-27",
+"status": "COMPLETED"
+},
+"NCT02055014": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01827046": {
+"has_results": true,
+"results_posted": "2019-09-27",
+"status": "COMPLETED"
+},
+"NCT02105532": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02308527": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02351141": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02179294": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01802489": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02197299": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02222155": {
+"has_results": true,
+"results_posted": "2023-08-16",
+"status": "COMPLETED"
+},
+"NCT01917513": {
+"has_results": true,
+"results_posted": "2018-01-23",
+"status": "COMPLETED"
+},
+"NCT01941264": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02085018": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01849718": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01949129": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02365441": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02237339": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01972425": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02398994": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT01776710": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02059655": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02170090": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02128555": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01810757": {
+"has_results": true,
+"results_posted": "2026-01-15",
+"status": "COMPLETED"
+},
+"NCT02193451": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01815632": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02128724": {
+"has_results": true,
+"results_posted": "2019-08-01",
+"status": "COMPLETED"
+},
+"NCT02380027": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01847144": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01954693": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02375204": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT01822093": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02361684": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02144233": {
+"has_results": true,
+"results_posted": "2020-04-22",
+"status": "TERMINATED"
+},
+"NCT02407678": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02304393": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02347033": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02071147": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02085603": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02408770": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02097875": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT01752569": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02433002": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT01920048": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02166788": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02429908": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02423603": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02021188": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02520544": {
+"has_results": true,
+"results_posted": "2026-01-26",
+"status": "COMPLETED"
+},
+"NCT03092947": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02873026": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02724163": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02751450": {
+"has_results": true,
+"results_posted": "2017-03-07",
+"status": "COMPLETED"
+},
+"NCT03313297": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03287466": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03088189": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03136718": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03001661": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03098069": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02980367": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02970877": {
+"has_results": true,
+"results_posted": "2025-04-24",
+"status": "COMPLETED"
+},
+"NCT02542891": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02525562": {
+"has_results": true,
+"results_posted": "2023-03-14",
+"status": "TERMINATED"
+},
+"NCT02590822": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02894008": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02497820": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT02558101": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02747823": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02546544": {
+"has_results": true,
+"results_posted": "2019-06-03",
+"status": "COMPLETED"
+},
+"NCT02739243": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT02855255": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02977078": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02781064": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02671903": {
+"has_results": true,
+"results_posted": "2025-02-04",
+"status": "COMPLETED"
+},
+"NCT02655315": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03248362": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02973152": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02759809": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03395535": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02552017": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02692742": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02994849": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02464748": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03117933": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03089086": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02684708": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02673463": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02458001": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02758951": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03057106": {
+"has_results": true,
+"results_posted": "2022-02-09",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03031184": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02752204": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03368573": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02902094": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03387670": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02525068": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02544217": {
+"has_results": true,
+"results_posted": "2020-11-12",
+"status": "COMPLETED"
+},
+"NCT03225339": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02774785": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02924051": {
+"has_results": true,
+"results_posted": "2019-07-22",
+"status": "COMPLETED"
+},
+"NCT03258021": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02568722": {
+"has_results": true,
+"results_posted": "2024-10-18",
+"status": "COMPLETED"
+},
+"NCT03216564": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03136445": {
+"has_results": true,
+"results_posted": "2025-10-28",
+"status": "COMPLETED"
+},
+"NCT02665416": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02503293": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02999997": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02874300": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03353519": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03004521": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02737904": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03286725": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03194815": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02733159": {
+"has_results": true,
+"results_posted": "2025-02-10",
+"status": "COMPLETED"
+},
+"NCT03103152": {
+"has_results": true,
+"results_posted": "2023-03-29",
+"status": "COMPLETED"
+},
+"NCT02920125": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02458859": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03141203": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03246321": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03145961": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03288532": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02461888": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02920541": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02947490": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02712684": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03302013": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02650713": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03274882": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03294668": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02848443": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03150576": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02709967": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02637791": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02798744": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03202498": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02637102": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02661503": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03181360": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02618278": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02529319": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02983136": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03327662": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02741856": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02525588": {
+"has_results": true,
+"results_posted": "2020-04-07",
+"status": "COMPLETED"
+},
+"NCT02787590": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02678338": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03180957": {
+"has_results": true,
+"results_posted": "2024-06-28",
+"status": "COMPLETED"
+},
+"NCT02997878": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02823821": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03075514": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02804815": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02933268": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02654327": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03113032": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03307746": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03358303": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02510001": {
+"has_results": true,
+"results_posted": "2021-04-26",
+"status": "COMPLETED"
+},
+"NCT02655406": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02932566": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03280667": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02878421": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03131960": {
+"has_results": true,
+"results_posted": "2021-06-14",
+"status": "COMPLETED"
+},
+"NCT02914873": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02814253": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02873403": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03238222": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02599480": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02735707": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03079167": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02566811": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03068117": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03114917": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03234777": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02837094": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02622061": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02529189": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03255096": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03065660": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02642562": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02627547": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03063450": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02567851": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03185000": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02875743": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02721108": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02777333": {
+"has_results": true,
+"results_posted": "2021-06-18",
+"status": "COMPLETED"
+},
+"NCT03326804": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03182634": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03111784": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03256981": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02591901": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03021343": {
+"has_results": true,
+"results_posted": "2017-12-26",
+"status": "COMPLETED"
+},
+"NCT02666079": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03400371": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT02664935": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03087110": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03306472": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02653209": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02530411": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02768194": {
+"has_results": true,
+"results_posted": "2018-03-13",
+"status": "COMPLETED"
+},
+"NCT03013595": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02866370": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03188796": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02459067": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03052036": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03293147": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02862249": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02836353": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02902159": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02841527": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02459561": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02606058": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03249207": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03049410": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02779712": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03096054": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03164876": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03292172": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02618577": {
+"has_results": true,
+"results_posted": "2025-02-06",
+"status": "TERMINATED"
+},
+"NCT02796573": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03124615": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02755688": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03059199": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02498977": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT02945904": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02759783": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03166007": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03188172": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02699645": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02580916": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03058497": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02683213": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03342716": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03150992": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03278717": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT02947425": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03017326": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02854163": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02945566": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT02506556": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02519530": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03028766": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02898064": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02694263": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03286140": {
+"has_results": true,
+"results_posted": "2024-05-20",
+"status": "COMPLETED"
+},
+"NCT02767908": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02481323": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT02920697": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03740893": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03517852": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04075006": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03725150": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03946410": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03994783": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04158453": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04316494": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03429075": {
+"has_results": true,
+"results_posted": "2024-10-24",
+"status": "COMPLETED"
+},
+"NCT04007536": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03418480": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04385095": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03994653": {
+"has_results": true,
+"results_posted": "2025-01-20",
+"status": "COMPLETED"
+},
+"NCT04280705": {
+"has_results": true,
+"results_posted": "2020-09-25",
+"status": "COMPLETED"
+},
+"NCT03610100": {
+"has_results": false,
+"results_posted": "",
+"status": "SUSPENDED"
+},
+"NCT03767478": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04292730": {
+"has_results": true,
+"results_posted": "2021-01-26",
+"status": "COMPLETED"
+},
+"NCT03913611": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04395365": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04374240": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04142736": {
+"has_results": false,
+"results_posted": "",
+"status": "SUSPENDED"
+},
+"NCT03717909": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04292899": {
+"has_results": true,
+"results_posted": "2020-12-31",
+"status": "COMPLETED"
+},
+"NCT04382508": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03450668": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03475342": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03750110": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03893474": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03551015": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04036929": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03439345": {
+"has_results": true,
+"results_posted": "2025-05-14",
+"status": "COMPLETED"
+},
+"NCT03899558": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04406714": {
+"has_results": true,
+"results_posted": "2024-06-25",
+"status": "COMPLETED"
+},
+"NCT03696121": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03772028": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03936517": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03878368": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03718182": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03684564": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03843671": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04381936": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03733106": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03952377": {
+"has_results": true,
+"results_posted": "2024-01-10",
+"status": "TERMINATED"
+},
+"NCT03679533": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03524131": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04324606": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03684278": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03987659": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04000503": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03720041": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03929016": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03521375": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03981146": {
+"has_results": true,
+"results_posted": "2026-04-22",
+"status": "COMPLETED"
+},
+"NCT04217278": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03502291": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03455140": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03490318": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04355156": {
+"has_results": true,
+"results_posted": "2026-04-16",
+"status": "COMPLETED"
+},
+"NCT03870334": {
+"has_results": true,
+"results_posted": "2023-12-04",
+"status": "TERMINATED"
+},
+"NCT03653832": {
+"has_results": true,
+"results_posted": "2026-10-23",
+"status": "COMPLETED"
+},
+"NCT03797872": {
+"has_results": true,
+"results_posted": "2021-05-10",
+"status": "COMPLETED"
+},
+"NCT04483726": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04273997": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04167813": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04268888": {
+"has_results": false,
+"results_posted": "",
+"status": "SUSPENDED"
+},
+"NCT03405025": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04104555": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03723980": {
+"has_results": true,
+"results_posted": "2019-06-06",
+"status": "COMPLETED"
+},
+"NCT04059653": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04372953": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04390464": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04402333": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03705390": {
+"has_results": true,
+"results_posted": "2025-06-26",
+"status": "TERMINATED"
+},
+"NCT03937050": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04226248": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03899337": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03559426": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03673683": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04326946": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03480698": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03776955": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03942783": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03565159": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03796156": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04077086": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03763253": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03522012": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04473053": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03705234": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04406038": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04400838": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03759938": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04432662": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03654833": {
+"has_results": true,
+"results_posted": "2026-08-17",
+"status": "COMPLETED"
+},
+"NCT04116047": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03451591": {
+"has_results": true,
+"results_posted": "2024-11-12",
+"status": "COMPLETED"
+},
+"NCT03661385": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03483493": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03698630": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04457505": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03735537": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04310930": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03813771": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03829488": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04232969": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03863665": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03529175": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03721757": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03975894": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04283786": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03895567": {
+"has_results": false,
+"results_posted": "",
+"status": "SUSPENDED"
+},
+"NCT04400656": {
+"has_results": true,
+"results_posted": "2025-06-18",
+"status": "COMPLETED"
+},
+"NCT03611478": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03494816": {
+"has_results": true,
+"results_posted": "2021-06-30",
+"status": "COMPLETED"
+},
+"NCT04046913": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03514654": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03869112": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03681067": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04394533": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03771157": {
+"has_results": true,
+"results_posted": "2024-01-22",
+"status": "COMPLETED"
+},
+"NCT03486730": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04061382": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03690089": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04109079": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04173533": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04458636": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04455243": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03708718": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04337450": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04115709": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03840005": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04405934": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03570437": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03435874": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03690050": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04349826": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04140214": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03480776": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04379076": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03705221": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03450252": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03532347": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03582514": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03705507": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03682211": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03935672": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04303507": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03695978": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03750201": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04131179": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03870061": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03768570": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT03465280": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04333732": {
+"has_results": true,
+"results_posted": "2024-03-26",
+"status": "COMPLETED"
+},
+"NCT03739853": {
+"has_results": true,
+"results_posted": "2025-11-26",
+"status": "COMPLETED"
+},
+"NCT04116502": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04274283": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04151277": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03686696": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04181879": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03665376": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04241276": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04060420": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03674606": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03861143": {
+"has_results": true,
+"results_posted": "2022-11-03",
+"status": "COMPLETED"
+},
+"NCT03837977": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03446027": {
+"has_results": true,
+"results_posted": "2024-04-10",
+"status": "COMPLETED"
+},
+"NCT03734640": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03860883": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT03798756": {
+"has_results": true,
+"results_posted": "2021-04-19",
+"status": "COMPLETED"
+},
+"NCT03506698": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04320615": {
+"has_results": true,
+"results_posted": "2021-06-30",
+"status": "COMPLETED"
+},
+"NCT04262427": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04049747": {
+"has_results": true,
+"results_posted": "2025-03-24",
+"status": "COMPLETED"
+},
+"NCT04334759": {
+"has_results": true,
+"results_posted": "2026-10-01",
+"status": "COMPLETED"
+},
+"NCT03469674": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04211350": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03838575": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03821610": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04103112": {
+"has_results": true,
+"results_posted": "2024-03-07",
+"status": "TERMINATED"
+},
+"NCT03520673": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03994471": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04021316": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04366986": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04108637": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04322136": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04118192": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04376684": {
+"has_results": true,
+"results_posted": "2022-03-09",
+"status": "COMPLETED"
+},
+"NCT04260126": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03676478": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT03603015": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03419416": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04243902": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT04408170": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03702439": {
+"has_results": true,
+"results_posted": "2022-01-27",
+"status": "COMPLETED"
+},
+"NCT03768141": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04257461": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04185779": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT03872960": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT03705403": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04842799": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05213390": {
+"has_results": true,
+"results_posted": "2025-01-13",
+"status": "COMPLETED"
+},
+"NCT05005195": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05411614": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05514522": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05074342": {
+"has_results": false,
+"results_posted": "",
+"status": "ENROLLING_BY_INVITATION"
+},
+"NCT05168475": {
+"has_results": true,
+"results_posted": "2025-06-17",
+"status": "TERMINATED"
+},
+"NCT05048550": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05256134": {
+"has_results": true,
+"results_posted": "2024-07-09",
+"status": "TERMINATED"
+},
+"NCT04892173": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05552222": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05392894": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04573803": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT04936620": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04546620": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05429632": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04732949": {
+"has_results": true,
+"results_posted": "2023-03-27",
+"status": "COMPLETED"
+},
+"NCT04760327": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04723758": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04850911": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05038657": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05308719": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05427838": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04559074": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05491135": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05236959": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05289986": {
+"has_results": true,
+"results_posted": "2026-05-28",
+"status": "TERMINATED"
+},
+"NCT04870333": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04834622": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04888741": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05089084": {
+"has_results": true,
+"results_posted": "2026-02-04",
+"status": "COMPLETED"
+},
+"NCT05092685": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04602468": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05499780": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT04974294": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04625907": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05085028": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05183646": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05003817": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05077033": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05073458": {
+"has_results": true,
+"results_posted": "2025-01-15",
+"status": "TERMINATED"
+},
+"NCT04931368": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04918173": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05521737": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05272137": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05001022": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05250791": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05455424": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05533190": {
+"has_results": true,
+"results_posted": "2025-02-03",
+"status": "COMPLETED"
+},
+"NCT05215522": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04936022": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05498428": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05044598": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05230758": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05438043": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04684238": {
+"has_results": true,
+"results_posted": "2025-05-25",
+"status": "COMPLETED"
+},
+"NCT05319054": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04817332": {
+"has_results": true,
+"results_posted": "2023-08-22",
+"status": "COMPLETED"
+},
+"NCT04603105": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04976179": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04550104": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05223868": {
+"has_results": true,
+"results_posted": "2025-12-30",
+"status": "COMPLETED"
+},
+"NCT04516785": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05057260": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04700826": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04746183": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04706429": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05441501": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04613596": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04608630": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05137119": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05545228": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04997811": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04495933": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05397184": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05057013": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05399524": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04678869": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05275023": {
+"has_results": true,
+"results_posted": "2025-02-10",
+"status": "COMPLETED"
+},
+"NCT04913025": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04515355": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05397600": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04801940": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05533515": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04965298": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04912869": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05536973": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04666571": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05421663": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04631471": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04915027": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05481983": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04704869": {
+"has_results": true,
+"results_posted": "2023-02-21",
+"status": "COMPLETED"
+},
+"NCT05405868": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04505189": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05488314": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05299242": {
+"has_results": true,
+"results_posted": "2025-01-27",
+"status": "COMPLETED"
+},
+"NCT05549232": {
+"has_results": true,
+"results_posted": "2025-05-18",
+"status": "COMPLETED"
+},
+"NCT05193994": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05364255": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05448755": {
+"has_results": true,
+"results_posted": "2026-02-24",
+"status": "COMPLETED"
+},
+"NCT05291208": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05097378": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05441267": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04685603": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05294185": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04915846": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05490446": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04621370": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05379595": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05127057": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05221645": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05405101": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05296538": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04789070": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04763746": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05260060": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04722237": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05444530": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05161351": {
+"has_results": true,
+"results_posted": "2024-11-18",
+"status": "COMPLETED"
+},
+"NCT04584853": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04705233": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05083182": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04727437": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05092269": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05505916": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05032807": {
+"has_results": true,
+"results_posted": "2024-02-06",
+"status": "COMPLETED"
+},
+"NCT04624399": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04483960": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05249010": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04853368": {
+"has_results": true,
+"results_posted": "2024-07-16",
+"status": "TERMINATED"
+},
+"NCT05181618": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05162768": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05046470": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05485779": {
+"has_results": true,
+"results_posted": "2024-12-24",
+"status": "COMPLETED"
+},
+"NCT05302310": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05148702": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04657939": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04919720": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05259722": {
+"has_results": true,
+"results_posted": "2025-03-14",
+"status": "COMPLETED"
+},
+"NCT04909385": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04674384": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04939935": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05469555": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04614948": {
+"has_results": true,
+"results_posted": "2024-10-09",
+"status": "COMPLETED"
+},
+"NCT05177484": {
+"has_results": true,
+"results_posted": "2025-09-19",
+"status": "COMPLETED"
+},
+"NCT04953884": {
+"has_results": true,
+"results_posted": "2026-02-20",
+"status": "COMPLETED"
+},
+"NCT05165433": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05355116": {
+"has_results": true,
+"results_posted": "2024-11-06",
+"status": "COMPLETED"
+},
+"NCT05064631": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05009602": {
+"has_results": true,
+"results_posted": "2025-09-03",
+"status": "COMPLETED"
+},
+"NCT05347849": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05023213": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04516915": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05107128": {
+"has_results": true,
+"results_posted": "2025-09-05",
+"status": "COMPLETED"
+},
+"NCT04651777": {
+"has_results": true,
+"results_posted": "2024-03-29",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04673383": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05407012": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04910568": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05041257": {
+"has_results": true,
+"results_posted": "2026-01-09",
+"status": "COMPLETED"
+},
+"NCT05394311": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05355025": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05445089": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05275738": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05109182": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT04981418": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04909996": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05252845": {
+"has_results": true,
+"results_posted": "2025-07-03",
+"status": "COMPLETED"
+},
+"NCT05476913": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04627987": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05201547": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05219058": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05315232": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04677569": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04671017": {
+"has_results": true,
+"results_posted": "2022-03-24",
+"status": "COMPLETED"
+},
+"NCT04509791": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05018598": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05179343": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05455320": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04611269": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04833114": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04774159": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05507242": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05364554": {
+"has_results": true,
+"results_posted": "2026-06-01",
+"status": "COMPLETED"
+},
+"NCT04953130": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT04901611": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05379634": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05120271": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT04741230": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05325593": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05358717": {
+"has_results": true,
+"results_posted": "2026-01-13",
+"status": "COMPLETED"
+},
+"NCT05185089": {
+"has_results": true,
+"results_posted": "2025-11-10",
+"status": "COMPLETED"
+},
+"NCT04504838": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT04984733": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05073822": {
+"has_results": false,
+"results_posted": "",
+"status": "WITHDRAWN"
+},
+"NCT05347095": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05382286": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05259917": {
+"has_results": true,
+"results_posted": "2024-07-19",
+"status": "COMPLETED"
+},
+"NCT04878250": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05453903": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05778617": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06442410": {
+"has_results": true,
+"results_posted": "2024-11-07",
+"status": "COMPLETED"
+},
+"NCT05990192": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05735639": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06355583": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07200401": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05584007": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06511089": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06881784": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05614895": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06917456": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05708235": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05858268": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05556681": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06284317": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05678088": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06860334": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05670314": {
+"has_results": true,
+"results_posted": "2025-09-16",
+"status": "COMPLETED"
+},
+"NCT06832371": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05662111": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05574647": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06612255": {
+"has_results": true,
+"results_posted": "2025-09-26",
+"status": "TERMINATED"
+},
+"NCT06500884": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06223893": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05611632": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06293625": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06208150": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06064643": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05987332": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06837688": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06942442": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06058286": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05635344": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06440395": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06564311": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06452654": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06320067": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05924243": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05652335": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06842355": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05965089": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06444828": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06164444": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06313593": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06862232": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT06079398": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06370273": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05604963": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05631743": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06412341": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05786573": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05662241": {
+"has_results": true,
+"results_posted": "2026-12-08",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05968521": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT06999603": {
+"has_results": true,
+"results_posted": "2026-09-14",
+"status": "TERMINATED"
+},
+"NCT05898633": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06731374": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06635148": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07151040": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06473168": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05825417": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT07206212": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05562609": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06388291": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06328608": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06207383": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05850962": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07093359": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05820594": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05704361": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06852222": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06478706": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06876363": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05653063": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06186492": {
+"has_results": true,
+"results_posted": "2026-03-23",
+"status": "COMPLETED"
+},
+"NCT07041190": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT06255782": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05624788": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07192588": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06896643": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05657691": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05760261": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06247605": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06461208": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06363383": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06018545": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06468527": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06095102": {
+"has_results": true,
+"results_posted": "2026-06-25",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05851755": {
+"has_results": false,
+"results_posted": "",
+"status": "ENROLLING_BY_INVITATION"
+},
+"NCT06096116": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06923761": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06013514": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05709821": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT06280781": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06347536": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07136922": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05682222": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06941558": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06328010": {
+"has_results": false,
+"results_posted": "",
+"status": "ENROLLING_BY_INVITATION"
+},
+"NCT05695248": {
+"has_results": true,
+"results_posted": "2026-05-08",
+"status": "COMPLETED"
+},
+"NCT06118385": {
+"has_results": true,
+"results_posted": "2025-05-07",
+"status": "COMPLETED"
+},
+"NCT07119203": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05965479": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06247995": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06049017": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07027462": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05655520": {
+"has_results": true,
+"results_posted": "2025-12-17",
+"status": "TERMINATED"
+},
+"NCT06328660": {
+"has_results": true,
+"results_posted": "2025-07-17",
+"status": "COMPLETED"
+},
+"NCT06150157": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07042412": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06786936": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06491784": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05956314": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07202949": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05911295": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06728176": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05600062": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06193239": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06560905": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06130397": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05942599": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06667076": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05744128": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05651347": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06954480": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06053840": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06007677": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05958875": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06435156": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06282718": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05994560": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05652868": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT05911906": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06486493": {
+"has_results": false,
+"results_posted": "",
+"status": "ENROLLING_BY_INVITATION"
+},
+"NCT06965049": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06903338": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05647226": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06335641": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT07171190": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06692959": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT06919965": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05780645": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06356077": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05665166": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06480019": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06373731": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05912517": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06017700": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05872113": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06459869": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05908734": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06373263": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05556148": {
+"has_results": true,
+"results_posted": "2024-05-17",
+"status": "COMPLETED"
+},
+"NCT06144684": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06436742": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06710587": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT06095115": {
+"has_results": true,
+"results_posted": "2026-06-01",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06646289": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06643442": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT06324669": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05784441": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06380816": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06618001": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06475703": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06112977": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05572515": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT05962138": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06260618": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT06425991": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06137742": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06091475": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05563584": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05614700": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT06322953": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07186283": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05814705": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT06264674": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06326957": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05659394": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06047002": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT06275867": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06364631": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06660563": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06519422": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05629702": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT07192016": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06143878": {
+"has_results": true,
+"results_posted": "2026-06-25",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06533098": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06154252": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06325202": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05907954": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06205121": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT05564754": {
+"has_results": false,
+"results_posted": "",
+"status": "ACTIVE_NOT_RECRUITING"
+},
+"NCT06154239": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT05644093": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07065643": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06162195": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT06956495": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT06141057": {
+"has_results": false,
+"results_posted": "",
+"status": "UNKNOWN"
+},
+"NCT05669014": {
+"has_results": true,
+"results_posted": "2026-08-25",
+"status": "COMPLETED"
+},
+"NCT05560490": {
+"has_results": false,
+"results_posted": "",
+"status": "TERMINATED"
+},
+"NCT07657143": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT07665450": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07491172": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07300631": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07298343": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07245394": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07263984": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07473323": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07221227": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07716267": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT07389031": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT07555795": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07258511": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07211958": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07670858": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07300189": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07241377": {
+"has_results": false,
+"results_posted": "",
+"status": "COMPLETED"
+},
+"NCT07539259": {
+"has_results": false,
+"results_posted": "",
+"status": "NOT_YET_RECRUITING"
+},
+"NCT07221188": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+},
+"NCT07465991": {
+"has_results": false,
+"results_posted": "",
+"status": "RECRUITING"
+}
+}
+}

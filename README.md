@@ -61,7 +61,7 @@ completed trials whose primary completion was more than 12 months before the sna
 | Page | What it does |
 |---|---|
 | **Overview** | Headline figures, the pledge, each signatory measured against it, the people affected, the trend since 2017, disease areas, sponsor types and phases |
-| **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card |
+| **Sponsors** | Every sponsor with 10+ trials due, sortable and filterable, defaulting to trials completed after the pledge. Each sponsor gets a report card, and a button that drafts a factual letter to the sponsor listing its trials with nothing found (the site never sends anything) |
 | **Funders** | Every signatory of the 2017 statement named in the registries' funding fields, each measured only on trials ending after its own policy deadline, plus every other named funder |
 | **Look up a trial** | Search all 35,000+ due trials by registration number, title, condition or sponsor. Each trial shows exactly what was checked and what was found |
 | **Take action** | For participants (a message to send), sponsors (how to post results on each registry), funders and journalists |
@@ -85,6 +85,9 @@ The threshold is the one the funders signed, not ours.
 4. **Nothing found:** none of the above.
 
 Every judgement call is made in the trial's favour, so "nothing found" is a floor.
+
+These definitions, the outcomes and the validation protocol are fixed for future weekly snapshots in
+[`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md). Any change gets a new version and is applied to past snapshots too.
 
 ## How the literature search works
 
@@ -127,7 +130,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/link_literature.py isrctn
 .venv/bin/python scripts/link_ctgov.py                 # ClinicalTrials.gov results for dual-registered trials
 .venv/bin/python scripts/build.py                      # writes docs/data/*
-.venv/bin/python scripts/validate_sample.py search 60  # optional: draw the validation sample
+.venv/bin/python scripts/validate_sample.py search 100 # optional: draw the validation sample
 python3 -m http.server -d docs                         # then open http://localhost:8000
 ```
 

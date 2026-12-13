@@ -58,6 +58,9 @@
     </ol>
     <p>The pledge asked for results <i>in a registry</i> within 12 months, so "paper found, no registry results" trials have still not met it.
       The site leads with "nothing found" anyway, because it is the more conservative claim.</p>
+    <p class="small">These definitions, the primary and secondary outcomes, the single trend test and the validation protocol are fixed for
+      future weekly snapshots in <code>ANALYSIS_PLAN.md</code> in the repository (version 1.0, 12 December 2026). Any change gets a new
+      version number and is applied to past snapshots as well, so the series stays comparable.</p>
   </div>
 </section>
 
@@ -169,6 +172,7 @@
 .venv/bin/python scripts/download_isrctn.py          # whole ISRCTN registry (public API)
 .venv/bin/python scripts/link_literature.py anzctr   # PubMed, Europe PMC, PMC full text
 .venv/bin/python scripts/link_literature.py isrctn
+.venv/bin/python scripts/link_ctgov.py               # ClinicalTrials.gov results
 .venv/bin/python scripts/build.py                    # writes docs/data/*</pre>
     <p class="small">A scheduled job in the repository reruns this weekly, so the tracker stays live and its history is kept in git.</p>
   </div>
